@@ -14,18 +14,26 @@
   var bingkai = hero && hero.querySelector(".portrait");
   var img = bingkai && bingkai.querySelector("img");
   if (!img || !window.requestAnimationFrame) return;
-  var FOTO_KEDUA = ["assets/img/foto-kedua.webp", "assets/img/foto-kedua.png", "assets/img/foto-kedua.jpg"];
+  var FOTO_KEDUA = [
+    "assets/img/foto-kedua.webp",
+    "assets/img/foto-kedua.png",
+    "assets/img/foto-kedua.jpg",
+  ];
   var diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var ponsel = matchMedia("(pointer: coarse)").matches;
   var ATUR = {
-    pudar: 0.96,
-    dorong: 50,
-    kursor: 18,
+    pudar: ponsel ? 0.995 : 0.96, // di ponsel cairan bertahan lebih lama (jari menyapu sekali, tidak terus bergerak)
+    dorong: ponsel ? 90 : 50,
+    maks: ponsel ? 2.6 : 1.6, // batas dorongan per sapuan
+    kursor: ponsel ? 36 : 18, // jari lebih lebar daripada kursor
     kisi: 0.1,
     putaran: 4,
     dt: 0.014,
-    ambang: 0.24, // kecepatan minimal yang terlihat sebagai cairan
+    ambang: ponsel ? 0.18 : 0.24, // kecepatan minimal yang terlihat sebagai cairan
+    tepi: ponsel ? 0.035 : 0.006, // kelembutan tepi bentuk
     putih: 0.11, // kepekatan bentuk putih di atas latar
+    diam: ponsel ? 4800 : 2200, // ms tanpa sentuhan sebelum kanvas berhenti
   };
 
   /* gambar dipaskan ke 800x1000 seperti object-fit: cover, rata bawah */
@@ -40,7 +48,8 @@
     return c;
   }
 
-  var VS = "attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
+  var VS =
+    "attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
   var AWAL = "precision highp float;varying vec2 uv;uniform vec2 px;";
   var SHADER = {
     /* kecepatan diangkut oleh dirinya sendiri, dengan koreksi galat maju-mundur (BFECC) */
@@ -82,9 +91,9 @@
     /* tampilan: tepi tegas; di foto menyingkap foto kedua, di latar menjadi putih pucat */
     tampil:
       AWAL +
-      "uniform sampler2D v,fa,fb;uniform vec4 kotak;uniform float ambang,putih;" +
+      "uniform sampler2D v,fa,fb;uniform vec4 kotak;uniform float ambang,putih,tepi;" +
       "void main(){float l=length(texture2D(v,uv).xy);" +
-      "float m=smoothstep(ambang-.006,ambang+.006,l);" +
+      "float m=smoothstep(ambang-tepi,ambang+tepi,l);" +
       "vec2 q=(vec2(uv.x,1.-uv.y)-kotak.xy)/kotak.zw;" +
       "vec4 a=vec4(0.),b=vec4(0.);" +
       "if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){a=texture2D(fa,q);b=texture2D(fb,q);}" +
@@ -96,17 +105,27 @@
     var kv = document.createElement("canvas");
     kv.className = "porto-reveal";
     kv.setAttribute("aria-hidden", "true");
-    var opsi = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false };
+    var opsi = {
+      alpha: true,
+      premultipliedAlpha: true,
+      antialias: false,
+      depth: false,
+    };
     var gl = kv.getContext("webgl2", opsi),
       dua = !!gl,
       setengah = null;
     if (dua) {
-      if (!gl.getExtension("EXT_color_buffer_float") && !gl.getExtension("EXT_color_buffer_half_float")) return;
+      if (
+        !gl.getExtension("EXT_color_buffer_float") &&
+        !gl.getExtension("EXT_color_buffer_half_float")
+      )
+        return;
     } else {
       gl = kv.getContext("webgl", opsi);
       if (!gl) return; // tanpa WebGL: foto biasa tetap tampil
       setengah = gl.getExtension("OES_texture_half_float");
-      if (!setengah || !gl.getExtension("OES_texture_half_float_linear")) return;
+      if (!setengah || !gl.getExtension("OES_texture_half_float_linear"))
+        return;
     }
 
     function kompil(jenis, isi) {
@@ -133,7 +152,11 @@
     }
     var buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+      gl.STATIC_DRAW,
+    );
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
@@ -160,11 +183,28 @@
       medan = null;
     function sasaran() {
       var t = tekstur();
-      gl.texImage2D(gl.TEXTURE_2D, 0, dua ? gl.RGBA16F : gl.RGBA, W, H, 0, gl.RGBA, dua ? gl.HALF_FLOAT : setengah.HALF_FLOAT_OES, null);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        dua ? gl.RGBA16F : gl.RGBA,
+        W,
+        H,
+        0,
+        gl.RGBA,
+        dua ? gl.HALF_FLOAT : setengah.HALF_FLOAT_OES,
+        null,
+      );
       var f = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, f);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
-      var utuh = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+      gl.framebufferTexture2D(
+        gl.FRAMEBUFFER,
+        gl.COLOR_ATTACHMENT0,
+        gl.TEXTURE_2D,
+        t,
+        0,
+      );
+      var utuh =
+        gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       return utuh ? { t: t, f: f } : null;
@@ -173,7 +213,10 @@
       var lebar = kv.clientWidth,
         tinggi = kv.clientHeight;
       if (!lebar || !tinggi) return false;
-      var r = Math.min(window.devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 1 : 1.5);
+      var r = Math.min(
+        window.devicePixelRatio || 1,
+        matchMedia("(pointer: coarse)").matches ? 1 : 1.5,
+      );
       var cw = Math.round(lebar * r),
         ch = Math.round(tinggi * r);
       if (kv.width === cw && kv.height === ch && medan) return true;
@@ -182,8 +225,15 @@
       var skala = Math.max(ATUR.kisi, 96 / lebar);
       W = Math.round(lebar * skala);
       H = Math.max(32, Math.round(tinggi * skala));
-      medan = { v: sasaran(), v2: sasaran(), div: sasaran(), a: sasaran(), b: sasaran() };
-      if (!medan.v || !medan.v2 || !medan.div || !medan.a || !medan.b) medan = null;
+      medan = {
+        v: sasaran(),
+        v2: sasaran(),
+        div: sasaran(),
+        a: sasaran(),
+        b: sasaran(),
+      };
+      if (!medan.v || !medan.v2 || !medan.div || !medan.a || !medan.b)
+        medan = null;
       return !!medan;
     }
 
@@ -228,7 +278,11 @@
         u = pakai("dorong", medan.v2, { v: medan.v.t });
         gl.uniform2f(u.dari, lalu[0], lalu[1]);
         gl.uniform2f(u.ke, kini[0], kini[1]);
-        gl.uniform2f(u.gaya, Math.max(-1.6, Math.min(1.6, (dx / 2) * ATUR.dorong)), Math.max(-1.6, Math.min(1.6, (dy / 2) * ATUR.dorong)));
+        gl.uniform2f(
+          u.gaya,
+          Math.max(-ATUR.maks, Math.min(ATUR.maks, (dx / 2) * ATUR.dorong)),
+          Math.max(-ATUR.maks, Math.min(ATUR.maks, (dy / 2) * ATUR.dorong)),
+        );
         gl.uniform2f(u.jari, (ATUR.kursor * 0.5) / W, (ATUR.kursor * 0.5) / H);
         lukis();
         tukar = medan.v;
@@ -257,8 +311,15 @@
       var k = kv.getBoundingClientRect(),
         r = img.getBoundingClientRect();
       var u = pakai("tampil", null, { v: medan.v.t, fa: tFoto, fb: tKedua });
-      gl.uniform4f(u.kotak, (r.left - k.left) / k.width, (r.top - k.top) / k.height, r.width / k.width, r.height / k.height);
+      gl.uniform4f(
+        u.kotak,
+        (r.left - k.left) / k.width,
+        (r.top - k.top) / k.height,
+        r.width / k.width,
+        r.height / k.height,
+      );
       gl.uniform1f(u.ambang, ATUR.ambang);
+      gl.uniform1f(u.tepi, ATUR.tepi);
       gl.uniform1f(u.putih, ATUR.putih);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -290,12 +351,16 @@
           var k = kv.getBoundingClientRect(),
             r = img.getBoundingClientRect();
           var x = r.left - k.left + r.width * (-0.05 + 1.1 * sapu),
-            y = r.top - k.top + r.height * (0.5 - 0.17 * Math.sin(sapu * Math.PI * 2));
+            y =
+              r.top -
+              k.top +
+              r.height * (0.5 - 0.17 * Math.sin(sapu * Math.PI * 2));
           kini = [x / k.width, 1 - y / k.height];
           terakhir = performance.now();
         }
       }
-      if (!terlihat || performance.now() - terakhir > 2200) return berhenti();
+      if (!terlihat || performance.now() - terakhir > ATUR.diam)
+        return berhenti();
       langkah();
       tampilkan();
       kv.style.visibility = "visible";
@@ -313,7 +378,11 @@
     function gerak(e) {
       if (!terlihat) return;
       var h = hero.getBoundingClientRect();
-      var diHero = e.clientX >= h.left && e.clientX <= h.right && e.clientY >= h.top && e.clientY <= h.bottom;
+      var diHero =
+        e.clientX >= h.left &&
+        e.clientX <= h.right &&
+        e.clientY >= h.top &&
+        e.clientY <= h.bottom;
       /* cincin dan jejak kursor situs disembunyikan selama di hero, supaya cairannya bersih */
       document.body.classList.toggle("porto-di-foto", diHero);
       if (!diHero) {
@@ -322,7 +391,10 @@
       }
       var k = kv.getBoundingClientRect();
       if (!k.width) return;
-      var titik = [(e.clientX - k.left) / k.width, 1 - (e.clientY - k.top) / k.height];
+      var titik = [
+        (e.clientX - k.left) / k.width,
+        1 - (e.clientY - k.top) / k.height,
+      ];
       if (sapu >= 0) {
         sapu = -1;
         lalu = null;
@@ -361,7 +433,11 @@
       }).observe(hero);
     if (!diam) {
       var contoh = function () {
-        if (terlihat && !document.hidden && performance.now() - sentuhan > 6000) {
+        if (
+          terlihat &&
+          !document.hidden &&
+          performance.now() - sentuhan > 6000
+        ) {
           kini = lalu = null;
           sapu = 0;
           terakhir = performance.now();
