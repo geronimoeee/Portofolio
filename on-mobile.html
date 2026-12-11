@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" class="j-mobile">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (sessionStorage.getItem("fx-pt") === "1" ||
+            (!/[?&]intro=off/.test(location.search) &&
+              !(nav && nav.type === "back_forward")))
+        ) {
+          document.documentElement.classList.add("fx-pt-in");
+          setTimeout(function () {
+            document.documentElement.classList.remove("fx-pt-in");
+          }, 7000);
+        }
+      } catch (e) {}
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Mobile apps by Kaka Anditya Pambayung: Warkop Konco, a coffee ordering app, and Kurasi, an Android collection app."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://my-porto-kk.vercel.app/on-mobile.html"
+    />
+    <meta property="og:title" content="On Mobile – Kaka Anditya Pambayung" />
+    <meta
+      property="og:description"
+      content="Mobile apps by Kaka Anditya Pambayung: Warkop Konco, a coffee ordering app, and Kurasi, an Android collection app."
+    />
+    <meta
+      property="og:image"
+      content="https://my-porto-kk.vercel.app/assets/img/og-image.png"
+    />
+    <title>On Mobile – Kaka Anditya Pambayung</title>
+    <link
+      rel="canonical"
+      href="https://my-porto-kk.vercel.app/on-mobile.html"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23d2ff00'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='black' font-family='Impact'%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Instrument+Serif&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/lando-fx.css" />
+    <link rel="stylesheet" href="assets/css/features.css" />
+    <link rel="stylesheet" href="assets/css/porto.css" />
+    <link rel="stylesheet" href="assets/css/porto-lando2.css" />
+    <link rel="stylesheet" href="assets/css/porto-kepala.css" />
+    <link rel="stylesheet" href="assets/css/porto-halaman.css" />
+    <link rel="stylesheet" href="assets/css/porto-tambahan.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" />
+    <link rel="stylesheet" href="assets/css/porto-foto.css" />
+  </head>
+
+  <body data-jalur="mobile">
+    <main id="jalur"></main>
+    <noscript>
+      <p style="padding: 40px">
+        Mobile apps by Kaka Anditya Pambayung: Warkop Konco, a coffee ordering
+        app, and Kurasi, an Android collection app.
+        <a href="index.html">Back to the home page</a>
+      </p>
+    </noscript>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/SplitText.min.js"></script>
+    <script src="assets/vendor/lenis.min.js"></script>
+    <script src="assets/js/porto-transisi.js"></script>
+    <script src="assets/js/lando-fx.js"></script>
+    <script src="assets/js/palette.js"></script>
+    <script src="assets/js/pwa.js"></script>
+    <script src="assets/js/porto-garis.js"></script>
+    <script src="assets/js/porto-kepala.js"></script>
+    <script src="assets/js/porto-halaman.js"></script>
+    <script src="assets/js/porto-lando2.js"></script>
+    <script src="assets/js/porto-tambahan.js"></script>
+    <script src="assets/js/porto-foto.js"></script>
+    <script src="assets/js/porto-animasi.js"></script>
+  </body>
+</html>

@@ -1,0 +1,195 @@
+/* porto-foto.css — gerak foto, "On" disapu kuas, dan ikon bergantian (porto-foto.js) */
+
+/* ---------- bingkai ---------- */
+.pf-ponsel,
+.pf-angka,
+.pf-sebar {
+  position: relative;
+}
+.pf-bingkai {
+  overflow: hidden;
+  isolation: isolate;
+}
+.pf-bingkai::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+.pf-bingkai .pf-gambar {
+  opacity: 0;
+  scale: 1.14;
+}
+.pf-bingkai.pf-ponsel .pf-gambar,
+.pf-bingkai.pf-hero .pf-gambar {
+  scale: 1.1;
+}
+.pf-bingkai.pf-buka .pf-gambar {
+  opacity: 1;
+  transition: opacity 0s 0.48s;
+}
+.pf-bingkai.pf-buka::after {
+  animation: pf-sapu 1.15s cubic-bezier(0.75, 0, 0.2, 1) both;
+}
+.pf-bingkai.pf-hero.pf-buka .pf-gambar {
+  transition-delay: 1.03s;
+}
+.pf-bingkai.pf-hero.pf-buka::after {
+  animation-delay: 0.55s;
+}
+@keyframes pf-sapu {
+  0% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+  42% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  52% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+}
+/* sapuan lama di galeri diganti sapuan lime di atas */
+.j-sebar-item div.pf-bingkai {
+  clip-path: none;
+}
+.j-angka-foto img.pf-gambar {
+  clip-path: none;
+}
+
+/* ponsel: sudut dan bayangan pindah ke bingkai */
+.pf-ponsel {
+  border-radius: 28px;
+  box-shadow: 0 24px 50px rgba(20, 22, 12, 0.18);
+  transition: scale 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+.pf-ponsel:hover {
+  scale: 1.05;
+}
+.j-ponsel img.pf-gambar,
+.j-ponsel img.pf-gambar:hover {
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+.j-geser.tegak .pf-ponsel {
+  border-radius: 18px;
+}
+
+/* melayang pelan walau tidak digulir */
+.j-ponsel,
+.j-hero-foto,
+.j-angka-foto {
+  animation: pf-layang 5.5s ease-in-out infinite alternate;
+}
+.j-ponsel.atas {
+  animation-delay: -2.2s;
+  animation-duration: 6.4s;
+}
+.j-ponsel.bawah {
+  animation-delay: -4s;
+  animation-duration: 4.8s;
+}
+@keyframes pf-layang {
+  from {
+    translate: 0 -9px;
+  }
+  to {
+    translate: 0 9px;
+  }
+}
+
+/* ---------- "On" disapu kuas ---------- */
+.j-web .j-kecil {
+  font: 400 clamp(124px, 17vw, 310px) / 0.75 "Kaushan Script", cursive;
+  color: var(--red);
+}
+.j-mobile .j-kecil {
+  margin-right: -0.1em;
+  font: 400 clamp(88px, 15vw, 280px) / 0.8 "Kaushan Script", cursive;
+  text-transform: none;
+  color: var(--red);
+  rotate: -10deg;
+}
+.j-judul > .j-kecil {
+  clip-path: inset(-40% 105% -40% -30%);
+  transition:
+    translate 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.6s,
+    clip-path 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.6s;
+}
+.j-siap .j-judul > .j-kecil {
+  clip-path: inset(-40% -30% -40% -30%);
+}
+
+/* ---------- ikon bergantian ---------- */
+.pf-ikon {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 12px;
+}
+.pf-ikon svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  scale: 0.4;
+  rotate: -35deg;
+  transition:
+    opacity 0.2s,
+    scale 0.35s cubic-bezier(0.3, 1.7, 0.5, 1),
+    rotate 0.35s;
+}
+.pf-ikon svg.nyala {
+  opacity: 0.75;
+  scale: 1;
+  rotate: 0deg;
+}
+
+@media (max-width: 800px) {
+  .j-web .j-kecil {
+    font-size: 30vw;
+  }
+  .j-mobile .j-kecil {
+    margin: 0 0 -0.12em;
+    font-size: 28vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .j-ponsel,
+  .j-hero-foto,
+  .j-angka-foto {
+    animation: none;
+  }
+  .pf-bingkai .pf-gambar {
+    opacity: 1;
+    scale: 1;
+    transition: none;
+  }
+  .pf-bingkai.pf-buka::after {
+    animation: none;
+  }
+  .j-judul > .j-kecil {
+    clip-path: none;
+    transition: none;
+  }
+}

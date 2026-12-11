@@ -1,0 +1,522 @@
+/* porto-tambahan.css — gaya porto-tambahan.js, dan hero yang pas di layar pendek */
+
+/* ---------- hero pas satu layar, termasuk pada zoom 100% di laptop ---------- */
+@media (min-width: 1001px) {
+  html.porto-kepala-baru #hero.hero {
+    min-height: 480px;
+  }
+  /* ukuran yang tetap (piksel) ikut mengecil di layar pendek; --skala dihitung di porto-kepala.js */
+  html.porto-kepala-baru #hero .script,
+  html.porto-kepala-baru #hero .hl .pill,
+  html.porto-kepala-baru #hero .hr,
+  html.porto-kepala-baru #hero .portrait .badge,
+  html.porto-kepala-baru #hero .porto-terbaru {
+    zoom: var(--skala, 1);
+  }
+  html.porto-kepala-baru #hero .hl {
+    bottom: calc(92px * var(--skala, 1));
+  }
+}
+
+/* ---------- 1. pesan ---------- */
+.porto-pesan {
+  position: relative;
+  height: 320vh;
+}
+.porto-pesan-tempel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+}
+.porto-pesan-kepala {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 13vh;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font: 800 11px "Plus Jakarta Sans", sans-serif;
+  text-transform: uppercase;
+  color: #f4f4ed;
+}
+.porto-pesan-kepala svg {
+  width: 40px;
+  fill: var(--red);
+}
+.porto-pesan-baris {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.porto-pesan-baris > div {
+  display: flex;
+  gap: 0.5em;
+  width: max-content;
+  will-change: transform;
+}
+.porto-pesan-baris.satu {
+  bottom: calc(50% + 4px);
+  font: 400 clamp(52px, 9.4vw, 160px) / 1 "Instrument Serif", Georgia, serif;
+  color: var(--red);
+}
+.porto-pesan-baris.kedua {
+  top: calc(50% + 8px);
+  font: 800 clamp(40px, 7.2vw, 122px) / 1 "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.03em;
+  color: #f4f4ed;
+}
+.porto-pesan-foto {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+  clip-path: inset(14px round 22px);
+  will-change: clip-path;
+}
+.porto-pesan-foto .porto-garis-kanvas {
+  z-index: 0;
+}
+.porto-pesan-foto img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 1;
+  display: block;
+  max-width: none;
+  object-fit: cover;
+  object-position: center bottom;
+  transform-origin: 50% 0;
+}
+.porto-pesan-nama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11vh;
+  z-index: 0;
+  text-align: center;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font: 800 clamp(40px, 10vw, 170px) / 0.95 "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.045em;
+  color: #1d2015;
+}
+.porto-pesan-nama em {
+  font: 400 1.1em "Instrument Serif", Georgia, serif;
+}
+/* teks pembuka baru terlihat setelah kartunya menyusut */
+.porto-pesan-kepala,
+.porto-pesan-baris {
+  opacity: var(--teks, 0);
+}
+.porto-pesan-ttd {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: min(660px, 84vw, 110vh);
+  transform: translate(-50%, -50%) rotate(-12deg);
+  pointer-events: none;
+}
+.porto-pesan-ttd svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  stroke: var(--red);
+  stroke-width: 4.5;
+}
+.porto-pesan-ttd path {
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+/* ---------- 2. coretan tangan ---------- */
+#jalur .j-kisi > div {
+  position: relative;
+}
+.porto-coret-angka {
+  position: absolute;
+  left: 22%;
+  bottom: -4%;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  rotate: -11deg;
+  clip-path: inset(-40% 100% -40% -10%);
+  transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.25, 1) 0.9s;
+}
+.porto-coret-angka i {
+  display: block;
+  white-space: nowrap;
+  font: 600 clamp(38px, 5vw, 80px) / 0.9 "Caveat", cursive;
+  font-style: normal;
+  color: var(--red);
+}
+.porto-coret-angka svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+/* di latar putih hurufnya gelap dengan bayangan lime supaya terbaca */
+.j-mobile .porto-coret-angka i {
+  color: var(--tinta);
+  text-shadow: 3px 3px 0 var(--red);
+}
+.j-kisi > div.muncul .porto-coret-angka,
+.porto-coret-angka.muncul {
+  clip-path: inset(-40% -15% -40% -10%);
+}
+.porto-coret-angka.besar {
+  left: 54%;
+  top: 22%;
+  bottom: auto;
+}
+.porto-coret-angka.besar i {
+  font-size: clamp(54px, 10vw, 170px);
+}
+
+/* ---------- 3. jalur menyala ---------- */
+.porto-jalur {
+  position: relative;
+  height: 280vh;
+}
+.porto-jalur-tempel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2vh;
+  height: 100vh;
+  padding: 70px 18px 20px;
+  overflow: clip;
+  text-align: center;
+}
+.porto-jalur .j-sub em {
+  display: inline;
+}
+.porto-jalur-peta {
+  width: min(1150px, 94vw, 150vh);
+  perspective: 1100px;
+}
+.porto-jalur svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform: rotateX(24deg);
+}
+.porto-jalur .dasar {
+  fill: none;
+  stroke: rgba(246, 246, 242, 0.13);
+  stroke-width: 30;
+  stroke-linecap: round;
+}
+.porto-jalur .nyala {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 7px var(--red)) drop-shadow(0 0 22px var(--red));
+}
+.porto-jalur .kepala {
+  fill: #fff;
+  filter: drop-shadow(0 0 12px var(--red));
+}
+.porto-jalur .simpul circle {
+  fill: #121211;
+  stroke: rgba(246, 246, 242, 0.45);
+  stroke-width: 4;
+  transition:
+    fill 0.3s,
+    stroke 0.3s;
+}
+.porto-jalur .simpul text {
+  fill: #f6f6f2;
+  opacity: 0.3;
+  transition: opacity 0.35s;
+}
+.porto-jalur .nama {
+  font: 800 30px "Plus Jakarta Sans", sans-serif;
+  text-transform: uppercase;
+}
+.porto-jalur .ket {
+  font: 600 17px "Plus Jakarta Sans", sans-serif;
+}
+.porto-jalur .simpul.hidup circle {
+  fill: var(--red);
+  stroke: var(--red);
+}
+.porto-jalur .simpul.hidup text {
+  opacity: 1;
+}
+@media (max-width: 800px) {
+  .porto-jalur .nama {
+    font-size: 54px;
+  }
+  .porto-jalur .ket {
+    display: none;
+  }
+}
+
+/* ---------- 4. kartu project terbaru ---------- */
+.porto-terbaru {
+  position: absolute;
+  left: 4vw;
+  bottom: 16px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 20px 7px 9px;
+  border: 1px solid rgba(244, 244, 237, 0.28);
+  border-radius: 6px 18px 6px 6px;
+  background: rgba(16, 17, 12, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f4f4ed;
+  text-decoration: none;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+.porto-terbaru svg {
+  width: 46px;
+  height: 46px;
+  perspective: 200px;
+}
+.porto-terbaru g {
+  transform-origin: 30px 30px;
+  animation: porto-sirkuit 6s linear infinite;
+}
+.porto-terbaru path {
+  fill: none;
+  stroke: #f4f4ed;
+  stroke-width: 2.5;
+}
+.porto-terbaru circle {
+  fill: var(--red);
+}
+@keyframes porto-sirkuit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.porto-terbaru span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.porto-terbaru small {
+  font: 700 10px "Plus Jakarta Sans", sans-serif;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.porto-terbaru b {
+  font: 800 15px "Plus Jakarta Sans", sans-serif;
+  text-transform: uppercase;
+}
+.porto-terbaru:hover,
+.porto-terbaru:focus-visible {
+  border-color: var(--red);
+  background: rgba(40, 46, 24, 0.9);
+}
+.porto-terbaru:hover g {
+  animation-duration: 1.4s;
+}
+@media (max-width: 1000px) {
+  .porto-terbaru {
+    position: static;
+    align-self: flex-start;
+    margin-top: 18px;
+  }
+}
+
+/* ---------- 5 dan 7. hitung mundur dan logo melayang ---------- */
+.porto-hitung {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  min-height: 92vh;
+  padding: 90px 16px;
+  overflow: clip;
+  text-align: center;
+}
+.porto-hitung-awal {
+  position: relative;
+  z-index: 1;
+  font: 800 13px "Plus Jakarta Sans", sans-serif;
+  text-transform: uppercase;
+  color: var(--tx);
+}
+.porto-hitung-jam {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: clamp(12px, 3.4vw, 56px);
+}
+.porto-hitung-jam > div b {
+  display: block;
+  font: 800 clamp(52px, 12.5vw, 200px) / 0.9 "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tx);
+}
+.porto-hitung-jam > div span {
+  font: 700 12px "Plus Jakarta Sans", sans-serif;
+  text-transform: uppercase;
+  color: var(--mu);
+}
+.porto-coret-angka.hitung {
+  left: 50%;
+  bottom: auto;
+  top: 44%;
+}
+.porto-coret-angka.hitung i {
+  font-size: clamp(50px, 9vw, 150px);
+}
+.porto-apung {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.porto-apung i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--red);
+  opacity: 0.75;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: porto-apung 4.5s ease-in-out infinite alternate;
+}
+@keyframes porto-apung {
+  from {
+    transform: translateY(-10px) rotate(-10deg);
+  }
+  to {
+    transform: translateY(12px) rotate(12deg);
+  }
+}
+@media (max-width: 700px) {
+  .porto-apung {
+    scale: 0.65;
+  }
+}
+
+/* ---------- 6. tombol bereaksi: warna menyapu dari kiri, huruf bergulir ---------- */
+/* kelas diulang supaya mengalahkan aturan hover lama yang mengganti seluruh background */
+html body .btn.btn.btn,
+html body .j-btn.j-btn {
+  --sapu: var(--red);
+  background-image: linear-gradient(var(--sapu), var(--sapu));
+  background-repeat: no-repeat;
+  background-position: left;
+  background-size: 0% 100%;
+  transition:
+    background-size 0.4s cubic-bezier(0.7, 0, 0.2, 1),
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
+}
+html body .btn.btn.r,
+html body .j-btn.j-btn:not(.garis) {
+  --sapu: #fff;
+}
+html body .btn.btn.btn.porto-sorot,
+html body .j-btn.j-btn.porto-sorot {
+  background-size: 100% 100%;
+  color: #14150e;
+}
+.porto-huruf {
+  display: inline-flex;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3em;
+  vertical-align: middle;
+}
+.porto-huruf > span {
+  position: relative;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.25, 1);
+  transition-delay: calc(var(--i) * 18ms);
+}
+.porto-huruf > span::after {
+  content: attr(data-h);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.porto-sorot .porto-huruf > span {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-pesan,
+  .porto-jalur {
+    height: 100vh;
+  }
+  .porto-pesan-kepala,
+  .porto-pesan-baris {
+    opacity: 1;
+  }
+  .porto-pesan-ttd path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .porto-coret-angka {
+    clip-path: none;
+  }
+  .porto-terbaru g,
+  .porto-apung i {
+    animation: none;
+  }
+}
+
+/* kanvas 3D yang belum diukur berukuran 450px: di ponsel melebarkan halaman ke samping */
+main canvas,
+.porto-latar canvas {
+  max-width: 100%;
+}
+/* efek kabur di belakang elemen sangat berat saat digulir di ponsel */
+@media (pointer: coarse) {
+  .porto-terbaru,
+  .porto-suara,
+  .porto-petunjuk {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* bagian di luar layar: animasinya berhenti dulu (porto-animasi.js) */
+.porto-tidur,
+.porto-tidur::before,
+.porto-tidur::after,
+.porto-tidur *,
+.porto-tidur *::before,
+.porto-tidur *::after {
+  animation-play-state: paused !important;
+}

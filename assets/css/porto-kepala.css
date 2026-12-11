@@ -1,0 +1,498 @@
+/* porto-kepala.css — kepala halaman ala landonorris.com dan tata letak hero satu layar */
+
+/* bilah navigasi lama disembunyikan */
+html.porto-kepala-baru .dock {
+  display: none;
+}
+
+/* nama dan monogram otomatis gelap di latar terang, terang di latar gelap */
+.porto-nama,
+.porto-mono {
+  position: fixed;
+  z-index: 340;
+  color: #fff;
+  mix-blend-mode: difference;
+  text-decoration: none;
+}
+.porto-nama {
+  left: 22px;
+  top: 18px;
+  display: flex;
+  flex-direction: column;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.porto-nama em {
+  font: 400 31px / 0.95 "Instrument Serif", Georgia, serif;
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+.porto-nama strong {
+  font: 800 25px / 0.95 "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.02em;
+}
+.porto-mono {
+  left: 50%;
+  top: 24px;
+  width: 46px;
+  transform: translateX(-50%);
+  transition: transform 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+.porto-mono svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+}
+.porto-mono:hover {
+  transform: translateX(-50%) scale(1.18) rotate(-8deg);
+}
+
+/* tombol Contact berwarna aksen */
+.porto-hubungi {
+  position: fixed;
+  right: 92px;
+  top: 18px;
+  z-index: 340;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 58px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: var(--red);
+  color: #14150e;
+  font: 800 15px "Plus Jakarta Sans", sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
+}
+.porto-hubungi:hover {
+  background: #fff;
+}
+.porto-hubungi svg {
+  transition: transform 0.4s cubic-bezier(0.22, 1.6, 0.36, 1);
+}
+.porto-hubungi:hover svg {
+  transform: rotate(-12deg) scale(1.12);
+}
+.porto-hubungi-teks {
+  display: block;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3em;
+}
+.porto-hubungi-teks i {
+  display: block;
+  font-style: normal;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.25, 1);
+}
+.porto-hubungi:hover .porto-hubungi-teks i {
+  transform: translateY(-100%);
+}
+
+/* tombol menu persegi di kanan atas, dua garis */
+html.porto-kepala-baru .fo {
+  top: 18px;
+  right: 20px;
+  bottom: auto;
+  left: auto;
+  z-index: 345;
+}
+html.porto-kepala-baru body.porto-di-kaki .fo {
+  translate: none;
+}
+html.porto-kepala-baru .fo-tombol {
+  width: 58px;
+  height: 58px;
+  border: 2px solid #23261a;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+  transform: none;
+  transition: background-color 0.25s;
+}
+html.porto-kepala-baru .fo-tombol:hover {
+  background: var(--red);
+  box-shadow: none;
+  transform: none;
+}
+html.porto-kepala-baru .fo-tombol span {
+  position: absolute;
+  right: auto;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #23261a;
+  transform: none;
+  opacity: 1;
+  transition:
+    left 0.35s cubic-bezier(0.65, 0, 0.25, 1),
+    width 0.35s cubic-bezier(0.65, 0, 0.25, 1),
+    top 0.3s,
+    transform 0.35s;
+}
+html.porto-kepala-baru .fo-tombol span:nth-child(1) {
+  top: 21px;
+  left: 22px;
+  width: 17px;
+}
+html.porto-kepala-baru .fo-tombol span:nth-child(2) {
+  top: 30px;
+  left: 15px;
+  width: 20px;
+}
+html.porto-kepala-baru .fo-tombol span:nth-child(3) {
+  display: none;
+}
+/* disorot: kedua garis bertukar posisi */
+html.porto-kepala-baru .fo-tombol:hover span:nth-child(1) {
+  left: 15px;
+  width: 20px;
+}
+html.porto-kepala-baru .fo-tombol:hover span:nth-child(2) {
+  left: 22px;
+  width: 17px;
+}
+/* menu terbuka: menjadi tanda silang */
+html.porto-kepala-baru .fo.buka .fo-tombol {
+  background: var(--red);
+}
+html.porto-kepala-baru .fo.buka .fo-tombol span:nth-child(1),
+html.porto-kepala-baru .fo.buka .fo-tombol span:nth-child(2) {
+  top: 26px;
+  left: 16px;
+  width: 22px;
+}
+html.porto-kepala-baru .fo.buka .fo-tombol span:nth-child(1) {
+  transform: rotate(45deg);
+}
+html.porto-kepala-baru .fo.buka .fo-tombol span:nth-child(2) {
+  transform: rotate(-45deg);
+}
+html.porto-kepala-baru body.porto-menu-terbuka .fo {
+  z-index: 410;
+}
+body.porto-menu-terbuka .porto-nama,
+body.porto-menu-terbuka .porto-hubungi {
+  z-index: 405;
+}
+
+/* menu turun dari atas seperti tirai */
+html.porto-kepala-baru .porto-menu {
+  padding-top: 96px;
+  clip-path: inset(0 0 100% 0 round 0 0 60px 60px);
+  transition: clip-path 0.75s cubic-bezier(0.77, 0, 0.18, 1);
+}
+html.porto-kepala-baru .porto-menu.buka {
+  clip-path: inset(0 0 0 0 round 0 0 0 0);
+}
+@media (min-width: 901px) {
+  html.porto-kepala-baru .porto-menu-foto {
+    padding: 8px 6px 40px;
+  }
+}
+
+/* tombol suara pindah ke kanan bawah */
+html.porto-kepala-baru .porto-suara {
+  left: auto;
+  right: 20px;
+  bottom: 20px;
+}
+
+/* hero satu layar */
+@media (min-width: 1001px) {
+  html.porto-kepala-baru #hero.hero {
+    display: block;
+    height: 100vh;
+    min-height: 640px;
+    padding: 0;
+  }
+  html.porto-kepala-baru #hero .wm {
+    position: absolute;
+    top: 15vh;
+    left: 4vw;
+    right: 4vw;
+    width: auto;
+    margin: 0;
+  }
+  html.porto-kepala-baru #hero .stage {
+    position: static;
+    display: block;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  html.porto-kepala-baru #hero .portrait {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 2;
+    width: auto;
+    height: min(90vh, 62vw);
+    max-width: none;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    translate: -50% 0;
+  }
+  html.porto-kepala-baru #hero .hl {
+    position: absolute;
+    left: 4vw;
+    bottom: 8vh;
+    z-index: 3;
+    padding: 0;
+  }
+  html.porto-kepala-baru #hero .hr {
+    position: absolute;
+    right: 4vw;
+    bottom: calc(8vh + 40px);
+    z-index: 3;
+    width: min(360px, 27vw);
+    padding: 0;
+  }
+  html.porto-kepala-baru #hero .portrait .porto-ttd {
+    right: -2%;
+    bottom: 5%;
+    width: 56%;
+  }
+}
+@media (min-width: 1001px) and (max-height: 760px) {
+  html.porto-kepala-baru #hero .hr .d {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  html.porto-kepala-baru #hero .hr .stats {
+    display: none;
+  }
+}
+.porto-hud-bawah {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 18px 10px;
+}
+@media (max-width: 1000px) {
+  html.porto-kepala-baru #hero.hero {
+    padding-top: 104px;
+  }
+}
+@media (max-width: 640px) {
+  .porto-nama {
+    left: 14px;
+    top: 14px;
+  }
+  .porto-nama em {
+    font-size: 23px;
+  }
+  .porto-nama strong {
+    font-size: 18px;
+  }
+  .porto-mono {
+    display: none;
+  }
+  .porto-hubungi {
+    right: 72px;
+    top: 14px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+  .porto-hubungi-teks {
+    display: none;
+  }
+  html.porto-kepala-baru .fo {
+    top: 14px;
+    right: 14px;
+  }
+  html.porto-kepala-baru .fo-tombol {
+    width: 48px;
+    height: 48px;
+  }
+  html.porto-kepala-baru .fo-tombol span:nth-child(1) {
+    top: 16px;
+    left: 18px;
+    width: 15px;
+  }
+  html.porto-kepala-baru .fo-tombol span:nth-child(2) {
+    top: 25px;
+    left: 11px;
+    width: 18px;
+  }
+  html.porto-kepala-baru .fo.buka .fo-tombol span:nth-child(1),
+  html.porto-kepala-baru .fo.buka .fo-tombol span:nth-child(2) {
+    top: 21px;
+    left: 12px;
+    width: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.porto-kepala-baru .porto-menu {
+    transition: none;
+  }
+}
+
+/* halaman project memakai latar yang sama dengan beranda */
+html.porto-latar-halaman {
+  background: var(--bg);
+}
+html.porto-latar-halaman body {
+  background: transparent;
+}
+html.porto-latar-halaman #aurora {
+  display: none;
+}
+
+/* animasi masuk: nama di bawah layar */
+.porto-intro .porto-pt-teks {
+  top: auto;
+  bottom: 34px;
+  font-size: 18px;
+}
+
+a.porto-sisi {
+  text-decoration: none;
+}
+
+/* tanda silang saat menu terbuka: kedua garis harus terlihat */
+html.porto-kepala-baru .fo.buka .fo-tombol span:nth-child(1),
+html.porto-kepala-baru .fo.buka .fo-tombol span:nth-child(2) {
+  opacity: 1;
+}
+
+/* ---------- ukuran mengikuti landonorris.com: tombol selebar 4,15% layar, mengecil setelah digulir ---------- */
+html.porto-kepala-baru {
+  --tb: clamp(44px, 4.15vw, 64px);
+  --tepi: clamp(12px, 1.17vw, 18px);
+}
+html.porto-kepala-baru.porto-digulir {
+  --tb: clamp(40px, 3.45vw, 53px);
+}
+html.porto-kepala-baru .porto-nama {
+  left: var(--tepi);
+  top: var(--tepi);
+}
+html.porto-kepala-baru .porto-nama em {
+  font-size: calc(var(--tb) * 0.54);
+  transition: font-size 0.35s;
+}
+html.porto-kepala-baru .porto-nama strong {
+  font-size: calc(var(--tb) * 0.43);
+  transition: font-size 0.35s;
+}
+html.porto-kepala-baru .porto-mono {
+  top: calc(var(--tepi) + 6px);
+  width: clamp(30px, 2.55vw, 40px);
+}
+html.porto-kepala-baru .porto-hubungi {
+  right: calc(var(--tepi) + var(--tb) + 9px);
+  top: var(--tepi);
+  height: var(--tb);
+  gap: calc(var(--tb) * 0.17);
+  padding: 0 calc(var(--tb) * 0.32);
+  border-radius: 7px;
+  font-size: calc(var(--tb) * 0.245);
+  transition:
+    height 0.35s,
+    padding 0.35s,
+    font-size 0.35s,
+    right 0.35s,
+    background-color 0.25s;
+}
+html.porto-kepala-baru .porto-hubungi svg {
+  width: calc(var(--tb) * 0.31);
+  height: calc(var(--tb) * 0.31);
+}
+html.porto-kepala-baru .fo {
+  top: var(--tepi);
+  right: var(--tepi);
+}
+html.porto-kepala-baru .fo-tombol {
+  width: var(--tb);
+  height: var(--tb);
+  border-radius: 9px;
+  transition:
+    width 0.35s,
+    height 0.35s,
+    background-color 0.25s;
+}
+html.porto-kepala-baru .fo-tombol span {
+  height: 2px;
+}
+html.porto-kepala-baru .fo-tombol span:nth-child(1) {
+  top: 37%;
+  left: 38%;
+  width: 31%;
+}
+html.porto-kepala-baru .fo-tombol span:nth-child(2) {
+  top: 55%;
+  left: 26%;
+  width: 37%;
+}
+html.porto-kepala-baru .fo-tombol:hover span:nth-child(1) {
+  left: 26%;
+  width: 37%;
+}
+html.porto-kepala-baru .fo-tombol:hover span:nth-child(2) {
+  left: 38%;
+  width: 31%;
+}
+html.porto-kepala-baru .fo.buka .fo-tombol span:nth-child(1),
+html.porto-kepala-baru .fo.buka .fo-tombol span:nth-child(2) {
+  top: 47%;
+  left: 27%;
+  width: 45%;
+}
+@media (max-width: 640px) {
+  html.porto-kepala-baru .porto-hubungi {
+    width: var(--tb);
+    padding: 0;
+  }
+  html.porto-kepala-baru .porto-hubungi svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ---------- menu: foto tersingkap dari bawah, tombol bawah menyusul ---------- */
+.porto-menu-foto > div {
+  clip-path: inset(100% 0 0 0 round 12px);
+  transition: clip-path 0.85s cubic-bezier(0.75, 0, 0.15, 1) 0.15s;
+}
+.porto-menu-foto > div:nth-child(2) {
+  transition-delay: 0.23s;
+}
+.porto-menu-foto > div:nth-child(3) {
+  transition-delay: 0.31s;
+}
+.porto-menu-foto > div:nth-child(4) {
+  transition-delay: 0.39s;
+}
+.porto-menu.buka .porto-menu-foto > div {
+  clip-path: inset(0 0 0 0 round 12px);
+}
+.porto-menu .porto-menu-bawah,
+.porto-menu .porto-menu-sosmed {
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity 0.4s 0.55s,
+    translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s;
+}
+.porto-menu.buka .porto-menu-bawah,
+.porto-menu.buka .porto-menu-sosmed {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .porto-menu-foto > div {
+    clip-path: none;
+    transition: none;
+  }
+  .porto-menu .porto-menu-bawah,
+  .porto-menu .porto-menu-sosmed {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+}

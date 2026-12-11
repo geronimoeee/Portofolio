@@ -1,0 +1,218 @@
+/* porto-unggulan.css — bagian "project unggulan" (porto-unggulan.js) */
+.porto-unggulan {
+  position: relative;
+  height: 440vh;
+}
+.pu-tempel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+}
+
+/* judul */
+.pu-judul {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font: 400 clamp(64px, 13.5vw, 230px) / 0.9 var(--bb);
+  text-transform: uppercase;
+  color: var(--tx);
+}
+.pu-kata {
+  display: flex;
+  overflow: hidden;
+  padding: 0.03em 0.04em;
+  will-change: transform;
+}
+.pu-kata b {
+  display: block;
+  font-weight: 400;
+  transform: translate3d(0, 112%, 0);
+}
+.pu-kata + .pu-kata {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--red);
+}
+.pu-tangan {
+  position: absolute;
+  top: calc(50% + clamp(64px, 13.5vw, 230px) * 0.7);
+  left: 52%;
+  rotate: -9deg;
+  white-space: nowrap;
+  font: 600 clamp(44px, 7.4vw, 124px) / 1 "Caveat", cursive;
+  font-style: normal;
+  text-transform: none;
+  color: var(--red);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  clip-path: inset(-30% 100% -30% -5%);
+}
+
+/* tirai */
+.pu-tirai {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #22261a;
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
+}
+.pu-nama {
+  position: absolute;
+  left: 0;
+  top: 13vh;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font: 400 clamp(120px, 23vw, 380px) / 1 var(--bb);
+  color: transparent;
+  -webkit-text-stroke: 2px var(--red);
+  opacity: 0.22;
+  will-change: transform;
+}
+
+/* panggung layar */
+.pu-panggung {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(64vw, 118vh);
+  aspect-ratio: 1918 / 895;
+  translate: -50% -50%;
+  will-change: transform;
+}
+.pu-layar {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+  will-change: transform;
+}
+.pu-layar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transform-origin: 50% 0;
+}
+.pu-layar.utama {
+  z-index: 2;
+  transform-origin: 50% 100%;
+}
+.pu-layar.utama img + img {
+  clip-path: inset(100% 0 0 0);
+}
+.pu-layar.sisi {
+  opacity: 0;
+  filter: brightness(0.6);
+}
+
+/* tab halaman dengan garis isian */
+.pu-tab {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: min(720px, 88vw);
+  translate: -50% 0;
+  opacity: 0;
+}
+.pu-tab button {
+  padding: 0 0 4px;
+  border: 0;
+  background: none;
+  color: #f4f4ed;
+  text-align: left;
+  font: 800 clamp(11px, 1.2vw, 15px) "Plus Jakarta Sans", sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.pu-tab button span {
+  opacity: 0.45;
+  transition: opacity 0.25s;
+}
+.pu-tab button.aktif span,
+.pu-tab button:hover span {
+  opacity: 1;
+}
+.pu-tab i {
+  position: relative;
+  display: block;
+  height: 4px;
+  margin-bottom: 9px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(244, 244, 237, 0.2);
+}
+.pu-tab i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: scaleX(var(--isi, 0));
+  transform-origin: left;
+}
+.pu-tab button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+/* penutup: nama project dan tombol */
+.pu-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 70px 6% 30px;
+  background: linear-gradient(transparent, rgba(12, 14, 9, 0.96) 55%);
+  color: #f4f4ed;
+  opacity: 0;
+  pointer-events: none;
+}
+.pu-info h2 {
+  font: 400 clamp(48px, 6.6vw, 104px) / 0.9 var(--bb);
+}
+.pu-info p {
+  max-width: 52ch;
+}
+
+@media (max-width: 800px) {
+  .pu-panggung {
+    top: 45%;
+    width: 90vw;
+  }
+  .pu-layar {
+    border-radius: 10px;
+  }
+  .pu-tangan {
+    left: 36%;
+  }
+  .pu-tab {
+    bottom: 78px;
+    gap: 8px;
+    width: calc(100vw - 32px);
+  }
+  .pu-info {
+    padding-bottom: 86px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-unggulan {
+    height: 100vh;
+  }
+}

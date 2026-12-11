@@ -1,0 +1,4 @@
+Taruh lagu milikmu di sini dengan nama musik.mp3.
+Situs otomatis memakainya sebagai musik pemutar piringan hitam di ruangan.
+Bila berkas ini tidak ada, dipakai lo-fi buatan WebAudio.
+Pakai lagu yang kamu punya haknya (buatan sendiri atau berlisensi bebas), karena situs ini publik.

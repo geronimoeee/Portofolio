@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (sessionStorage.getItem("fx-pt") === "1" ||
+            (!/[?&]intro=off/.test(location.search) &&
+              !(nav && nav.type === "back_forward")))
+        ) {
+          document.documentElement.classList.add("fx-pt-in");
+          setTimeout(function () {
+            document.documentElement.classList.remove("fx-pt-in");
+          }, 7000);
+        }
+      } catch (e) {}
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#111112" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://my-porto-kk.vercel.app/projects/warkop-konco.html"
+    />
+    <link
+      rel="canonical"
+      href="https://my-porto-kk.vercel.app/projects/warkop-konco.html"
+    />
+    <meta property="og:title" content="Warkop Konco – Kaka Anditya Pambayung" />
+    <meta
+      property="og:description"
+      content="A coffee ordering app for customers and staff, with a custom drink builder and live order tracking. Built with Expo, TypeScript, and Firebase."
+    />
+    <meta />
+    <meta
+      property="og:image"
+      content="https://my-porto-kk.vercel.app/assets/img/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Warkop Konco – Kaka Anditya Pambayung</title>
+    <meta
+      name="description"
+      content="Warkop Konco: a coffee ordering app for customers and staff, with a custom drink builder, live order tracking, attendance, and reports, built with Expo, TypeScript, and Firebase."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23d2ff00'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='black' font-family='Impact'%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/lando-fx.css" />
+    <link rel="stylesheet" href="../assets/css/features.css" />
+    <link rel="stylesheet" href="../assets/css/porto.css" />
+    <link rel="stylesheet" href="../assets/css/porto-lando2.css" />
+    <link rel="stylesheet" href="../assets/css/porto-kepala.css" />
+    <link rel="stylesheet" href="../assets/css/porto-tambahan.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../assets/img/icon-192.png" />
+    <style>
+      /* "Technologies Used" tiles */
+      .tk {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 22px 26px;
+        margin-top: 6px;
+      }
+      .tk > div {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .tk i {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--red);
+        color: #000;
+        font: 800 12px var(--mono);
+        font-style: normal;
+      }
+      .tk b {
+        display: block;
+        font: 700 15px var(--sans);
+        color: var(--tx);
+        margin-bottom: 4px;
+      }
+      .tk p {
+        color: var(--mu);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+      }
+      .ds .lk {
+        color: var(--red);
+        text-decoration: none;
+        border-bottom: 1px solid currentColor;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="aurora" aria-hidden="true"></canvas>
+    <header class="dock">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html#hero" aria-label="Home"
+          ><i>KA</i>Kaka Anditya Pambayung</a
+        >
+        <div class="nl">
+          <a href="../index.html#about" data-id="Tentang">About</a>
+          <a href="../index.html#skills" data-id="Keahlian">Skills</a>
+          <a href="../index.html#projects" data-id="Proyek">Projects</a>
+          <a href="../index.html#certs" data-id="Sertifikasi">Certifications</a>
+        </div>
+        <div class="dr">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en">
+              EN
+            </button>
+            <button type="button" class="lang-btn" data-lang="id">ID</button>
+          </div>
+          <a class="cta" href="../index.html#contact" data-id="KONTAK →"
+            >CONTACT →</a
+          >
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section id="detail" style="display: block">
+        <a
+          class="back mono"
+          href="../index.html#projects"
+          data-id="← KEMBALI KE PROJECT"
+          >← BACK TO PROJECTS</a
+        >
+        <div class="sh">
+          <div class="chip mono" data-id="APLIKASI MOBILE">MOBILE APP</div>
+          <h2>Warkop Konco</h2>
+          <p
+            data-id="Aplikasi pesan kopi untuk kedai. Pembeli bisa meracik minumannya sendiri dan melacak pesanan, sementara staf mengurus antrean, absensi, dan laporan dari aplikasi yang sama."
+          >
+            A coffee shop ordering app. Customers build their own drink and
+            follow the order live, while staff run the queue, attendance, and
+            reports from the same app.
+          </p>
+        </div>
+
+        <div class="gal gc">
+          <div class="gs tall">
+            <img
+              id="gim"
+              alt="Warkop Konco preview"
+              src="../assets/img/projects/warkop-konco/warkop1.webp"
+            /><span class="gn" id="gnn"></span
+            ><button class="ga l" aria-label="Previous image">‹</button
+            ><button class="ga r" aria-label="Next image">›</button>
+          </div>
+          <div class="th">
+            <button aria-label="Image 1">
+              <img
+                alt=""
+                data-label="Warkop Konco – Home"
+                src="../assets/img/projects/warkop-konco/warkop1.webp"
+              />
+            </button>
+            <button aria-label="Image 2">
+              <img
+                alt=""
+                data-label="Warkop Konco – Menu"
+                src="../assets/img/projects/warkop-konco/warkop2.webp"
+              />
+            </button>
+            <button aria-label="Image 3">
+              <img
+                alt=""
+                data-label="Warkop Konco – Drink detail"
+                src="../assets/img/projects/warkop-konco/warkop3.webp"
+              />
+            </button>
+            <button aria-label="Image 4">
+              <img
+                alt=""
+                data-label="Warkop Konco – Build your own drink"
+                src="../assets/img/projects/warkop-konco/warkop4.webp"
+              />
+            </button>
+            <button aria-label="Image 5">
+              <img
+                alt=""
+                data-label="Warkop Konco – Checkout"
+                src="../assets/img/projects/warkop-konco/warkop5.webp"
+              />
+            </button>
+            <button aria-label="Image 6">
+              <img
+                alt=""
+                data-label="Warkop Konco – Order tracking"
+                src="../assets/img/projects/warkop-konco/warkop6.webp"
+              />
+            </button>
+            <button aria-label="Image 7">
+              <img
+                alt=""
+                data-label="Warkop Konco – Staff home"
+                src="../assets/img/projects/warkop-konco/warkop7.webp"
+              />
+            </button>
+            <button aria-label="Image 8">
+              <img
+                alt=""
+                data-label="Warkop Konco – Order queue"
+                src="../assets/img/projects/warkop-konco/warkop8.webp"
+              />
+            </button>
+          </div>
+        </div>
+
+        <div class="dg">
+          <div class="dm">
+            <section>
+              <span class="mono">01 // OVERVIEW</span>
+              <h3 data-id="Konteks Project">Project Context</h3>
+              <p
+                data-id="Warkop Konco membuat pembeli bisa pesan kopi tanpa antre. Ada dua sisi dalam satu aplikasi: untuk pembeli dan untuk staf kedai. Tangkapan layar diambil dari versi web dengan data contoh."
+              >
+                Warkop Konco lets customers order coffee without queuing. It has
+                two sides in one app: one for customers and one for the shop
+                staff. The screenshots come from the web version with sample
+                data.
+              </p>
+            </section>
+
+            <section>
+              <span class="mono">02 // ENGINEERING</span>
+              <h3 data-id="Arsitektur &amp; Implementasi">
+                Architecture &amp; Implementation
+              </h3>
+              <p
+                data-id="Aplikasi ditulis dengan TypeScript memakai Expo dan Expo Router, jadi kode yang sama jalan di HP dan di browser. Menu, pesanan, dan stok tersinkron realtime lewat Firestore, sehingga pesanan baru langsung muncul di layar staf."
+              >
+                The app is written in TypeScript with Expo and Expo Router, so
+                the same code runs on phones and in the browser. Menu, orders,
+                and stock are synced in realtime through Firestore, so a new
+                order shows up on the staff screen right away.
+              </p>
+              <p
+                data-id="Harga yang dikirim dari HP tidak dipercaya. Fungsi di server membaca menu resmi lalu menghitung ulang harga, ongkir, diskon, dan poin sebelum pesanan disimpan. Firestore Security Rules membatasi apa yang boleh dibaca dan diubah tiap peran."
+              >
+                Prices sent by the phone are not trusted. A server function
+                reads the official menu and recalculates the price, delivery
+                fee, discount, and points before an order is saved. Firestore
+                security rules limit what each role can read and change.
+              </p>
+            </section>
+
+            <section>
+              <span class="mono">03 // FEATURES</span>
+              <h3 data-id="Fitur Utama">Key Technical Features</h3>
+              <div class="fg">
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Racik minuman sendiri dari 65 bahan, gelasnya terisi lapis demi lapis"
+                    >Build your own drink from 65 ingredients, with the glass
+                    filling layer by layer</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Pesan untuk diambil, diminum di meja, atau diantar"
+                    >Order for pickup, dine in at a table, or delivery</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Lacak pesanan secara langsung dari diterima sampai siap"
+                    >Live order tracking from received to ready</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Bayar tunai, atau online lewat Midtrans kalau diaktifkan kedai"
+                    >Cash payment, or online payment through Midtrans when the
+                    shop enables it</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span data-id="Voucher, poin belanja, dan tingkatan member"
+                    >Vouchers, loyalty points, and member levels</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Tampilan terpisah untuk admin, barista, dan waiter"
+                    >Separate screens for admin, barista, and waiter</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Absensi staf yang dicek terhadap lokasi kedai dan jam shift"
+                    >Staff attendance checked against the shop location and
+                    shift hours</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span data-id="Cek kas, stok bahan, dan laporan penjualan"
+                    >Cash drawer check, ingredient stock, and sales
+                    reports</span
+                  >
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <span class="mono">04 // TECH STACK</span>
+              <h3 data-id="Teknologi yang Digunakan">Technologies Used</h3>
+              <div class="tk">
+                <div>
+                  <i>EX</i>
+                  <div>
+                    <b>Expo &amp; React Native</b>
+                    <p
+                      data-id="Satu kode TypeScript untuk aplikasi HP dan versi web."
+                    >
+                      One TypeScript codebase for the mobile app and the web
+                      version.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <i>FB</i>
+                  <div>
+                    <b>Firebase</b>
+                    <p
+                      data-id="Login, database realtime, dan aturan keamanan untuk tiap peran."
+                    >
+                      Sign in, realtime database, and security rules for every
+                      role.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <i>API</i>
+                  <div>
+                    <b>Vercel Functions</b>
+                    <p
+                      data-id="Membuat pesanan di server dan menghitung ulang semua harga di sana."
+                    >
+                      Creates orders on the server and recalculates every price
+                      there.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <i>RP</i>
+                  <div>
+                    <b>Midtrans</b>
+                    <p
+                      data-id="Pembayaran online lewat QRIS, e-wallet, atau transfer bank."
+                    >
+                      Online payment with QRIS, e-wallet, or bank transfer.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="gc ds">
+            <h4 data-id="DETAIL PROJECT">PROJECT DETAILS</h4>
+            <dl>
+              <div>
+                <dt data-id="KATEGORI">CATEGORY</dt>
+                <dd data-id="APLIKASI MOBILE">MOBILE APP</dd>
+              </div>
+              <div>
+                <dt data-id="TAHUN">DATE</dt>
+                <dd>2026</dd>
+              </div>
+              <div>
+                <dt data-id="PERAN">ROLE</dt>
+                <dd data-id="Pengembang Mobile">Mobile Developer</dd>
+              </div>
+              <div>
+                <dt data-id="PLATFORM">PLATFORM</dt>
+                <dd>Android, iOS, Web</dd>
+              </div>
+            </dl>
+            <div class="tags">
+              <span class="tag">Expo</span><span class="tag">TypeScript</span
+              ><span class="tag">Firebase</span
+              ><span class="tag">Midtrans</span>
+            </div>
+          </aside>
+        </div>
+
+        <a class="nx gc" href="../index.html#projects">
+          <div>
+            <span class="mono" data-id="KEMBALI">BACK TO</span>
+            <h3 data-id="SEMUA PROJECT">ALL PROJECTS</h3>
+            <p data-id="Lihat project lain di portfolio ini.">
+              See the other projects in this portfolio.
+            </p>
+          </div>
+          <b aria-hidden="true">→</b>
+        </a>
+      </section>
+    </main>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/vendor/gsap.min.js"></script>
+    <script src="../assets/vendor/SplitText.min.js"></script>
+    <script src="../assets/js/porto-transisi.js"></script>
+    <script src="../assets/js/lando-fx.js"></script>
+    <script src="../assets/js/detail.js"></script>
+    <script src="../assets/js/palette.js"></script>
+    <script src="../assets/js/pwa.js"></script>
+    <!-- Library tambahan -->
+    <script src="../assets/vendor/three.min.js"></script>
+    <script src="../assets/js/porto-cair.js"></script>
+    <script src="../assets/vendor/three-GLTFLoader.js"></script>
+    <script src="../assets/vendor/three-DRACOLoader.js"></script>
+    <script src="../assets/js/porto-draco.js"></script>
+    <script src="../assets/vendor/rough-notation.iife.js"></script>
+    <script src="../assets/vendor/lottie_light.min.js"></script>
+    <script src="../assets/vendor/ScrollTrigger.min.js"></script>
+    <script src="../assets/vendor/motion.js"></script>
+    <script src="../assets/vendor/lenis.min.js"></script>
+    <script src="../assets/js/porto-umum.js"></script>
+    <script src="../assets/js/porto-proyek.js"></script>
+    <script src="../assets/js/porto-kopi.js"></script>
+    <script src="../assets/js/porto-detail.js"></script>
+    <script src="../assets/js/porto-garis.js"></script>
+    <script src="../assets/js/porto-kepala.js"></script>
+    <script src="../assets/js/porto-lando2.js"></script>
+    <script src="../assets/js/porto-tambahan.js"></script>
+    <script src="../assets/js/porto-animasi.js"></script>
+  </body>
+</html>
