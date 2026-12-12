@@ -4,13 +4,13 @@ Personal portfolio site of an Informatics Engineering student and developer. Sta
 
 ## Pages
 
-| File | Content |
-|---|---|
-| `index.html` | Home: hero, 3D story room, about, skills, projects, certificates, contact |
-| `on-web.html` | Web projects |
-| `on-mobile.html` | Mobile projects |
-| `projects/*.html` | Case studies: RocketPrintz, Kurasi, Warkop Konco |
-| `404.html` | Not-found page |
+| File              | Content                                                                   |
+| ----------------- | ------------------------------------------------------------------------- |
+| `index.html`      | Home: hero, 3D story room, about, skills, projects, certificates, contact |
+| `on-web.html`     | Web projects                                                              |
+| `on-mobile.html`  | Mobile projects                                                           |
+| `projects/*.html` | Case studies: RocketPrintz, Kurasi, Warkop Konco                          |
+| `404.html`        | Not-found page                                                            |
 
 ## Built with
 

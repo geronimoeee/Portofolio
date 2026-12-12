@@ -69,7 +69,9 @@
   scale: 1;
 }
 .porto-lencana span {
-  font: 800 11px "Plus Jakarta Sans", sans-serif;
+  font:
+    800 11px "Plus Jakarta Sans",
+    sans-serif;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #f4f4ed;

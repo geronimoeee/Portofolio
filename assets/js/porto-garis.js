@@ -103,7 +103,11 @@
       var i, j;
       for (j = 0; j < bar; j++)
         for (i = 0; i < kol; i++)
-          nilai[j * kol + i] = derau((i * S) / skala + 4.3 + gx * 0.55 + detik * 0.018, (j * S) / skala + 1.7 + gy * 0.55, detik * cepat);
+          nilai[j * kol + i] = derau(
+            (i * S) / skala + 4.3 + gx * 0.55 + detik * 0.018,
+            (j * S) / skala + 1.7 + gy * 0.55,
+            detik * cepat,
+          );
       x.clearRect(0, 0, L, T);
       x.strokeStyle = warna;
       x.lineWidth = 1.15;
@@ -117,10 +121,14 @@
               d = nilai[(j + 1) * kol + i + 1],
               e = nilai[(j + 1) * kol + i];
             var t = [];
-            if (a < tinggi !== b < tinggi) t.push(i + (tinggi - a) / (b - a), j);
-            if (b < tinggi !== d < tinggi) t.push(i + 1, j + (tinggi - b) / (d - b));
-            if (e < tinggi !== d < tinggi) t.push(i + (tinggi - e) / (d - e), j + 1);
-            if (a < tinggi !== e < tinggi) t.push(i, j + (tinggi - a) / (e - a));
+            if (a < tinggi !== b < tinggi)
+              t.push(i + (tinggi - a) / (b - a), j);
+            if (b < tinggi !== d < tinggi)
+              t.push(i + 1, j + (tinggi - b) / (d - b));
+            if (e < tinggi !== d < tinggi)
+              t.push(i + (tinggi - e) / (d - e), j + 1);
+            if (a < tinggi !== e < tinggi)
+              t.push(i, j + (tinggi - a) / (e - a));
             for (var p = 0; p + 3 < t.length; p += 4) {
               x.moveTo(t[p] * S, t[p + 1] * S);
               x.lineTo(t[p + 2] * S, t[p + 3] * S);
@@ -146,7 +154,15 @@
       if (kini - lama < (ponsel ? 140 : 50)) return; // 20 gambar per detik, di ponsel 7
       if (lama && tertutup()) return;
       /* di ponsel: berhenti selama digulir, dan kanvas yang sangat tinggi cukup digambar sekali */
-      if (ponsel && lama && (kini - guliran < 160 || (T > innerHeight * 1.5 && c.clientHeight === T && c.clientWidth === L))) return;
+      if (
+        ponsel &&
+        lama &&
+        (kini - guliran < 160 ||
+          (T > innerHeight * 1.5 &&
+            c.clientHeight === T &&
+            c.clientWidth === L))
+      )
+        return;
       lama = kini;
       gambar(kini / 1000);
     }

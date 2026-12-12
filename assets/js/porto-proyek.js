@@ -246,11 +246,20 @@
     blok.appendChild(lengket);
     sebelum.parentNode.insertBefore(blok, sebelum);
 
-    var P = U.panggung(wadah, { fov: 30, ambien: 0.65, terang: 0.55, gambar: gambar });
+    var P = U.panggung(wadah, {
+      fov: 30,
+      ambien: 0.65,
+      terang: 0.55,
+      gambar: gambar,
+    });
     var serat = teksturKertas();
     var kulit = [];
     function berkulit(warnaJadi) {
-      var m = new T.MeshStandardMaterial({ map: serat, roughness: 0.92, side: T.DoubleSide });
+      var m = new T.MeshStandardMaterial({
+        map: serat,
+        roughness: 0.92,
+        side: T.DoubleSide,
+      });
       kulit.push({ m: m, jadi: U.warna(warnaJadi) });
       return m;
     }
@@ -269,16 +278,31 @@
     if (location.protocol !== "file:") {
       var foto = new Image();
       foto.onload = function () {
-        var s = hp ? Math.max(540 / foto.naturalWidth, 1170 / foto.naturalHeight) : 1280 / foto.naturalWidth;
+        var s = hp
+          ? Math.max(540 / foto.naturalWidth, 1170 / foto.naturalHeight)
+          : 1280 / foto.naturalWidth;
         x.fillStyle = "#f8fafc";
         x.fillRect(0, 0, gambarLayar.w, gambarLayar.h);
-        x.drawImage(foto, (gambarLayar.w - foto.naturalWidth * s) / 2, 0, foto.naturalWidth * s, foto.naturalHeight * s);
+        x.drawImage(
+          foto,
+          (gambarLayar.w - foto.naturalWidth * s) / 2,
+          0,
+          foto.naturalWidth * s,
+          foto.naturalHeight * s,
+        );
         pulau();
         gambarLayar.t.needsUpdate = true;
       };
-      foto.src = alamatFoto || "../assets/img/projects/" + (hp ? "kurasi/kurasi1.webp" : "rocketprintz/rocketprintz2.png");
+      foto.src =
+        alamatFoto ||
+        "../assets/img/projects/" +
+          (hp ? "kurasi/kurasi1.webp" : "rocketprintz/rocketprintz2.png");
     }
-    var layarMat = new T.MeshBasicMaterial({ map: gambarLayar.t, transparent: true, opacity: 0 });
+    var layarMat = new T.MeshBasicMaterial({
+      map: gambarLayar.t,
+      transparent: true,
+      opacity: 0,
+    });
 
     var alat = new T.Group();
     var isi = new T.Group();
@@ -289,7 +313,14 @@
       dasarGrup = null,
       tutupPoros = null;
     if (hp) {
-      var badan = jaring(1.5, 3.05, 0.16, 0.48, berkulit("#0b0c0e"), berkulit("#8d877d"));
+      var badan = jaring(
+        1.5,
+        3.05,
+        0.16,
+        0.48,
+        berkulit("#0b0c0e"),
+        berkulit("#8d877d"),
+      );
       var kaca = new T.Mesh(new T.PlaneGeometry(1.39, 2.93), layarMat);
       kaca.position.z = 0.008;
       badan.grup.add(kaca);
@@ -297,23 +328,41 @@
       isi.add(badan.grup);
       bagian.push(badan);
     } else {
-      var dasar = jaring(3.3, 2.15, 0.1, 0.3, berkulit("#b9bcc3"), berkulit("#a5a8b0"));
+      var dasar = jaring(
+        3.3,
+        2.15,
+        0.1,
+        0.3,
+        berkulit("#b9bcc3"),
+        berkulit("#a5a8b0"),
+      );
       dasar.grup.rotation.x = -Math.PI / 2;
       dasarGrup = dasar.grup;
       isi.add(dasarGrup);
       var tuts = U.kanvas(660, 430);
       tuts.x.fillStyle = "#17181b";
       for (var b = 0; b < 5; b++)
-        for (var k = 0; k < 13; k++) tuts.x.fillRect(52 + k * 43, 36 + b * 38, 37, 32);
+        for (var k = 0; k < 13; k++)
+          tuts.x.fillRect(52 + k * 43, 36 + b * 38, 37, 32);
       tuts.x.strokeStyle = "#6c6f77";
       tuts.x.lineWidth = 3;
       tuts.x.strokeRect(205, 252, 250, 150);
-      var papan = new T.Mesh(new T.PlaneGeometry(3.3, 2.15), new T.MeshBasicMaterial({ map: tuts.t, transparent: true, opacity: 0 }));
+      var papan = new T.Mesh(
+        new T.PlaneGeometry(3.3, 2.15),
+        new T.MeshBasicMaterial({ map: tuts.t, transparent: true, opacity: 0 }),
+      );
       papan.position.z = 0.006;
       dasarGrup.add(papan);
       tambahan.push(papan.material);
       tutupPoros = new T.Group();
-      var tutup = jaring(3.3, 2.15, 0.06, 0.3, berkulit("#0b0c0e"), berkulit("#b9bcc3"));
+      var tutup = jaring(
+        3.3,
+        2.15,
+        0.06,
+        0.3,
+        berkulit("#0b0c0e"),
+        berkulit("#b9bcc3"),
+      );
       tutup.grup.rotation.x = -Math.PI / 2;
       tutup.grup.position.z = -1.075;
       var kacaL = new T.Mesh(new T.PlaneGeometry(3.14, 1.96), layarMat);
@@ -325,8 +374,16 @@
     }
 
     var TEKS = {
-      id: ["Selembar kertas.", "Dilipat jadi rancangan.", hp ? "Jadi aplikasi di HP." : "Jadi sistem yang berjalan."],
-      en: ["A blank sheet.", "Folded into a plan.", hp ? "Now it is an app." : "Now it is a working system."],
+      id: [
+        "Selembar kertas.",
+        "Dilipat jadi rancangan.",
+        hp ? "Jadi aplikasi di HP." : "Jadi sistem yang berjalan.",
+      ],
+      en: [
+        "A blank sheet.",
+        "Folded into a plan.",
+        hp ? "Now it is an app." : "Now it is a working system.",
+      ],
     };
     var maju = 0,
       kunci = "";
@@ -360,7 +417,11 @@
       if (hp) {
         /* dilipat dilihat dari belakang, lalu berbalik memperlihatkan layar */
         var balik = halus((maju - 0.62) / 0.26);
-        alat.rotation.set(-0.45 * buka * (1 - balik), (Math.PI + 0.45) * (1 - balik) + P.mx * 0.25 * (1 - jadi), 0.1 * buka);
+        alat.rotation.set(
+          -0.45 * buka * (1 - balik),
+          (Math.PI + 0.45) * (1 - balik) + P.mx * 0.25 * (1 - jadi),
+          0.1 * buka,
+        );
         /* kamera baru mendekat setelah sayap atas-bawah mulai menutup */
         jauh = 7.6 + (1 - halus((lipat - 0.55) / 0.45)) * 6.8;
         P.cam.position.set(0, 0, Math.max(jauh, jauh * (0.58 / P.aspek)));
@@ -375,12 +436,18 @@
           alasZ = tegak ? (1.35 + buka * 0.7) * pisah : 0,
           tutupZ = (tegak ? -(1.35 + buka * 0.7) * pisah : 0) - 2.15 * satu;
         dasarGrup.position.set(-lebar, 0, alasZ);
-        tutupPoros.position.set(lebar, 0.01 + Math.sin(satu * Math.PI) * 0.7, tutupZ + 1.075);
+        tutupPoros.position.set(
+          lebar,
+          0.01 + Math.sin(satu * Math.PI) * 0.7,
+          tutupZ + 1.075,
+        );
         tutupPoros.rotation.x = halus((maju - 0.72) / 0.24) * 1.3;
         isi.position.set(0, -0.55 * jadi, 0.4 * jadi);
         alat.rotation.set(0, (-0.35 * satu + P.mx * 0.2) * (1 - jadi), 0);
         if (tegak) jauh = (8.1 + pisah * buka * 3.8) / (P.aspek * 1.05);
-        else jauh = Math.max(1, 1.3 / P.aspek) * (8.2 + pisah * (3.8 + buka * 4.8));
+        else
+          jauh =
+            Math.max(1, 1.3 / P.aspek) * (8.2 + pisah * (3.8 + buka * 4.8));
         var tinggi = 1.05 - halus(maju) * 0.65;
         P.cam.position.set(0, Math.sin(tinggi) * jauh, Math.cos(tinggi) * jauh);
         P.cam.lookAt(0, 0.1 * jadi, -0.3 * satu);

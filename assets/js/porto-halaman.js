@@ -52,7 +52,10 @@
   var kontur = buat("div", "porto-kontur");
   kontur.setAttribute("aria-hidden", "true");
   document.body.insertBefore(kontur, document.body.firstChild);
-  if (window.portoGaris) window.portoGaris(kontur, { warna: web ? "rgba(255,255,255,.12)" : "rgba(20,22,12,.12)" });
+  if (window.portoGaris)
+    window.portoGaris(kontur, {
+      warna: web ? "rgba(255,255,255,.12)" : "rgba(20,22,12,.12)",
+    });
 
   /* gulir halus */
   if (window.Lenis && !diam) {
@@ -71,7 +74,13 @@
   /* ---------- hero ---------- */
   function hero(d) {
     var s = bagian("j-hero");
-    var judul = buat("h1", "j-judul", '<span class="j-kecil">On</span> <span class="j-besar">' + d.kata + "</span>");
+    var judul = buat(
+      "h1",
+      "j-judul",
+      '<span class="j-kecil">On</span> <span class="j-besar">' +
+        d.kata +
+        "</span>",
+    );
     s.appendChild(judul);
     var foto = buat("figure", "j-hero-foto");
     var img = gambar(d.foto, d.fotoAlt);
@@ -120,8 +129,15 @@
       hy += (my - hy) * 0.07;
       var y = window.scrollY;
       foto.style.transform =
-        "translate3d(" + (hx * -26).toFixed(1) + "px," + (y * 0.22 + hy * -18).toFixed(1) + "px,0) rotate(" + (hx * 1.6).toFixed(2) + "deg)";
-      judul.style.transform = "translate3d(" + (y * -0.18).toFixed(1) + "px,0,0)";
+        "translate3d(" +
+        (hx * -26).toFixed(1) +
+        "px," +
+        (y * 0.22 + hy * -18).toFixed(1) +
+        "px,0) rotate(" +
+        (hx * 1.6).toFixed(2) +
+        "deg)";
+      judul.style.transform =
+        "translate3d(" + (y * -0.18).toFixed(1) + "px,0,0)";
     });
   }
 
@@ -146,7 +162,8 @@
       if (r.top > H || r.bottom < 0) return;
       var p = diam ? 0.6 : jepit((H - r.top) / r.height);
       n.style.transform = "scale(" + (0.35 + p * 1.15).toFixed(3) + ")";
-      k.style.transform = "translate3d(" + ((0.6 - p) * 60).toFixed(2) + "vw,0,0)";
+      k.style.transform =
+        "translate3d(" + ((0.6 - p) * 60).toFixed(2) + "vw,0,0)";
     });
   }
 
@@ -230,7 +247,8 @@
     gerak.push(function () {
       x += (tx - x) * 0.14;
       y += (ty - y) * 0.14;
-      lihat.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+      lihat.style.transform =
+        "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
     });
   }
 
@@ -251,7 +269,8 @@
       lapis.forEach(function (l) {
         var r = l.e.getBoundingClientRect();
         if (r.top > H * 1.3 || r.bottom < -H * 0.3) return;
-        l.e.style.translate = "0 " + ((r.top + r.height / 2 - H / 2) * l.v).toFixed(1) + "px";
+        l.e.style.translate =
+          "0 " + ((r.top + r.height / 2 - H / 2) * l.v).toFixed(1) + "px";
       });
     });
   }
@@ -270,7 +289,10 @@
       kepala.appendChild(a);
       rel.appendChild(kepala);
       k.foto.forEach(function (d, i) {
-        var f = buat("figure", "j-ponsel " + ["tengah", "atas", "bawah"][i % 3]);
+        var f = buat(
+          "figure",
+          "j-ponsel " + ["tengah", "atas", "bawah"][i % 3],
+        );
         f.appendChild(dua(buat("figcaption"), d[1], d[2]));
         f.appendChild(gambar(d[0], d[1]));
         rel.appendChild(f);
@@ -288,7 +310,10 @@
         rel.style.transform = "";
         return;
       }
-      s.style.height = Math.round(Math.max(0, rel.offsetWidth - innerWidth) * 0.85 + innerHeight) + "px";
+      s.style.height =
+        Math.round(
+          Math.max(0, rel.offsetWidth - innerWidth) * 0.85 + innerHeight,
+        ) + "px";
     }
     ukur();
     addEventListener("resize", ukur);
@@ -297,7 +322,8 @@
       if (tegak) return;
       var r = s.getBoundingClientRect();
       if (r.top > H || r.bottom < 0) return;
-      var tuju = -jepit(-r.top / (r.height - H)) * (rel.offsetWidth - innerWidth);
+      var tuju =
+        -jepit(-r.top / (r.height - H)) * (rel.offsetWidth - innerWidth);
       x = Math.abs(tuju - x) > innerWidth ? tuju : x + (tuju - x) * 0.12;
       rel.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)";
     });
@@ -323,7 +349,13 @@
       lembar.forEach(function (a, i) {
         var jarak = i - h,
           ini = h >= 0 && i === h;
-        a.style.setProperty("--dorong", (h < 0 || ini ? 0 : (jarak > 0 ? 1 : -1) * (0.46 / Math.sqrt(Math.abs(jarak)))).toFixed(3));
+        a.style.setProperty(
+          "--dorong",
+          (h < 0 || ini
+            ? 0
+            : (jarak > 0 ? 1 : -1) * (0.46 / Math.sqrt(Math.abs(jarak)))
+          ).toFixed(3),
+        );
         a.classList.toggle("disorot", ini);
         a.style.zIndex = ini ? 20 : 10 - Math.abs(i - tengah);
       });
@@ -386,7 +418,11 @@
       en: "Systems that run in the browser. Orders, planning, and stock in <em>one place</em>, built so a print shop can drop the paper notes.",
       id: "Sistem yang jalan di browser. Order, planning, dan stok di <em>satu tempat</em>, supaya percetakan bisa lepas dari catatan kertas.",
       tautan: [
-        ["https://rocketprintz.my.id", "Visit the live site", "Buka situs aslinya"],
+        [
+          "https://rocketprintz.my.id",
+          "Visit the live site",
+          "Buka situs aslinya",
+        ],
         ["projects/rocketprintz.html", "Case study", "Studi kasus"],
       ],
     });
@@ -395,24 +431,96 @@
       "Dari <em>catatan kertas</em> ke satu sistem yang bisa <em>dipakai bersama</em> seisi toko, real time.",
     );
     raksasa("3", "User roles", "Peran pengguna");
-    angka("RocketPrintz <em>in numbers</em>", "RocketPrintz <em>dalam angka</em>", "rocketprintz/rocketprintz4.png", [
-      ["3", "Roles: admin, supervisor, operator", "Peran: admin, supervisor, operator"],
-      ["3", "Processes: orders, planning, inventory", "Proses: order, planning, persediaan"],
-      ["2", "Platforms from one codebase", "Platform dari satu kode"],
-      ["1", "Developer, from design to deploy", "Developer, dari desain sampai deploy"],
-    ]);
+    angka(
+      "RocketPrintz <em>in numbers</em>",
+      "RocketPrintz <em>dalam angka</em>",
+      "rocketprintz/rocketprintz4.png",
+      [
+        [
+          "3",
+          "Roles: admin, supervisor, operator",
+          "Peran: admin, supervisor, operator",
+        ],
+        [
+          "3",
+          "Processes: orders, planning, inventory",
+          "Proses: order, planning, persediaan",
+        ],
+        ["2", "Platforms from one codebase", "Platform dari satu kode"],
+        [
+          "1",
+          "Developer, from design to deploy",
+          "Developer, dari desain sampai deploy",
+        ],
+      ],
+    );
     tabel("What is <em>inside</em>", "Apa <em>isinya</em>", [
-      ["Dashboard", "Dasbor", "Summary of orders, plans, materials, and users", "Ringkasan order, planning, bahan, dan pengguna", "rocketprintz/rocketprintz2.png", "projects/rocketprintz.html"],
-      ["Orders", "Order", "Order management with search", "Manajemen order dengan pencarian", "rocketprintz/rocketprintz3.png", "projects/rocketprintz.html"],
-      ["Planning", "Planning", "Production schedule and printable work orders", "Jadwal produksi dan surat perintah kerja siap cetak", "rocketprintz/rocketprintz4.png", "projects/rocketprintz.html"],
-      ["Running", "Berjalan", "Live monitoring of running production", "Pantau produksi yang sedang jalan secara langsung", "rocketprintz/rocketprintz5.png", "projects/rocketprintz.html"],
-      ["Materials", "Bahan", "Stock levels and minimum stock", "Jumlah stok dan batas minimum", "rocketprintz/rocketprintz6.png", "projects/rocketprintz.html"],
+      [
+        "Dashboard",
+        "Dasbor",
+        "Summary of orders, plans, materials, and users",
+        "Ringkasan order, planning, bahan, dan pengguna",
+        "rocketprintz/rocketprintz2.png",
+        "projects/rocketprintz.html",
+      ],
+      [
+        "Orders",
+        "Order",
+        "Order management with search",
+        "Manajemen order dengan pencarian",
+        "rocketprintz/rocketprintz3.png",
+        "projects/rocketprintz.html",
+      ],
+      [
+        "Planning",
+        "Planning",
+        "Production schedule and printable work orders",
+        "Jadwal produksi dan surat perintah kerja siap cetak",
+        "rocketprintz/rocketprintz4.png",
+        "projects/rocketprintz.html",
+      ],
+      [
+        "Running",
+        "Berjalan",
+        "Live monitoring of running production",
+        "Pantau produksi yang sedang jalan secara langsung",
+        "rocketprintz/rocketprintz5.png",
+        "projects/rocketprintz.html",
+      ],
+      [
+        "Materials",
+        "Bahan",
+        "Stock levels and minimum stock",
+        "Jumlah stok dan batas minimum",
+        "rocketprintz/rocketprintz6.png",
+        "projects/rocketprintz.html",
+      ],
     ]);
     sebar([
-      ["rocketprintz/rocketprintz1.png", "Sign in with email or username", "Masuk dengan email atau username", 0.1],
-      ["rocketprintz/rocketprintz3.png", "Every order in one list", "Semua order dalam satu daftar", -0.07],
-      ["rocketprintz/rocketprintz4.png", "Machine and operator per job", "Mesin dan operator tiap pekerjaan", 0.14],
-      ["rocketprintz/rocketprintz6.png", "Low stock stands out", "Stok menipis langsung kelihatan", -0.04],
+      [
+        "rocketprintz/rocketprintz1.png",
+        "Sign in with email or username",
+        "Masuk dengan email atau username",
+        0.1,
+      ],
+      [
+        "rocketprintz/rocketprintz3.png",
+        "Every order in one list",
+        "Semua order dalam satu daftar",
+        -0.07,
+      ],
+      [
+        "rocketprintz/rocketprintz4.png",
+        "Machine and operator per job",
+        "Mesin dan operator tiap pekerjaan",
+        0.14,
+      ],
+      [
+        "rocketprintz/rocketprintz6.png",
+        "Low stock stands out",
+        "Stok menipis langsung kelihatan",
+        -0.04,
+      ],
     ]);
     pita([
       ["expo", "Expo"],
@@ -480,19 +588,44 @@
         ],
       },
     ]);
-    angka("Built <em>into them</em>", "Yang ada <em>di dalamnya</em>", "kurasi/kurasi2.webp", [
-      ["65", "Ingredients in the drink builder", "Bahan di fitur racik minuman"],
-      ["9", "Collection templates in Kurasi", "Templat koleksi di Kurasi"],
-      ["10", "Related SQLite tables", "Tabel SQLite yang saling terhubung"],
-      ["4", "Rarity tiers, common to legendary", "Tingkat kelangkaan, common sampai legendary"],
-    ]);
+    angka(
+      "Built <em>into them</em>",
+      "Yang ada <em>di dalamnya</em>",
+      "kurasi/kurasi2.webp",
+      [
+        [
+          "65",
+          "Ingredients in the drink builder",
+          "Bahan di fitur racik minuman",
+        ],
+        ["9", "Collection templates in Kurasi", "Templat koleksi di Kurasi"],
+        ["10", "Related SQLite tables", "Tabel SQLite yang saling terhubung"],
+        [
+          "4",
+          "Rarity tiers, common to legendary",
+          "Tingkat kelangkaan, common sampai legendary",
+        ],
+      ],
+    );
     kipas("What is on <em>my screen</em>", "Apa yang ada <em>di layarku</em>", [
       ["kurasi/kurasi3.webp", "projects/kurasi.html", "Kurasi"],
-      ["warkop-konco/warkop2.webp", "projects/warkop-konco.html", "Warkop Konco"],
+      [
+        "warkop-konco/warkop2.webp",
+        "projects/warkop-konco.html",
+        "Warkop Konco",
+      ],
       ["kurasi/kurasi6.webp", "projects/kurasi.html", "Kurasi"],
-      ["warkop-konco/warkop6.webp", "projects/warkop-konco.html", "Warkop Konco"],
+      [
+        "warkop-konco/warkop6.webp",
+        "projects/warkop-konco.html",
+        "Warkop Konco",
+      ],
       ["kurasi/kurasi1.webp", "projects/kurasi.html", "Kurasi"],
-      ["warkop-konco/warkop3.webp", "projects/warkop-konco.html", "Warkop Konco"],
+      [
+        "warkop-konco/warkop3.webp",
+        "projects/warkop-konco.html",
+        "Warkop Konco",
+      ],
       ["kurasi/kurasi7.webp", "projects/kurasi.html", "Kurasi"],
     ]);
     lanjut("on-web.html", "Web", "Next", "Berikutnya");

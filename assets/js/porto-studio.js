@@ -30,9 +30,22 @@
     try {
       if (!r.capabilities.isWebGL2) return null;
       if (matchMedia("(pointer: coarse)").matches) return null; // efek pendar terlalu berat untuk ponsel
-      if (!(r.extensions.has("EXT_color_buffer_float") || r.extensions.has("EXT_color_buffer_half_float")))
+      if (
+        !(
+          r.extensions.has("EXT_color_buffer_float") ||
+          r.extensions.has("EXT_color_buffer_half_float")
+        )
+      )
         return null;
-      if (!(T.EffectComposer && T.UnrealBloomPass && T.RenderPass && T.ShaderPass && T.GammaCorrectionShader))
+      if (
+        !(
+          T.EffectComposer &&
+          T.UnrealBloomPass &&
+          T.RenderPass &&
+          T.ShaderPass &&
+          T.GammaCorrectionShader
+        )
+      )
         return null;
       var rt = new T.WebGLRenderTarget(2, 2, {
         type: T.HalfFloatType,
@@ -45,7 +58,12 @@
       k.renderTarget2.samples = 4;
       k.setPixelRatio(r.getPixelRatio());
       k.addPass(new T.RenderPass(scene, cam));
-      var pancar = new T.UnrealBloomPass(new T.Vector2(256, 256), 0.75, 0.55, 1.0);
+      var pancar = new T.UnrealBloomPass(
+        new T.Vector2(256, 256),
+        0.75,
+        0.55,
+        1.0,
+      );
       /* cahaya ditambahkan ke warna saja; alpha dibiarkan supaya latar di luar ruangan tetap tembus */
       var m = pancar.materialCopy;
       m.blending = T.CustomBlending;
@@ -63,10 +81,15 @@
 
   function buatRenderer(wadah) {
     var r = new T.WebGLRenderer({ antialias: true, alpha: true });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 1.2 : 1.5));
+    r.setPixelRatio(
+      Math.min(
+        window.devicePixelRatio || 1,
+        matchMedia("(pointer: coarse)").matches ? 1.2 : 1.5,
+      ),
+    );
     r.outputEncoding = T.sRGBEncoding;
     r.domElement.setAttribute("aria-hidden", "true");
-    
+
     wadah.appendChild(r.domElement);
     return r;
   }
@@ -230,7 +253,12 @@
       });
       bintang = [];
       for (var i = 0; i < 70; i++)
-        bintang.push([acak() * P, acak() * Q * 0.5, 0.8 + acak() * 1.4, acak() * 6]);
+        bintang.push([
+          acak() * P,
+          acak() * Q * 0.5,
+          0.8 + acak() * 1.4,
+          acak() * 6,
+        ]);
     }
     var lama = -1,
       mLama = -1;
@@ -253,10 +281,20 @@
         [90, 94, 1.2],
       ].forEach(function (aw, i) {
         var gx = ((aw[0] + t * (3 + i * 1.6)) % (P + 160)) - 80;
-        cx.fillStyle = campur([255, 176, 150], [92, 100, 160], m).replace("rgb", "rgba").replace(")", "," + (0.34 + i * 0.05) + ")");
+        cx.fillStyle = campur([255, 176, 150], [92, 100, 160], m)
+          .replace("rgb", "rgba")
+          .replace(")", "," + (0.34 + i * 0.05) + ")");
         for (var j = 0; j < 4; j++) {
           cx.beginPath();
-          cx.ellipse(gx + j * 17 * aw[2], aw[1] + (j % 2) * 4, 20 * aw[2], 7 * aw[2], 0, 0, 7);
+          cx.ellipse(
+            gx + j * 17 * aw[2],
+            aw[1] + (j % 2) * 4,
+            20 * aw[2],
+            7 * aw[2],
+            0,
+            0,
+            7,
+          );
           cx.fill();
         }
       });
@@ -277,7 +315,9 @@
       var kb = 0.2 + 0.8 * m;
       bintang.forEach(function (b) {
         cx.fillStyle =
-          "rgba(255,255,255," + kb * (0.25 + 0.6 * Math.abs(Math.sin(t * 1.3 + b[3]))) + ")";
+          "rgba(255,255,255," +
+          kb * (0.25 + 0.6 * Math.abs(Math.sin(t * 1.3 + b[3]))) +
+          ")";
         cx.fillRect(b[0], b[1], b[2] * 0.7, b[2] * 0.7);
       });
       k.t.needsUpdate = true;
@@ -330,10 +370,50 @@
       return new T.Vector3(x, z, -y);
     }
     var jalur = [
-      { fokus: 1, p: [[-1.2, 1.8, 1.075], [-0.8, 1.86, 1.075], [-0.38, 1.88, 1.075], [-0.2, 1.9, 1.075], [-0.14, 1.9, 1.07], [-0.11, 1.9, 0.97], [-0.02, 1.92, 0.75], [0.1, 1.93, 0.6], [0.17, 1.93, 0.55]] },
-      { fokus: 2, p: [[-0.72, 1.66, 1.075], [-0.7, 1.78, 1.075], [-0.68, 1.87, 1.075]] },
-      { fokus: 4, p: [[0.55, 1.5, 0.03], [0.9, 1.0, 0.03], [1.4, 0.35, 0.03], [1.85, -0.05, 0.03], [1.9, -0.1, 0.25]] },
-      { fokus: 5, p: [[0.4, 1.5, 0.03], [0.1, 0.6, 0.03], [-0.2, -1.0, 0.03], [-1.5, -1.85, 0.03], [-2.3, -1.82, 0.03], [-2.7, -1.78, 0.03], [-2.92, -1.72, 0.2]] },
+      {
+        fokus: 1,
+        p: [
+          [-1.2, 1.8, 1.075],
+          [-0.8, 1.86, 1.075],
+          [-0.38, 1.88, 1.075],
+          [-0.2, 1.9, 1.075],
+          [-0.14, 1.9, 1.07],
+          [-0.11, 1.9, 0.97],
+          [-0.02, 1.92, 0.75],
+          [0.1, 1.93, 0.6],
+          [0.17, 1.93, 0.55],
+        ],
+      },
+      {
+        fokus: 2,
+        p: [
+          [-0.72, 1.66, 1.075],
+          [-0.7, 1.78, 1.075],
+          [-0.68, 1.87, 1.075],
+        ],
+      },
+      {
+        fokus: 4,
+        p: [
+          [0.55, 1.5, 0.03],
+          [0.9, 1.0, 0.03],
+          [1.4, 0.35, 0.03],
+          [1.85, -0.05, 0.03],
+          [1.9, -0.1, 0.25],
+        ],
+      },
+      {
+        fokus: 5,
+        p: [
+          [0.4, 1.5, 0.03],
+          [0.1, 0.6, 0.03],
+          [-0.2, -1.0, 0.03],
+          [-1.5, -1.85, 0.03],
+          [-2.3, -1.82, 0.03],
+          [-2.7, -1.78, 0.03],
+          [-2.92, -1.72, 0.2],
+        ],
+      },
     ];
     var kabel = new T.MeshBasicMaterial({ color: 0x1e2a1c });
     var tekstur = titikCahaya("205,240,0");
@@ -343,13 +423,21 @@
           return V(q[0], q[1], q[2]);
         }),
       );
-      var tabung = new T.Mesh(new T.TubeGeometry(j.kurva, 60, 0.009, 6, false), kabel);
+      var tabung = new T.Mesh(
+        new T.TubeGeometry(j.kurva, 60, 0.009, 6, false),
+        kabel,
+      );
       tabung.name = "kabel";
       model.add(tabung);
       j.denyut = [];
       for (var i = 0; i < 3; i++) {
         var sp = new T.Sprite(
-          new T.SpriteMaterial({ map: tekstur, transparent: true, depthWrite: false, blending: T.AdditiveBlending }),
+          new T.SpriteMaterial({
+            map: tekstur,
+            transparent: true,
+            depthWrite: false,
+            blending: T.AdditiveBlending,
+          }),
         );
         model.add(sp);
         j.denyut.push(sp);
@@ -408,7 +496,11 @@
     c.fillRect(0, 0, 64, 64);
     var alas = new T.Mesh(
       new T.PlaneGeometry(0.62, 0.62),
-      new T.MeshBasicMaterial({ map: new T.CanvasTexture(bayang), transparent: true, depthWrite: false }),
+      new T.MeshBasicMaterial({
+        map: new T.CanvasTexture(bayang),
+        transparent: true,
+        depthWrite: false,
+      }),
     );
     alas.rotation.x = -Math.PI / 2;
     alas.position.y = 0.004;
@@ -460,7 +552,14 @@
       tLamaR = t;
       /* diketuk: berhenti, berputar di tempat, lalu lanjut */
       var lama = t - jedaMulai;
-      var kec = lama < 0 ? 1 : lama < 0.25 ? 1 - lama / 0.25 : lama < 2.2 ? 0 : Math.min(1, (lama - 2.2) / 0.6);
+      var kec =
+        lama < 0
+          ? 1
+          : lama < 0.25
+            ? 1 - lama / 0.25
+            : lama < 2.2
+              ? 0
+              : Math.min(1, (lama - 2.2) / 0.6);
       aR += dt * 0.26 * (diam ? 0 : kec);
       g.position.copy(di(aR));
       depan.copy(di(aR + 0.05));
@@ -471,7 +570,11 @@
         g.rotateY(Math.PI * 2 * q * q * (3 - 2 * q));
         lampuR.material.color.setRGB(1, 0.15 + 0.2 * Math.sin(t * 14), 0.1);
       } else {
-        lampuR.material.color.setRGB(0.6 + 0.4 * Math.sin(t * 3), 0.8 + 0.2 * Math.sin(t * 3), 0);
+        lampuR.material.color.setRGB(
+          0.6 + 0.4 * Math.sin(t * 3),
+          0.8 + 0.2 * Math.sin(t * 3),
+          0,
+        );
         hdr(lampuR.material.color, 1.3);
       }
     };
@@ -489,19 +592,21 @@
   /* pesawat kertas terbang melingkar di atas ruangan */
   function pesawat(model) {
     var v = new Float32Array([
-      0, 0, 0.3, -0.16, 0.02, -0.2, 0, -0.07, -0.2,
-      0, 0, 0.3, 0, -0.07, -0.2, 0.16, 0.02, -0.2,
-      0, 0, 0.3, -0.16, 0.02, -0.2, 0.16, 0.02, -0.2,
+      0, 0, 0.3, -0.16, 0.02, -0.2, 0, -0.07, -0.2, 0, 0, 0.3, 0, -0.07, -0.2,
+      0.16, 0.02, -0.2, 0, 0, 0.3, -0.16, 0.02, -0.2, 0.16, 0.02, -0.2,
     ]);
     var w = new Float32Array([
-      1, 1, 0.97, 0.9, 0.9, 0.85, 0.8, 0.8, 0.76,
-      0.72, 0.75, 0.6, 0.62, 0.66, 0.5, 0.78, 0.82, 0.6,
-      0.82, 0.95, 0.35, 0.82, 0.95, 0.35, 0.82, 0.95, 0.35,
+      1, 1, 0.97, 0.9, 0.9, 0.85, 0.8, 0.8, 0.76, 0.72, 0.75, 0.6, 0.62, 0.66,
+      0.5, 0.78, 0.82, 0.6, 0.82, 0.95, 0.35, 0.82, 0.95, 0.35, 0.82, 0.95,
+      0.35,
     ]);
     var geo = new T.BufferGeometry();
     geo.setAttribute("position", new T.BufferAttribute(v, 3));
     geo.setAttribute("color", new T.BufferAttribute(w, 3));
-    var m = new T.Mesh(geo, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }));
+    var m = new T.Mesh(
+      geo,
+      new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }),
+    );
     m.name = "pesawat";
     m.scale.setScalar(0.95);
     model.add(m);
@@ -509,13 +614,22 @@
     var jejak = [];
     for (var i = 0; i < 9; i++) {
       var sp = new T.Sprite(
-        new T.SpriteMaterial({ map: tekstur, transparent: true, depthWrite: false, blending: T.AdditiveBlending }),
+        new T.SpriteMaterial({
+          map: tekstur,
+          transparent: true,
+          depthWrite: false,
+          blending: T.AdditiveBlending,
+        }),
       );
       model.add(sp);
       jejak.push(sp);
     }
     function di(a) {
-      return new T.Vector3(0.1 + 2.1 * Math.cos(a), 2.85 + 0.25 * Math.sin(a * 2), -(0.1 + 1.55 * Math.sin(a)));
+      return new T.Vector3(
+        0.1 + 2.1 * Math.cos(a),
+        2.85 + 0.25 * Math.sin(a * 2),
+        -(0.1 + 1.55 * Math.sin(a)),
+      );
     }
     var depan = new T.Vector3();
     return function (t) {
@@ -591,7 +705,12 @@
       dasar = [],
       pa = new Float32Array(N * 3);
     for (var i = 0; i < N; i++)
-      dasar.push([Math.random(), Math.random() * PJ * 0.95, Math.random(), Math.random() * 6.28]);
+      dasar.push([
+        Math.random(),
+        Math.random() * PJ * 0.95,
+        Math.random(),
+        Math.random() * 6.28,
+      ]);
     var gp = new T.BufferGeometry();
     gp.setAttribute("position", new T.BufferAttribute(pa, 3));
     var pts = new T.Points(
@@ -617,7 +736,11 @@
         var b = dasar[i];
         var u = b[1],
           x = X0 + (X1 - X0) * b[0] + Math.sin(t * 0.4 + b[3]) * 0.04,
-          z = Z0 + (Z1 - Z0) * b[2] + Math.cos(t * 0.33 + b[3]) * 0.05 - ((t * 0.02 + b[3]) % 0.1);
+          z =
+            Z0 +
+            (Z1 - Z0) * b[2] +
+            Math.cos(t * 0.33 + b[3]) * 0.05 -
+            ((t * 0.02 + b[3]) % 0.1);
         var p = titik(x, z, u);
         pa[i * 3] = p[0];
         pa[i * 3 + 1] = p[1];
@@ -666,7 +789,11 @@
         c.stroke();
       }
       var s = new T.Sprite(
-        new T.SpriteMaterial({ map: new T.CanvasTexture(g), transparent: true, depthWrite: false }),
+        new T.SpriteMaterial({
+          map: new T.CanvasTexture(g),
+          transparent: true,
+          depthWrite: false,
+        }),
       );
       model.add(s);
       daftar.push(s);
@@ -682,7 +809,9 @@
           asal[1] + u * tinggi,
           asal[2],
         );
-        s.scale.setScalar((jenis === "z" ? 0.07 : jenis === "!" ? 0.12 : 0.09) + u * 0.06);
+        s.scale.setScalar(
+          (jenis === "z" ? 0.07 : jenis === "!" ? 0.12 : 0.09) + u * 0.06,
+        );
         s.material.opacity = k * 0.9 * Math.sin(u * Math.PI);
       });
     };
@@ -702,7 +831,11 @@
     var daftar = [];
     for (var i = 0; i < 7; i++) {
       var s = new T.Sprite(
-        new T.SpriteMaterial({ map: peta, transparent: true, depthWrite: false }),
+        new T.SpriteMaterial({
+          map: peta,
+          transparent: true,
+          depthWrite: false,
+        }),
       );
       s.name = "uap";
       model.add(s);
@@ -781,7 +914,9 @@
       } else if (nama === "layar_kopi") {
         var warkop = [];
         for (var n = 1; n <= 8; n++)
-          warkop.push(akar + "assets/img/projects/warkop-konco/warkop" + n + ".webp");
+          warkop.push(
+            akar + "assets/img/projects/warkop-konco/warkop" + n + ".webp",
+          );
         kopi = gambarBergilir(540, 1170, warkop, "#fbf8f2", true, 78);
         polos({ map: kopi.t });
       } else if (nama === "layar_langit") {
@@ -797,13 +932,21 @@
           /* halo hanya di tabung, bukan di ujung bulatnya */
           o.geometry.computeBoundingBox();
           var bb = o.geometry.boundingBox;
-          if (Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z) > 0.1) titik = [0];
+          if (
+            Math.max(
+              bb.max.x - bb.min.x,
+              bb.max.y - bb.min.y,
+              bb.max.z - bb.min.z,
+            ) > 0.1
+          )
+            titik = [0];
         }
         if (!titik.length) {
           o.geometry.computeBoundingBox();
           var sp = o.geometry.boundingBox.max.x * 0.85,
             jml = sp > 0.5 ? 5 : 2;
-          for (var gi = 0; gi < jml; gi++) titik.push(-sp + (2 * sp * gi) / (jml - 1));
+          for (var gi = 0; gi < jml; gi++)
+            titik.push(-sp + (2 * sp * gi) / (jml - 1));
         }
         titik.forEach(function (px) {
           var gl = new T.Sprite(
@@ -831,7 +974,12 @@
         polos({ color: 0xffd9a0 });
         bohlam.push(o);
         var gl = new T.Sprite(
-          new T.SpriteMaterial({ map: glowBohlam, transparent: true, depthWrite: false, blending: T.AdditiveBlending }),
+          new T.SpriteMaterial({
+            map: glowBohlam,
+            transparent: true,
+            depthWrite: false,
+            blending: T.AdditiveBlending,
+          }),
         );
         gl.scale.setScalar(0.26);
         gl.name = "glow";
@@ -874,8 +1022,16 @@
     var siang = new T.Color(1, 1, 1),
       malamC = new T.Color(0.3, 0.38, 0.68),
       tintaC = new T.Color();
-    var not = melayang(model, [1.95, 0.72, -2.0], "n", 4, 0.7, ["#cdf000", "#b79cff", "#4de3d2"]);
-    var hati = melayang(model, [-0.6, 0.42, 0.66], "h", 4, 0.55, ["#ff7aa8", "#ffb3cf", "#ff5d93"]);
+    var not = melayang(model, [1.95, 0.72, -2.0], "n", 4, 0.7, [
+      "#cdf000",
+      "#b79cff",
+      "#4de3d2",
+    ]);
+    var hati = melayang(model, [-0.6, 0.42, 0.66], "h", 4, 0.55, [
+      "#ff7aa8",
+      "#ffb3cf",
+      "#ff5d93",
+    ]);
     var asalSeru = [0, 0.4, 0];
     var seru = melayang(model, asalSeru, "!", 1, 0.1, ["#ff5a4a"]);
     penyapu.grup.traverse(function (c) {
@@ -892,7 +1048,10 @@
       malamNow = 0;
     var proksi = [];
     function kotakKlik(aksi, w, h, d, x, y, z) {
-      var m = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshBasicMaterial({ visible: false }));
+      var m = new T.Mesh(
+        new T.BoxGeometry(w, h, d),
+        new T.MeshBasicMaterial({ visible: false }),
+      );
       m.position.set(x, y, z);
       m.userData.aksi = aksi;
       model.add(m);
@@ -933,7 +1092,9 @@
       /* malam mengikuti cerita; setelah jendela diklik, pilihan siang atau malam bertahan di semua bab */
       var malamAuto = Math.max(0, Math.min(1, (tahap - 0.9) / 4.1)) * 0.88;
       malamAuto = malamAuto * malamAuto * (3 - 2 * malamAuto);
-      malamNow += ((malamManual !== null ? malamManual : malamAuto) - malamNow) * Math.min(1, dtU * 3);
+      malamNow +=
+        ((malamManual !== null ? malamManual : malamAuto) - malamNow) *
+        Math.min(1, dtU * 3);
       var malam = malamNow;
       tintaC.copy(siang).lerp(malamC, malam);
       tinta.forEach(function (o) {
@@ -941,13 +1102,20 @@
       });
       if (langitLukis) langitLukis.malam = malam;
       berkas(t);
-      berkas.pudar && berkas.pudar((1 - Math.min(1, malam * 1.3)) * Math.max(0, 1 - tahap * 2.2));
+      berkas.pudar &&
+        berkas.pudar(
+          (1 - Math.min(1, malam * 1.3)) * Math.max(0, 1 - tahap * 2.2),
+        );
       kabelData(t, tahap);
       penyapu(tr, DIAM);
       kertas(t);
       not(t, Math.min(1, laju * 1.2));
       var lamaB = tr - bangun;
-      var bk = lamaB < 0 ? 0 : Math.min(1, lamaB / 0.2) * Math.max(0, Math.min(1, (3.4 - lamaB) / 0.8));
+      var bk =
+        lamaB < 0
+          ? 0
+          : Math.min(1, lamaB / 0.2) *
+            Math.max(0, Math.min(1, (3.4 - lamaB) / 0.8));
       tidur(t, 1 - bk);
       hati(t, bk);
       asalSeru[0] = penyapu.grup.position.x;
@@ -962,14 +1130,16 @@
         pelangi = tr < neonSampai;
       neon.forEach(function (o, i) {
         var c = o.material.color;
-        if (pelangi) c.copy(o.userData.dasar).offsetHSL((tr * 0.6 + i * 0.03) % 1, 0, 0);
+        if (pelangi)
+          c.copy(o.userData.dasar).offsetHSL((tr * 0.6 + i * 0.03) % 1, 0, 0);
         else c.copy(o.userData.dasar);
         var warnaGlow = c.clone();
         hdr(c, 1.5);
         if (!pelangi) c.multiplyScalar(kedip);
         o.userData.glow.forEach(function (gl) {
           gl.material.color.copy(warnaGlow);
-          gl.material.opacity = (0.28 + 0.4 * malam) * (pelangi ? 1 : kedip) * (bloomOn ? 0.55 : 1);
+          gl.material.opacity =
+            (0.28 + 0.4 * malam) * (pelangi ? 1 : kedip) * (bloomOn ? 0.55 : 1);
         });
       });
       led.forEach(function (o) {
@@ -984,15 +1154,20 @@
         det = kini.getSeconds() + kini.getMilliseconds() / 1000,
         men = kini.getMinutes() + det / 60,
         jam = (kini.getHours() % 12) + men / 60;
-      if (jarum.jarum_detik) jarum.jarum_detik.rotation.z = -(det / 60) * Math.PI * 2;
-      if (jarum.jarum_menit) jarum.jarum_menit.rotation.z = -(men / 60) * Math.PI * 2;
-      if (jarum.jarum_jam) jarum.jarum_jam.rotation.z = -(jam / 12) * Math.PI * 2;
+      if (jarum.jarum_detik)
+        jarum.jarum_detik.rotation.z = -(det / 60) * Math.PI * 2;
+      if (jarum.jarum_menit)
+        jarum.jarum_menit.rotation.z = -(men / 60) * Math.PI * 2;
+      if (jarum.jarum_jam)
+        jarum.jarum_jam.rotation.z = -(jam / 12) * Math.PI * 2;
       /* lampu tumblr berkedip pelan */
       bohlam.forEach(function (b, i) {
         var v = 0.72 + 0.28 * Math.sin(t * 1.6 + i * 1.93);
         b.material.color.setRGB(v, v * 0.82, v * 0.52);
         hdr(b.material.color, 1.3);
-        if (b.userData.glow) b.userData.glow.material.opacity = (0.22 + 0.7 * malam) * v * (bloomOn ? 0.6 : 1);
+        if (b.userData.glow)
+          b.userData.glow.material.opacity =
+            (0.22 + 0.7 * malam) * v * (bloomOn ? 0.6 : 1);
       });
       /* kucing bernapas: skala dijaga terhadap pusat tubuhnya */
       if (kucing) {
@@ -1000,9 +1175,16 @@
         /* diklik: melompat kecil, punggung melengkung, lalu mendengkur (bergetar halus) */
         var sy = 1 + 0.045 * napas + 0.07 * bk + bk * Math.sin(t * 38) * 0.012,
           sxz = 1 + 0.014 * napas - 0.025 * bk;
-        var lompat = lamaB >= 0 && lamaB < 0.4 ? 0.09 * Math.sin((lamaB / 0.4) * Math.PI) : 0;
+        var lompat =
+          lamaB >= 0 && lamaB < 0.4
+            ? 0.09 * Math.sin((lamaB / 0.4) * Math.PI)
+            : 0;
         kucing.scale.set(sxz, sy, sxz);
-        kucing.position.set(-0.809 * (1 - sxz), 0.166 * (1 - sy) + lompat, 0.529 * (1 - sxz));
+        kucing.position.set(
+          -0.809 * (1 - sxz),
+          0.166 * (1 - sy) + lompat,
+          0.529 * (1 - sxz),
+        );
       }
       var k = Math.floor(t * 5);
       if (k !== ketuk) {
@@ -1043,14 +1225,17 @@
     api.lakukan = function (aksi) {
       var suara = window.PortoSuara;
       if (aksi === "kucing") bangun = tKini;
-      else if (aksi === "piringan") piringHidup = suara ? suara.klikPiringan(piringHidup) : !piringHidup;
+      else if (aksi === "piringan")
+        piringHidup = suara ? suara.klikPiringan(piringHidup) : !piringHidup;
       else if (aksi === "robot") penyapu.jeda(tKini);
       else if (aksi === "neon") neonSampai = tKini + 4;
       else if (aksi === "jendela") {
         malamManual = malamNow > 0.5 ? 0 : 0.96;
       }
       if (suara && aksi !== "piringan")
-        suara.sfx(aksi === "jendela" ? (malamManual > 0.5 ? "malam" : "siang") : aksi);
+        suara.sfx(
+          aksi === "jendela" ? (malamManual > 0.5 ? "malam" : "siang") : aksi,
+        );
     };
     return api;
   }
@@ -1103,10 +1288,17 @@
     petunjuk.className = "porto-petunjuk";
     petunjuk.setAttribute("aria-hidden", "true");
     if (wadah.parentNode) wadah.parentNode.appendChild(petunjuk);
-    var INTERAKTIF = "a,button,input,textarea,select,label,nav,header,summary,[role=button],.fo-tirai";
+    var INTERAKTIF =
+      "a,button,input,textarea,select,label,nav,header,summary,[role=button],.fo-tirai";
     function titikLayar(e) {
       var rc = r.domElement.getBoundingClientRect();
-      if (e.clientX < rc.left || e.clientX > rc.right || e.clientY < rc.top || e.clientY > rc.bottom) return null;
+      if (
+        e.clientX < rc.left ||
+        e.clientX > rc.right ||
+        e.clientY < rc.top ||
+        e.clientY > rc.bottom
+      )
+        return null;
       return {
         x: ((e.clientX - rc.left) / rc.width) * 2 - 1,
         y: -(((e.clientY - rc.top) / rc.height) * 2 - 1),
@@ -1177,7 +1369,12 @@
         }
         if (induk && ++hitung % 3 === 0) {
           var bisa = false;
-          if (ptr && s <= 0.6 && perbarui.uji && !(ptr.target.closest && ptr.target.closest(INTERAKTIF))) {
+          if (
+            ptr &&
+            s <= 0.6 &&
+            perbarui.uji &&
+            !(ptr.target.closest && ptr.target.closest(INTERAKTIF))
+          ) {
             var q = titikLayar(ptr);
             bisa = !!(q && perbarui.uji(q.x, q.y, cam));
           }

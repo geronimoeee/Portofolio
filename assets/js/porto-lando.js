@@ -68,17 +68,15 @@
       sudah = true;
       var urut = gsap.timeline({ delay: 1.1 });
       [0.28, 0.2, 1.5, 0.4].forEach(function (lama, i) {
-        urut
-          .set(garis[i], { opacity: 1 })
-          .to(
-            garis[i],
-            {
-              strokeDashoffset: 0,
-              duration: lama,
-              ease: i === 2 ? "power1.inOut" : "power2.out",
-            },
-            ">",
-          );
+        urut.set(garis[i], { opacity: 1 }).to(
+          garis[i],
+          {
+            strokeDashoffset: 0,
+            duration: lama,
+            ease: i === 2 ? "power1.inOut" : "power2.out",
+          },
+          ">",
+        );
       });
     }
     if (window.portoIntroBuka) window.portoIntroBuka.then(tulis);
@@ -174,37 +172,128 @@
     var lengket = buat("div", "porto-galeri-lengket");
     var latar = buat("div", "porto-galeri-latar");
     lengket.appendChild(latar);
-    if (window.portoGaris) window.portoGaris(latar, { warna: "rgba(20,22,12,.13)" });
+    if (window.portoGaris)
+      window.portoGaris(latar, { warna: "rgba(20,22,12,.13)" });
     relGaleri = buat("div", "porto-galeri-rel");
 
     /* gambar: ["g", berkas, lebar (vh), rasio, keterangan en, id]; kalimat: ["k", en, id]
        tiap kolom: [letak isi, kecepatan naik-turun, ...butir] — satu kolom tidak pernah menimpa kolom lain */
     var judul = buat("div", "porto-galeri-judul porto-butir");
-    judul.appendChild(dua(buat("h2"), "Behind <em>the screens</em>", "Di balik <em>layar</em>"));
-    judul.appendChild(dua(buat("p"), "A closer look at what I have built.", "Lihat lebih dekat yang sudah saya buat."));
+    judul.appendChild(
+      dua(buat("h2"), "Behind <em>the screens</em>", "Di balik <em>layar</em>"),
+    );
+    judul.appendChild(
+      dua(
+        buat("p"),
+        "A closer look at what I have built.",
+        "Lihat lebih dekat yang sudah saya buat.",
+      ),
+    );
     var pertama = buat("div", "porto-kolom tengah");
     pertama.appendChild(judul);
     relGaleri.appendChild(pertama);
 
     var urut = 0;
     [
-      ["sebar", 0.03,
-        ["g", "rocketprintz/rocketprintz1.png", 62, 1918 / 895, "RocketPrintz, sign in", "RocketPrintz, halaman masuk"],
-        ["k", "RocketPrintz started during my internship at a print shop.", "RocketPrintz lahir saat saya kerja praktik di sebuah percetakan."]],
-      ["tengah", -0.04,
-        ["g", "warkop-konco/warkop1.webp", 29, 780 / 1688, "Warkop Konco, home", "Warkop Konco, beranda"]],
-      ["bawah", 0.05,
-        ["g", "kurasi/cover.webp", 66, 16 / 9, "Kurasi, collection cards", "Kurasi, kartu koleksi"]],
-      ["atas", -0.03,
-        ["g", "kurasi/kurasi1.webp", 27, 540 / 1200, "Kurasi, on Android", "Kurasi, di Android"]],
-      ["sebar", 0.04,
-        ["k", "Kurasi turns a personal collection into cards with a rarity tier.", "Kurasi mengubah barang koleksi jadi kartu dengan tingkat kelangkaan."],
-        ["g", "rocketprintz/rocketprintz3.png", 76, 1918 / 894, "RocketPrintz, orders", "RocketPrintz, daftar order"]],
-      ["tengah", -0.05,
-        ["g", "warkop-konco/warkop3.webp", 29, 780 / 1688, "Warkop Konco, drink detail", "Warkop Konco, detail minuman"]],
-      ["sebar", 0.03,
-        ["k", "Warkop Konco is my latest: coffee orders without the queue.", "Warkop Konco yang terbaru: pesan kopi tanpa antre."],
-        ["g", "warkop-konco/cover.webp", 72, 16 / 9, "Warkop Konco, the whole shop", "Warkop Konco, satu kedai"]],
+      [
+        "sebar",
+        0.03,
+        [
+          "g",
+          "rocketprintz/rocketprintz1.png",
+          62,
+          1918 / 895,
+          "RocketPrintz, sign in",
+          "RocketPrintz, halaman masuk",
+        ],
+        [
+          "k",
+          "RocketPrintz started during my internship at a print shop.",
+          "RocketPrintz lahir saat saya kerja praktik di sebuah percetakan.",
+        ],
+      ],
+      [
+        "tengah",
+        -0.04,
+        [
+          "g",
+          "warkop-konco/warkop1.webp",
+          29,
+          780 / 1688,
+          "Warkop Konco, home",
+          "Warkop Konco, beranda",
+        ],
+      ],
+      [
+        "bawah",
+        0.05,
+        [
+          "g",
+          "kurasi/cover.webp",
+          66,
+          16 / 9,
+          "Kurasi, collection cards",
+          "Kurasi, kartu koleksi",
+        ],
+      ],
+      [
+        "atas",
+        -0.03,
+        [
+          "g",
+          "kurasi/kurasi1.webp",
+          27,
+          540 / 1200,
+          "Kurasi, on Android",
+          "Kurasi, di Android",
+        ],
+      ],
+      [
+        "sebar",
+        0.04,
+        [
+          "k",
+          "Kurasi turns a personal collection into cards with a rarity tier.",
+          "Kurasi mengubah barang koleksi jadi kartu dengan tingkat kelangkaan.",
+        ],
+        [
+          "g",
+          "rocketprintz/rocketprintz3.png",
+          76,
+          1918 / 894,
+          "RocketPrintz, orders",
+          "RocketPrintz, daftar order",
+        ],
+      ],
+      [
+        "tengah",
+        -0.05,
+        [
+          "g",
+          "warkop-konco/warkop3.webp",
+          29,
+          780 / 1688,
+          "Warkop Konco, drink detail",
+          "Warkop Konco, detail minuman",
+        ],
+      ],
+      [
+        "sebar",
+        0.03,
+        [
+          "k",
+          "Warkop Konco is my latest: coffee orders without the queue.",
+          "Warkop Konco yang terbaru: pesan kopi tanpa antre.",
+        ],
+        [
+          "g",
+          "warkop-konco/cover.webp",
+          72,
+          16 / 9,
+          "Warkop Konco, the whole shop",
+          "Warkop Konco, satu kedai",
+        ],
+      ],
     ].forEach(function (k) {
       var kol = buat("div", "porto-kolom " + k[0]);
       k.slice(2).forEach(function (d) {
@@ -256,7 +345,7 @@
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
 
-    kontur();
+  kontur();
   tandaTangan();
   teksRaksasa();
   pilihan();
@@ -283,7 +372,8 @@
     gulirLama = y;
     if (rel && !diam && y < H * 1.5) {
       /* lebar rel jarang berubah: dibaca sesekali saja, membacanya memaksa hitung ulang tata letak */
-      if (!setengahRel || hitungan % 90 === 0) setengahRel = rel.scrollWidth / 2;
+      if (!setengahRel || hitungan % 90 === 0)
+        setengahRel = rel.scrollWidth / 2;
       if (setengahRel) {
         geser = (geser + 0.7 + laju * 0.45) % setengahRel;
         rel.style.transform = "translate3d(" + -geser + "px,0,0)";
@@ -292,31 +382,47 @@
     var g = galeri.getBoundingClientRect();
     if (g.top < H && g.bottom > 0) {
       /* latar putih muncul saat bagian ini masuk, memudar saat ditinggalkan */
-      var terang = Math.min(jepit((H * 0.75 - g.top) / (H * 0.45)), jepit((g.bottom - H * 0.25) / (H * 0.45)));
+      var terang = Math.min(
+        jepit((H * 0.75 - g.top) / (H * 0.45)),
+        jepit((g.bottom - H * 0.25) / (H * 0.45)),
+      );
       galeri.style.setProperty("--terang", terang.toFixed(3));
       galeri.classList.toggle("terang", terang > 0.5);
       var L = window.innerWidth;
       if (tegak) {
-        if (hitungan % 6 === 0) keping.forEach(function (k) {
-          var r = k.e.getBoundingClientRect();
-          if (r.top < H * 0.88) k.e.classList.add("muncul");
-          k.e.classList.toggle("warna", r.top < H * 0.62 && r.bottom > H * 0.28);
-        });
+        if (hitungan % 6 === 0)
+          keping.forEach(function (k) {
+            var r = k.e.getBoundingClientRect();
+            if (r.top < H * 0.88) k.e.classList.add("muncul");
+            k.e.classList.toggle(
+              "warna",
+              r.top < H * 0.62 && r.bottom > H * 0.28,
+            );
+          });
       } else {
         /* gulir ke bawah menggeser galeri ke samping; tiap kolom naik-turun sedikit berbeda */
         var jauh = relGaleri.offsetWidth - L;
         var tuju = -jepit(-g.top / (g.height - H)) * jauh;
-        geserGaleri = Math.abs(tuju - geserGaleri) > L ? tuju : geserGaleri + (tuju - geserGaleri) * 0.12;
-        relGaleri.style.transform = "translate3d(" + geserGaleri.toFixed(1) + "px,0,0)";
+        geserGaleri =
+          Math.abs(tuju - geserGaleri) > L
+            ? tuju
+            : geserGaleri + (tuju - geserGaleri) * 0.12;
+        relGaleri.style.transform =
+          "translate3d(" + geserGaleri.toFixed(1) + "px,0,0)";
         kolom.forEach(function (k) {
-          var tengah = k.e.offsetLeft + geserGaleri + k.e.offsetWidth / 2 - L / 2;
+          var tengah =
+            k.e.offsetLeft + geserGaleri + k.e.offsetWidth / 2 - L / 2;
           var naik = Math.max(-1, Math.min(1, tengah / L)) * k.v * H;
           k.e.style.transform = "translate3d(0," + naik.toFixed(1) + "px,0)";
         });
         keping.forEach(function (k) {
           var r = k.e.getBoundingClientRect();
-          if (r.left < L * 0.92 && g.top < H * 0.55) k.e.classList.add("muncul");
-          k.e.classList.toggle("warna", Math.abs(r.left + r.width / 2 - L / 2) < L * 0.27);
+          if (r.left < L * 0.92 && g.top < H * 0.55)
+            k.e.classList.add("muncul");
+          k.e.classList.toggle(
+            "warna",
+            Math.abs(r.left + r.width / 2 - L / 2) < L * 0.27,
+          );
         });
       }
     }

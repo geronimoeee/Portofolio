@@ -36,7 +36,9 @@
   overflow: visible;
 }
 .porto-kolab-coret text {
-  font: 400 400px "Kaushan Script", cursive;
+  font:
+    400 400px "Kaushan Script",
+    cursive;
   fill: #d2ff00;
 }
 .porto-kolab-coret mask path {
@@ -59,18 +61,25 @@
   padding: 0 max(22px, calc((100% - 1204px) / 2));
 }
 .porto-kolab h2 {
-  font: 800 clamp(34px, 4.6vw, 70px) / 0.98 "Plus Jakarta Sans", sans-serif;
+  font:
+    800 clamp(34px, 4.6vw, 70px) / 0.98 "Plus Jakarta Sans",
+    sans-serif;
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
 .porto-kolab h2 em {
   display: block;
-  font: 400 1.08em "Instrument Serif", Georgia, serif;
+  font:
+    400 1.08em "Instrument Serif",
+    Georgia,
+    serif;
   letter-spacing: 0;
 }
 .porto-kolab-teks {
   max-width: 36ch;
-  font: 500 clamp(14px, 1.25vw, 18px) / 1.5 "Plus Jakarta Sans", sans-serif;
+  font:
+    500 clamp(14px, 1.25vw, 18px) / 1.5 "Plus Jakarta Sans",
+    sans-serif;
 }
 .porto-kolab-teks a {
   display: inline-block;
@@ -118,7 +127,9 @@
   align-items: center;
   gap: 11px;
   white-space: nowrap;
-  font: 800 clamp(16px, 1.6vw, 23px) "Plus Jakarta Sans", sans-serif;
+  font:
+    800 clamp(16px, 1.6vw, 23px) "Plus Jakarta Sans",
+    sans-serif;
   letter-spacing: -0.02em;
 }
 .porto-kolab-logo i {
@@ -150,18 +161,25 @@
   gap: 22px;
 }
 .porto-juara h2 {
-  font: 800 clamp(48px, 7.4vw, 112px) / 0.92 "Plus Jakarta Sans", sans-serif;
+  font:
+    800 clamp(48px, 7.4vw, 112px) / 0.92 "Plus Jakarta Sans",
+    sans-serif;
   letter-spacing: -0.035em;
   text-transform: uppercase;
 }
 .porto-juara h2 em {
   display: block;
-  font: 400 1.12em "Instrument Serif", Georgia, serif;
+  font:
+    400 1.12em "Instrument Serif",
+    Georgia,
+    serif;
   letter-spacing: -0.01em;
 }
 .porto-juara-teks p {
   max-width: 34ch;
-  font: 500 clamp(15px, 1.35vw, 19px) / 1.5 "Plus Jakarta Sans", sans-serif;
+  font:
+    500 clamp(15px, 1.35vw, 19px) / 1.5 "Plus Jakarta Sans",
+    sans-serif;
 }
 .porto-juara-tumpukan {
   position: relative;
@@ -203,7 +221,9 @@
   top: 3%;
   z-index: 3;
   rotate: -12deg;
-  font: 400 clamp(56px, 8vw, 124px) / 1 "Kaushan Script", cursive;
+  font:
+    400 clamp(56px, 8vw, 124px) / 1 "Kaushan Script",
+    cursive;
   color: #d2ff00;
   -webkit-text-stroke: 1px #1d2015;
 }
@@ -236,4 +256,3 @@
     animation: none;
   }
 }
-

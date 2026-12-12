@@ -4,7 +4,9 @@
       yang bergerak dengan kecepatan berbeda */
 (function () {
   "use strict";
-  var hitung = document.querySelector(".porto-hitung") || document.getElementById("contact");
+  var hitung =
+    document.querySelector(".porto-hitung") ||
+    document.getElementById("contact");
   if (!hitung) return;
   var kipas = document.querySelector(".porto-kipas") || hitung;
   var diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,7 +45,13 @@
   coret.setAttribute("aria-hidden", "true");
   kolab.appendChild(coret);
   var isi = buat("div", "porto-kolab-isi");
-  isi.appendChild(dua(buat("h2"), "Work <em>&amp; collaboration</em>", "Kerja <em>&amp; kolaborasi</em>"));
+  isi.appendChild(
+    dua(
+      buat("h2"),
+      "Work <em>&amp; collaboration</em>",
+      "Kerja <em>&amp; kolaborasi</em>",
+    ),
+  );
   var kanan = buat("div", "porto-kolab-teks");
   kanan.appendChild(
     dua(
@@ -87,7 +95,8 @@
   pita.appendChild(rel);
   kolab.appendChild(pita);
   kipas.parentNode.insertBefore(kolab, kipas);
-  if (window.portoGaris && window.innerWidth > 800) window.portoGaris(kolab, { warna: "rgba(30,34,20,.1)" });
+  if (window.portoGaris && window.innerWidth > 800)
+    window.portoGaris(kolab, { warna: "rgba(30,34,20,.1)" });
 
   /* ---------- 2. sorotan project terbaru ---------- */
   var juara = buat("section", "porto-juara");

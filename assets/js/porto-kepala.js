@@ -20,7 +20,10 @@
 
   /* kepala halaman mengecil setelah digulir */
   function ukuran() {
-    document.documentElement.classList.toggle("porto-digulir", window.scrollY > 80);
+    document.documentElement.classList.toggle(
+      "porto-digulir",
+      window.scrollY > 80,
+    );
   }
   addEventListener("scroll", ukuran, { passive: true });
   ukuran();
@@ -68,7 +71,11 @@
     if (window.portoGaris) window.portoGaris(kontur);
     var sutra = function () {
       var uji = document.createElement("canvas");
-      if (!window.PortoCair || !(uji.getContext("webgl2") || uji.getContext("webgl"))) return;
+      if (
+        !window.PortoCair ||
+        !(uji.getContext("webgl2") || uji.getContext("webgl"))
+      )
+        return;
       var t = document.createElement("div");
       t.className = "porto-latar";
       t.setAttribute("aria-hidden", "true");
@@ -87,8 +94,10 @@
     else location.href = alamat;
   }
   function gulirKe(e, lompat) {
-    if (window.portoLenis) window.portoLenis.scrollTo(e, { offset: lompat || 0 });
-    else if (e === 0) window.scrollTo({ top: 0, behavior: diam ? "auto" : "smooth" });
+    if (window.portoLenis)
+      window.portoLenis.scrollTo(e, { offset: lompat || 0 });
+    else if (e === 0)
+      window.scrollTo({ top: 0, behavior: diam ? "auto" : "smooth" });
     else e.scrollIntoView({ behavior: diam ? "auto" : "smooth" });
   }
   function tautan(kelas, alamat, isi, label) {
@@ -101,8 +110,20 @@
     return a;
   }
 
-  var nama = tautan("porto-nama", "index.html", "<em>Kaka</em><strong>Anditya</strong>", "Kaka Anditya Pambayung");
-  var mono = tautan("porto-mono", "index.html", '<svg viewBox="0 0 146 100" aria-hidden="true"><path d="' + MONO + '"/></svg>', "Home");
+  var nama = tautan(
+    "porto-nama",
+    "index.html",
+    "<em>Kaka</em><strong>Anditya</strong>",
+    "Kaka Anditya Pambayung",
+  );
+  var mono = tautan(
+    "porto-mono",
+    "index.html",
+    '<svg viewBox="0 0 146 100" aria-hidden="true"><path d="' +
+      MONO +
+      '"/></svg>',
+    "Home",
+  );
   var hubungi = tautan(
     "porto-hubungi",
     "index.html#contact",

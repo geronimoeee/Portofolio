@@ -52,10 +52,12 @@
   LETAK.forEach(function (bagian) {
     var s = document.querySelector(bagian[0]);
     if (!s) return;
-    if (getComputedStyle(s).position === "static") s.style.position = "relative";
+    if (getComputedStyle(s).position === "static")
+      s.style.position = "relative";
     var daftar = bagian[1].map(function (d) {
       var w = document.createElement("span");
-      w.className = "porto-apung pa-halus" + (d[5] === undefined ? " pa-desktop" : "");
+      w.className =
+        "porto-apung pa-halus" + (d[5] === undefined ? " pa-desktop" : "");
       w.setAttribute("aria-hidden", "true");
       w.style.setProperty("--x", d[1] + "%");
       w.style.setProperty("--y", d[2] + "%");
@@ -68,7 +70,7 @@
       var alamat = 'url("' + akar + "assets/img/tech/" + d[0] + '.svg")';
       l.style.webkitMaskImage = alamat;
       l.style.maskImage = alamat;
-      l.style.animationDelay = -(n++) * 0.9 + "s";
+      l.style.animationDelay = -n++ * 0.9 + "s";
       w.appendChild(l);
       s.insertBefore(w, s.firstChild);
       return { e: w, k: d[4] };
@@ -81,7 +83,9 @@
     var io = new IntersectionObserver(
       function (es) {
         es.forEach(function (x) {
-          for (var i = 0; i < kelompok.length; i++) if (kelompok[i].s === x.target) kelompok[i].aktif = x.isIntersecting;
+          for (var i = 0; i < kelompok.length; i++)
+            if (kelompok[i].s === x.target)
+              kelompok[i].aktif = x.isIntersecting;
         });
       },
       { rootMargin: "100px 0px" },
@@ -106,7 +110,8 @@
       var r = g.s.getBoundingClientRect();
       var jauh = r.top + r.height / 2 - H / 2;
       g.d.forEach(function (o) {
-        o.e.style.translate = "0 " + (jauh * o.k * (hp ? 0.5 : 1)).toFixed(1) + "px";
+        o.e.style.translate =
+          "0 " + (jauh * o.k * (hp ? 0.5 : 1)).toFixed(1) + "px";
       });
     });
   }

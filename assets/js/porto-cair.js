@@ -117,7 +117,8 @@ void main() {
     function jalan(t) {
       if (document.hidden) return;
       /* di ponsel: berhenti selama digulir, selebihnya digambar tiap dua frame */
-      if (ponsel && (performance.now() - guliran < 160 || (ganjil = !ganjil))) return;
+      if (ponsel && (performance.now() - guliran < 160 || (ganjil = !ganjil)))
+        return;
       var m = uni.uTetikus.value;
       m.x += (tx - m.x) * 0.05;
       m.y += (ty - m.y) * 0.05;

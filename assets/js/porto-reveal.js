@@ -379,7 +379,8 @@
     function getar() {
       var n = performance.now();
       if (!ponsel || !navigator.vibrate || n - getarLama < 1800) return;
-      if (!(navigator.userActivation && navigator.userActivation.hasBeenActive)) return;
+      if (!(navigator.userActivation && navigator.userActivation.hasBeenActive))
+        return;
       getarLama = n;
       try {
         navigator.vibrate(14);
@@ -415,7 +416,12 @@
       }
       if (!jalan) lalu = titik.slice();
       /* getar saat jari mulai menggeser mendatar, bukan saat hanya menggulir halaman */
-      if (e.pointerType === "touch" && !sudahGetar && Math.abs(e.clientX - awalX) > 10 && Math.abs(e.clientX - awalX) > Math.abs(e.clientY - awalY)) {
+      if (
+        e.pointerType === "touch" &&
+        !sudahGetar &&
+        Math.abs(e.clientX - awalX) > 10 &&
+        Math.abs(e.clientX - awalX) > Math.abs(e.clientY - awalY)
+      ) {
         sudahGetar = true;
         getar();
       }

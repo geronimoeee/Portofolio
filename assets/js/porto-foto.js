@@ -19,7 +19,12 @@
   function pasang(img, bingkai, jenis) {
     bingkai.classList.add("pf-bingkai", "pf-" + jenis);
     img.classList.add("pf-gambar");
-    daftar.push({ b: bingkai, g: img, jenis: jenis, k: jenis === "ponsel" ? nPonsel++ : 0 });
+    daftar.push({
+      b: bingkai,
+      g: img,
+      jenis: jenis,
+      k: jenis === "ponsel" ? nPonsel++ : 0,
+    });
   }
   semua(".j-ponsel > img").forEach(function (img) {
     var w = document.createElement("div");
@@ -80,11 +85,19 @@
         dy = (r.top + r.height / 2 - H / 2) / H;
       if (d.jenis === "ponsel") {
         /* galeri ponsel berjalan ke samping di layar lebar, ke bawah di layar sempit */
-        d.g.style.translate = L < 800 ? "0 " + (-dy * 6).toFixed(2) + "%" : (-dx * 7).toFixed(2) + "% 0";
+        d.g.style.translate =
+          L < 800
+            ? "0 " + (-dy * 6).toFixed(2) + "%"
+            : (-dx * 7).toFixed(2) + "% 0";
         d.b.style.rotate = miring.toFixed(2) + "deg";
         var f = KEDALAMAN[d.k % KEDALAMAN.length];
-        d.b.style.translate = L < 800 ? (dy * f * 46).toFixed(1) + "px 0" : "0 " + (dx * f * H * 0.55).toFixed(1) + "px";
-      } else d.g.style.translate = "0 " + (-dy * (d.jenis === "hero" ? 6 : 9)).toFixed(2) + "%";
+        d.b.style.translate =
+          L < 800
+            ? (dy * f * 46).toFixed(1) + "px 0"
+            : "0 " + (dx * f * H * 0.55).toFixed(1) + "px";
+      } else
+        d.g.style.translate =
+          "0 " + (-dy * (d.jenis === "hero" ? 6 : 9)).toFixed(2) + "%";
     }
   }
   if (!diam && daftar.length && window.gsap) gsap.ticker.add(putar);
@@ -92,9 +105,20 @@
   /* ---------- 5. HP: miring perangkat menggeser foto hero sedikit ---------- */
   (function () {
     var bingkai = document.querySelector("#hero .portrait");
-    if (diam || !bingkai || !window.gsap || !matchMedia("(pointer: coarse)").matches || !("DeviceOrientationEvent" in window)) return;
+    if (
+      diam ||
+      !bingkai ||
+      !window.gsap ||
+      !matchMedia("(pointer: coarse)").matches ||
+      !("DeviceOrientationEvent" in window)
+    )
+      return;
     /* iPhone/iPad meminta izin sensor lewat jendela sistem; dilewati agar tidak muncul tiba-tiba */
-    if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return;
+    if (
+      /iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    )
+      return;
     var tx = 0,
       ty = 0,
       x = 0,
@@ -150,7 +174,13 @@
     e.className = "pf-ikon";
     e.setAttribute("aria-hidden", "true");
     e.innerHTML = IKON.map(function (s, i) {
-      return '<svg viewBox="0 0 32 32"' + (i ? "" : ' class="nyala"') + ">" + s + "</svg>";
+      return (
+        '<svg viewBox="0 0 32 32"' +
+        (i ? "" : ' class="nyala"') +
+        ">" +
+        s +
+        "</svg>"
+      );
     }).join("");
     induk.insertBefore(e, sebelum);
     ikon.push(e);
@@ -190,7 +220,11 @@
       lajuPita = 1;
     (window.portoIntroBuka || Promise.resolve()).then(function () {
       document.getAnimations().forEach(function (a) {
-        if (a.animationName !== "porto-pita" && a.animationName !== "porto-kolab-jalan") return;
+        if (
+          a.animationName !== "porto-pita" &&
+          a.animationName !== "porto-kolab-jalan"
+        )
+          return;
         var dur = a.effect.getComputedTiming().duration;
         if (!(dur > 0)) return;
         /* diberi landasan waktu panjang: diputar mundur pun tidak pernah menyentuh waktu nol */
@@ -231,7 +265,9 @@
       if (pita.length && !diam) {
         var tuju = gulir.arah * (1 + Math.min(Math.abs(gulir.v) * 0.18, 5));
         lajuPita += (tuju - lajuPita) * 0.1;
-        for (var i = 0; i < pita.length; i++) if (Math.abs(pita[i].playbackRate - lajuPita) > 0.003) pita[i].playbackRate = lajuPita;
+        for (var i = 0; i < pita.length; i++)
+          if (Math.abs(pita[i].playbackRate - lajuPita) > 0.003)
+            pita[i].playbackRate = lajuPita;
       }
       if (WARNA.length && hitung % 6 === 0) {
         var pilih = null;
@@ -242,7 +278,9 @@
             break;
           }
         }
-        if (pilih) for (var k = 0; k < 3; k++) dasar[k] += (pilih[k] - dasar[k]) * 0.06 * 6;
+        if (pilih)
+          for (var k = 0; k < 3; k++)
+            dasar[k] += (pilih[k] - dasar[k]) * 0.06 * 6;
       }
     });
   })();

@@ -334,7 +334,11 @@
     /* di ujung tali: penahan pita, poros putar, dan pengait */
     var kait = new T.Group();
     P.scene.add(kait);
-    var penahan = pasang(kait, new T.CylinderGeometry(0.085, 0.085, 0.36, 32), 0);
+    var penahan = pasang(
+      kait,
+      new T.CylinderGeometry(0.085, 0.085, 0.36, 32),
+      0,
+    );
     penahan.rotation.z = Math.PI / 2;
     penahan.scale.z = 0.75;
     pasang(kait, new T.CylinderGeometry(0.045, 0.06, 0.12, 24), -0.1);
@@ -468,9 +472,7 @@
         y = jepit(w.y + genggam.y, -0.4, 2.2);
       /* tidak bisa ditarik lebih jauh dari panjang talinya */
       var batas = RUAS * PANJANG + JARAK;
-      var d = Math.sqrt(
-        x * x + (y - JANGKAR) * (y - JANGKAR) + DEKAT * DEKAT,
-      );
+      var d = Math.sqrt(x * x + (y - JANGKAR) * (y - JANGKAR) + DEKAT * DEKAT);
       var k = Math.min(1, batas / d);
       pegang = { x: x * k, y: JANGKAR + (y - JANGKAR) * k, z: DEKAT * k };
     }
@@ -719,22 +721,22 @@
     var per = [],
       tekanTombol = null;
     U.saatDekat(wadah).then(function () {
-    new T.GLTFLoader().load("assets/3d/mainan.glb", function (gltf) {
-      var m = U.ambil(gltf, "vending");
-      m.traverse(function (o) {
-        if (o.name === "vending_papan")
-          o.material = new T.MeshBasicMaterial({ map: papan.t });
-        if (o.name === "vending_layar")
-          o.material = new T.MeshBasicMaterial({ map: layar.t });
-        var cocok = /^vending_per_(\d)$/.exec(o.name);
-        if (cocok) per[+cocok[1]] = o;
-        if (o.name === "vending_tombol") {
-          tekanTombol = o;
-          o.userData.z = o.position.z;
-        }
+      new T.GLTFLoader().load("assets/3d/mainan.glb", function (gltf) {
+        var m = U.ambil(gltf, "vending");
+        m.traverse(function (o) {
+          if (o.name === "vending_papan")
+            o.material = new T.MeshBasicMaterial({ map: papan.t });
+          if (o.name === "vending_layar")
+            o.material = new T.MeshBasicMaterial({ map: layar.t });
+          var cocok = /^vending_per_(\d)$/.exec(o.name);
+          if (cocok) per[+cocok[1]] = o;
+          if (o.name === "vending_tombol") {
+            tekanTombol = o;
+            o.userData.z = o.position.z;
+          }
+        });
+        mesin.add(m);
       });
-      mesin.add(m);
-    });
     });
 
     var fase = "diam",

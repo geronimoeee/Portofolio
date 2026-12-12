@@ -161,7 +161,14 @@
       nada(busSfx, t, 110, 0.3, "sawtooth", 0.06, { lp: 900 });
       nada(busSfx, t + 0.05, 320, 0.25, "sine", 0.07, { ke: 1400 });
       for (var i = 0; i < 4; i++)
-        desis(busSfx, t + 0.12 + i * 0.09 + Math.random() * 0.03, 0.03, 0.2, "highpass", 3000);
+        desis(
+          busSfx,
+          t + 0.12 + i * 0.09 + Math.random() * 0.03,
+          0.03,
+          0.2,
+          "highpass",
+          3000,
+        );
     },
     malam: function (t) {
       nada(busSfx, t, 784, 0.9, "sine", 0.12);
@@ -174,7 +181,8 @@
     piringan: function (t) {
       desis(busSfx, t, 0.07, 0.5, "lowpass", 500);
       nada(busSfx, t, 70, 0.12, "sine", 0.25, { ke: 40 });
-      for (var i = 0; i < 5; i++) desis(busSfx, t + 0.1 + i * 0.05, 0.02, 0.12, "highpass", 4000);
+      for (var i = 0; i < 5; i++)
+        desis(busSfx, t + 0.1 + i * 0.05, 0.02, 0.12, "highpass", 4000);
     },
   };
   function sfx(nama) {
@@ -209,19 +217,42 @@
       if (s === 0 || s === 10) {
         var pakai = s === 0 ? akor : akor.slice(1);
         pakai.forEach(function (n, i) {
-          nada(busMusik, t + i * 0.012, midi(n), 2.2, "triangle", s === 0 ? 0.075 : 0.05, { lp: 1500, atk: 0.015 });
-          nada(busMusik, t + i * 0.012, midi(n) * 1.003, 2.0, "sine", s === 0 ? 0.05 : 0.03, { atk: 0.015 });
+          nada(
+            busMusik,
+            t + i * 0.012,
+            midi(n),
+            2.2,
+            "triangle",
+            s === 0 ? 0.075 : 0.05,
+            { lp: 1500, atk: 0.015 },
+          );
+          nada(
+            busMusik,
+            t + i * 0.012,
+            midi(n) * 1.003,
+            2.0,
+            "sine",
+            s === 0 ? 0.05 : 0.03,
+            { atk: 0.015 },
+          );
         });
       }
-      if (s === 0 || s === 6 || s === 10) nada(busMusik, t, midi(a[1]), 0.5, "sine", s === 0 ? 0.26 : 0.18, { atk: 0.01 });
+      if (s === 0 || s === 6 || s === 10)
+        nada(busMusik, t, midi(a[1]), 0.5, "sine", s === 0 ? 0.26 : 0.18, {
+          atk: 0.01,
+        });
       if (s === 0 || s === 10 || (s === 7 && Math.random() < 0.3))
         nada(busMusik, t, 130, 0.22, "sine", 0.5, { ke: 45 });
-      if (s === 4 || s === 12) desis(busMusik, t, 0.12, 0.13, "bandpass", 1700, 0.8);
+      if (s === 4 || s === 12)
+        desis(busMusik, t, 0.12, 0.13, "bandpass", 1700, 0.8);
       if (s % 2 === 0 && Math.random() > 0.15)
         desis(busMusik, t, 0.03, s % 4 === 0 ? 0.05 : 0.03, "highpass", 7000);
       if (s % 2 === 1 && Math.random() < (bar % 2 ? 0.3 : 0.15)) {
         var n = PENTA[Math.floor(Math.random() * PENTA.length)];
-        nada(busMusik, t, midi(n), 0.4, "triangle", 0.045, { lp: 2400, atk: 0.01 });
+        nada(busMusik, t, midi(n), 0.4, "triangle", 0.045, {
+          lp: 2400,
+          atk: 0.01,
+        });
       }
     }
     function jadwal() {
@@ -242,7 +273,10 @@
       var n = ctx.sampleRate * 4,
         buf = ctx.createBuffer(1, n, ctx.sampleRate),
         d = buf.getChannelData(0);
-      for (var i = 0; i < n; i++) d[i] = (Math.random() < 0.0005 ? Math.random() * 2 - 1 : 0) * 0.9 + (Math.random() * 2 - 1) * 0.01;
+      for (var i = 0; i < n; i++)
+        d[i] =
+          (Math.random() < 0.0005 ? Math.random() * 2 - 1 : 0) * 0.9 +
+          (Math.random() * 2 - 1) * 0.01;
       retak = ctx.createBufferSource();
       retak.buffer = buf;
       retak.loop = true;
@@ -354,7 +388,13 @@
   function perbarui() {
     if (!tombol) return;
     var id = window.curLang === "id";
-    var teks = S.nyala ? (id ? "Suara: nyala" : "Sound: on") : id ? "Suara: mati" : "Sound: off";
+    var teks = S.nyala
+      ? id
+        ? "Suara: nyala"
+        : "Sound: on"
+      : id
+        ? "Suara: mati"
+        : "Sound: off";
     tombol.innerHTML = S.nyala ? IKON_NYALA : IKON_MATI;
     tombol.setAttribute("aria-pressed", S.nyala ? "true" : "false");
     tombol.setAttribute("aria-label", teks);
@@ -365,7 +405,9 @@
     if (ctx.state === "suspended") ctx.resume();
     S.nyala = true;
     S.piringan = true;
-    window.dispatchEvent(new CustomEvent("porto-suara", { detail: { nyala: true } }));
+    window.dispatchEvent(
+      new CustomEvent("porto-suara", { detail: { nyala: true } }),
+    );
     mulaiMusik();
     perbarui();
   }
@@ -427,7 +469,8 @@
       if (analis) {
         var d = new Float32Array(analis.fftSize);
         analis.getFloatTimeDomainData(d);
-        for (var i = 0; i < d.length; i++) puncak = Math.max(puncak, Math.abs(d[i]));
+        for (var i = 0; i < d.length; i++)
+          puncak = Math.max(puncak, Math.abs(d[i]));
       }
       return {
         nyala: S.nyala,

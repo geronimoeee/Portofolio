@@ -9,13 +9,38 @@
 
   /* porsi: tebal lapisan; aduk: warna setelah tercampur; kuat: seberapa pekat */
   var BAHAN = {
-    aren: { en: "Palm sugar", id: "Gula aren", warna: "#5A2D19", aduk: "#8A4A24", porsi: 1, kuat: 2.5 },
+    aren: {
+      en: "Palm sugar",
+      id: "Gula aren",
+      warna: "#5A2D19",
+      aduk: "#8A4A24",
+      porsi: 1,
+      kuat: 2.5,
+    },
     susu: { en: "Milk", id: "Susu", warna: "#F3E6D0", porsi: 3, kuat: 1 },
-    espresso: { en: "Espresso", id: "Espresso", warna: "#35201A", aduk: "#6A3A1E", porsi: 2, kuat: 2.2 },
+    espresso: {
+      en: "Espresso",
+      id: "Espresso",
+      warna: "#35201A",
+      aduk: "#6A3A1E",
+      porsi: 2,
+      kuat: 2.2,
+    },
     matcha: { en: "Matcha", id: "Matcha", warna: "#8DB36B", porsi: 2, kuat: 2 },
-    cokelat: { en: "Chocolate", id: "Cokelat", warna: "#6B3A22", porsi: 2, kuat: 2.2 },
+    cokelat: {
+      en: "Chocolate",
+      id: "Cokelat",
+      warna: "#6B3A22",
+      porsi: 2,
+      kuat: 2.2,
+    },
     boba: { en: "Boba", id: "Boba", warna: "#2B1A14", boba: true },
-    krim: { en: "Whipped cream", id: "Krim kocok", warna: "#FFF3DF", krim: true },
+    krim: {
+      en: "Whipped cream",
+      id: "Krim kocok",
+      warna: "#FFF3DF",
+      krim: true,
+    },
   };
   /* diputar sendiri selama belum disentuh */
   var RESEP = [
@@ -160,7 +185,12 @@
     badan.renderOrder = 3;
     var bibir = new T.Mesh(
       new T.TorusGeometry(0.52, 0.014, 12, 72),
-      new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.1, transparent: true, opacity: 0.6 }),
+      new T.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.1,
+        transparent: true,
+        opacity: 0.6,
+      }),
     );
     bibir.rotation.x = Math.PI / 2;
     bibir.position.y = DASAR + TINGGI + 0.12;
@@ -384,7 +414,12 @@
         );
         mesh.castShadow = true;
         isi.add(mesh);
-        var l = { k: k, tinggi: Math.min(b.porsi * SATU, sisa), kini: 0, mesh: mesh };
+        var l = {
+          k: k,
+          tinggi: Math.min(b.porsi * SATU, sisa),
+          kini: 0,
+          mesh: mesh,
+        };
         lapisan.push(l);
         aliran.material.color.copy(U.warna(b.warna));
         jalan = { k: k, u: 0, lama: 0.5 + b.porsi * 0.22, lapis: l };
@@ -401,7 +436,12 @@
         if (l.dibuat !== bawah + "|" + h) {
           l.dibuat = bawah + "|" + h;
           l.mesh.geometry.dispose();
-          l.mesh.geometry = new T.CylinderGeometry(jari(bawah + h), jari(bawah), h, 64);
+          l.mesh.geometry = new T.CylinderGeometry(
+            jari(bawah + h),
+            jari(bawah),
+            h,
+            64,
+          );
           l.mesh.position.y = DASAR + bawah + h / 2;
         }
         bawah += h;
@@ -448,14 +488,20 @@
           var atas = CORONG - (CORONG - permukaan) * jepit((p - 0.86) / 0.14);
           var ujung = CORONG - (CORONG - permukaan) * jepit(p / 0.12);
           aliran.visible = atas - ujung > 0.01;
-          aliran.scale.set(1 + Math.sin(t * 40) * 0.08, Math.max(0.001, atas - ujung), 1);
+          aliran.scale.set(
+            1 + Math.sin(t * 40) * 0.08,
+            Math.max(0.001, atas - ujung),
+            1,
+          );
           aliran.position.y = (atas + ujung) / 2;
         } else if (jalan.k === "aduk") {
           goyang = jepit(p / 0.15) * jepit((1 - p) / 0.2);
           var maju = dt * 11 * goyang;
           aduk += maju;
           lapisan.forEach(function (l) {
-            l.mesh.material.color.copy(l.awal).lerp(l.tujuan, jepit((p - 0.1) / 0.75));
+            l.mesh.material.color
+              .copy(l.awal)
+              .lerp(l.tujuan, jepit((p - 0.1) / 0.75));
           });
           /* boba ikut terbawa pusaran */
           var c = Math.cos(maju * 0.6),
@@ -495,12 +541,17 @@
         b.u = jepit(b.u + dt * 1.8);
         b.mesh.visible = true;
         var jatuh = b.u * b.u;
-        b.mesh.position.set(b.x * jepit(b.u * 3), CORONG - (CORONG - b.y) * jatuh, b.z * jepit(b.u * 3));
+        b.mesh.position.set(
+          b.x * jepit(b.u * 3),
+          CORONG - (CORONG - b.y) * jatuh,
+          b.z * jepit(b.u * 3),
+        );
       });
       if (krim.visible) {
         krim.userData.sejak = jepit((krim.userData.sejak || 0) + dt * 1.6);
         var s = krim.userData.sejak;
-        var muncul = (1 + 2.4 * Math.pow(s - 1, 3) + 1.4 * Math.pow(s - 1, 2)) * susut;
+        var muncul =
+          (1 + 2.4 * Math.pow(s - 1, 3) + 1.4 * Math.pow(s - 1, 2)) * susut;
         krim.position.y = DASAR + terisi();
         var lebar = jari(terisi()) / 0.44;
         krim.scale.set(lebar * muncul, muncul, lebar * muncul);

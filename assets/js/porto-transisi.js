@@ -78,8 +78,31 @@
     var y = H / 2;
     var balik = Math.cos(o.putar);
     var diam =
-      "translate(" + W / 2 + " " + y + ") scale(" + skala * balik + " " + skala + ") translate(" + -TENGAH[0] + " " + -TENGAH[1] + ")";
-    var tumbuh = "translate(" + x + " " + y + ") scale(" + skala + ") translate(" + -TITIK[0] + " " + -TITIK[1] + ")";
+      "translate(" +
+      W / 2 +
+      " " +
+      y +
+      ") scale(" +
+      skala * balik +
+      " " +
+      skala +
+      ") translate(" +
+      -TENGAH[0] +
+      " " +
+      -TENGAH[1] +
+      ")";
+    var tumbuh =
+      "translate(" +
+      x +
+      " " +
+      y +
+      ") scale(" +
+      skala +
+      ") translate(" +
+      -TITIK[0] +
+      " " +
+      -TITIK[1] +
+      ")";
     o.logo.setAttribute("transform", k > 0 ? tumbuh : diam);
     o.lubang.setAttribute("transform", k > 0 ? tumbuh : diam);
   }
@@ -90,10 +113,42 @@
     gambar(o);
     gsap
       .timeline({ onComplete: selesai })
-      .fromTo(o.el, { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: "power4.inOut" })
-      .to(o, { muncul: 1, duration: 0.45, ease: "back.out(2)", onUpdate: function () { gambar(o); } }, 0.28)
-      .fromTo(o, { putar: -Math.PI }, { putar: 0, duration: 0.55, ease: "power2.out", onUpdate: function () { gambar(o); } }, 0.28)
-      .fromTo(o.teks, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 0.4);
+      .fromTo(
+        o.el,
+        { yPercent: 105 },
+        { yPercent: 0, duration: 0.55, ease: "power4.inOut" },
+      )
+      .to(
+        o,
+        {
+          muncul: 1,
+          duration: 0.45,
+          ease: "back.out(2)",
+          onUpdate: function () {
+            gambar(o);
+          },
+        },
+        0.28,
+      )
+      .fromTo(
+        o,
+        { putar: -Math.PI },
+        {
+          putar: 0,
+          duration: 0.55,
+          ease: "power2.out",
+          onUpdate: function () {
+            gambar(o);
+          },
+        },
+        0.28,
+      )
+      .fromTo(
+        o.teks,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.3 },
+        0.4,
+      );
   }
   /* monogram berputar sekali, lalu membesar menjadi lubang */
   function buka(o, selesai) {
@@ -107,11 +162,24 @@
           if (selesai) selesai();
         },
       })
-      .to(o, { putar: Math.PI * 2, duration: 0.6, ease: "power2.inOut", onUpdate: ulang }, 0.05)
+      .to(
+        o,
+        {
+          putar: Math.PI * 2,
+          duration: 0.6,
+          ease: "power2.inOut",
+          onUpdate: ulang,
+        },
+        0.05,
+      )
       .set(o, { putar: 0 })
       .to(o.teks, { opacity: 0, duration: 0.2 }, 0.5)
       .to(o.logo, { opacity: 0, duration: 0.22 }, 0.68)
-      .to(o, { besar: 1, duration: 0.85, ease: "power2.in", onUpdate: ulang }, 0.68)
+      .to(
+        o,
+        { besar: 1, duration: 0.85, ease: "power2.in", onUpdate: ulang },
+        0.68,
+      )
       .to(o.el, { opacity: 0, duration: 0.18 }, 1.38);
   }
 
@@ -205,9 +273,31 @@
     };
     o.muncul = 0.01;
     gambar(o);
-    gsap.to(o, { muncul: 1, duration: 0.55, ease: "back.out(2)", delay: 0.1, onUpdate: ulang });
-    var putar = gsap.fromTo(o, { putar: 0 }, { putar: Math.PI * 2, duration: 0.85, ease: "power2.inOut", repeat: -1, repeatDelay: 0.2, delay: 0.45, onUpdate: ulang });
-    gsap.fromTo(o.teks, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, delay: 0.3 });
+    gsap.to(o, {
+      muncul: 1,
+      duration: 0.55,
+      ease: "back.out(2)",
+      delay: 0.1,
+      onUpdate: ulang,
+    });
+    var putar = gsap.fromTo(
+      o,
+      { putar: 0 },
+      {
+        putar: Math.PI * 2,
+        duration: 0.85,
+        ease: "power2.inOut",
+        repeat: -1,
+        repeatDelay: 0.2,
+        delay: 0.45,
+        onUpdate: ulang,
+      },
+    );
+    gsap.fromTo(
+      o.teks,
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.45, delay: 0.3 },
+    );
     var muat = new Promise(function (r) {
       if (document.readyState === "complete") r();
       else addEventListener("load", r, { once: true });
@@ -233,10 +323,17 @@
 
   var riwayat = false;
   try {
-    riwayat = performance.getEntriesByType("navigation")[0].type === "back_forward";
+    riwayat =
+      performance.getEntriesByType("navigation")[0].type === "back_forward";
   } catch (e) {}
   if (datang && !diam && window.gsap) tiba(label);
-  else if (!diam && !riwayat && window.gsap && !/[?&]intro=off/.test(location.search)) intro();
+  else if (
+    !diam &&
+    !riwayat &&
+    window.gsap &&
+    !/[?&]intro=off/.test(location.search)
+  )
+    intro();
   else root.classList.remove("fx-pt-in");
 
   /* tombol kembali browser memulihkan halaman beserta tirainya: buang */

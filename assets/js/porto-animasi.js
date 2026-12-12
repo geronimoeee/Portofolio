@@ -10,9 +10,12 @@
     },
     { rootMargin: "200px" },
   );
-  [].forEach.call(document.querySelectorAll("main > *, .porto-kaki"), function (e) {
-    o.observe(e);
-  });
+  [].forEach.call(
+    document.querySelectorAll("main > *, .porto-kaki"),
+    function (e) {
+      o.observe(e);
+    },
+  );
 })();
 
 /* porto-animasi.js — animasi muncul untuk semua halaman. Dimuat paling akhir.
@@ -23,7 +26,8 @@
 (function () {
   "use strict";
   var diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (diam || !("IntersectionObserver" in window) || !document.body.animate) return;
+  if (diam || !("IntersectionObserver" in window) || !document.body.animate)
+    return;
 
   var SAPU = [
     ".porto-kalimat p",
@@ -84,7 +88,8 @@
     daftar.forEach(function (p) {
       [].forEach.call(document.querySelectorAll(p), function (e) {
         /* butir linimasa dan keterangan tentang sudah punya animasi sendiri */
-        if (hasil.indexOf(e) < 0 && !e.closest(".tl-item, .ab-meta, .sh")) hasil.push(e);
+        if (hasil.indexOf(e) < 0 && !e.closest(".tl-item, .ab-meta, .sh"))
+          hasil.push(e);
       });
     });
     return hasil;
@@ -101,7 +106,10 @@
   function sapu(el) {
     var pecah;
     try {
-      pecah = SplitText.create(el, { type: "lines", linesClass: "porto-baris" });
+      pecah = SplitText.create(el, {
+        type: "lines",
+        linesClass: "porto-baris",
+      });
     } catch (e) {
       el.style.visibility = "";
       return;
@@ -122,8 +130,22 @@
       tutup.setAttribute("aria-hidden", "true");
       isi.appendChild(tutup);
       urut
-        .fromTo(isi, { clipPath: "inset(-12% 100% -12% -2%)" }, { clipPath: "inset(-12% -2% -12% -2%)", duration: 0.6, ease: "power2.out" }, i * 0.15)
-        .fromTo(tutup, { scaleX: 1 }, { scaleX: 0, duration: 0.6, ease: "power2.inOut" }, i * 0.15 + 0.3);
+        .fromTo(
+          isi,
+          { clipPath: "inset(-12% 100% -12% -2%)" },
+          {
+            clipPath: "inset(-12% -2% -12% -2%)",
+            duration: 0.6,
+            ease: "power2.out",
+          },
+          i * 0.15,
+        )
+        .fromTo(
+          tutup,
+          { scaleX: 1 },
+          { scaleX: 0, duration: 0.6, ease: "power2.inOut" },
+          i * 0.15 + 0.3,
+        );
     });
     el.style.visibility = "";
   }
@@ -134,7 +156,12 @@
         { opacity: 0, translate: "0 46px" },
         { opacity: 1, translate: "0 0" },
       ],
-      { duration: 850, delay: Math.min(ke, 8) * 85, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" },
+      {
+        duration: 850,
+        delay: Math.min(ke, 8) * 85,
+        easing: "cubic-bezier(.2,.8,.2,1)",
+        fill: "backwards",
+      },
     );
   }
 
@@ -162,7 +189,10 @@
   }
 
   /* tunggu layar pembuka terbuka dan huruf termuat */
-  Promise.all([window.portoIntroBuka || Promise.resolve(), document.fonts ? document.fonts.ready : Promise.resolve()]).then(function () {
+  Promise.all([
+    window.portoIntroBuka || Promise.resolve(),
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+  ]).then(function () {
     /* kunjungan pertama dengan intro swarm: halaman dipotret utuh, jadi tidak ada yang disembunyikan */
     if (document.documentElement.dataset.swarm === "1") return lepas();
     var a = pengamat("-10%", sapu);
