@@ -520,3 +520,26 @@ main canvas,
 .porto-tidur *::after {
   animation-play-state: paused !important;
 }
+
+/* logo melayang di bagian lain (porto-logo.js): lebih redup supaya tidak menyaingi isi */
+.pa-halus {
+  left: var(--x);
+  top: var(--y);
+  z-index: 0;
+}
+.pa-halus i {
+  opacity: 0.55;
+}
+@media (max-width: 760px) {
+  .pa-halus {
+    left: var(--mx);
+    top: var(--my);
+    scale: 0.6;
+  }
+  .pa-halus.pa-desktop {
+    display: none;
+  }
+  .pa-halus i {
+    opacity: 0.35;
+  }
+}

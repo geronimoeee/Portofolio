@@ -33,7 +33,7 @@
   var SUTRA = `
 uniform vec2 uRes, uTetikus;
 uniform float uWaktu;
-uniform vec3 uWarna;
+uniform vec3 uWarna, uDasar;
 
 float tinggi(vec2 p) {
   float t = uWaktu * 0.2;
@@ -57,7 +57,7 @@ void main() {
   float kilap = pow(max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0), 26.0);
   float garis = pow(max(dot(n, normalize(vec3(0.75, -0.2, 0.62))), 0.0), 60.0);
   vec3 film = 0.5 + 0.5 * cos(6.2831 * (n.x * 0.6 + n.y * 0.35 + h * 0.3 + vec3(0.0, 0.33, 0.67)));
-  vec3 c = vec3(0.067);
+  vec3 c = uDasar;
   c += uWarna * pow(terang, 3.0) * 0.24;
   c += mix(uWarna, vec3(1.0), 0.55) * kilap * 0.75;
   c += vec3(0.5, 0.3, 1.0) * garis * 0.5;
@@ -85,6 +85,7 @@ void main() {
       uTetikus: { value: new T.Vector2(0.7, 0.5) },
       uWaktu: { value: 0 },
       uWarna: { value: new T.Vector3() },
+      uDasar: { value: new T.Vector3(0.067, 0.067, 0.067) },
     };
     warnaAksen(uni.uWarna.value);
     var scene = adegan(uni, SUTRA),
@@ -120,6 +121,9 @@ void main() {
       var m = uni.uTetikus.value;
       m.x += (tx - m.x) * 0.05;
       m.y += (ty - m.y) * 0.05;
+      /* warna dasar mengikuti bagian halaman yang sedang dilihat (porto-foto.js) */
+      var dasar = window.__latarDasar;
+      if (dasar) uni.uDasar.value.set(dasar[0], dasar[1], dasar[2]);
       uni.uWaktu.value = t;
       r.render(scene, cam);
     }

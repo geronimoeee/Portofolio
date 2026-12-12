@@ -13,10 +13,13 @@
 
   /* ---------- bingkai foto ---------- */
   var daftar = [];
+  var nPonsel = 0;
+  /* tiap ponsel bergeser dengan kedalaman sendiri: ada yang maju, ada yang mundur */
+  var KEDALAMAN = [0.1, -0.16, 0.22, -0.08, 0.18, -0.12];
   function pasang(img, bingkai, jenis) {
     bingkai.classList.add("pf-bingkai", "pf-" + jenis);
     img.classList.add("pf-gambar");
-    daftar.push({ b: bingkai, g: img, jenis: jenis });
+    daftar.push({ b: bingkai, g: img, jenis: jenis, k: jenis === "ponsel" ? nPonsel++ : 0 });
   }
   semua(".j-ponsel > img").forEach(function (img) {
     var w = document.createElement("div");
@@ -79,6 +82,8 @@
         /* galeri ponsel berjalan ke samping di layar lebar, ke bawah di layar sempit */
         d.g.style.translate = L < 800 ? "0 " + (-dy * 6).toFixed(2) + "%" : (-dx * 7).toFixed(2) + "% 0";
         d.b.style.rotate = miring.toFixed(2) + "deg";
+        var f = KEDALAMAN[d.k % KEDALAMAN.length];
+        d.b.style.translate = L < 800 ? (dy * f * 46).toFixed(1) + "px 0" : "0 " + (dx * f * H * 0.55).toFixed(1) + "px";
       } else d.g.style.translate = "0 " + (-dy * (d.jenis === "hero" ? 6 : 9)).toFixed(2) + "%";
     }
   }
@@ -168,4 +173,77 @@
         });
       });
     }, 900);
+
+  /* ---------- 6 dan 7. satu pelacak gulir untuk marquee dua arah dan warna latar ---------- */
+  (function () {
+    if (!window.gsap) return;
+    var gulir = { y: window.scrollY, v: 0, arah: 1 };
+    function lacak() {
+      var y = window.scrollY,
+        d = y - gulir.y;
+      gulir.y = y;
+      gulir.v += (d - gulir.v) * 0.12;
+      if (Math.abs(d) > 1.2) gulir.arah = d > 0 ? 1 : -1;
+    }
+    /* 6. marquee berbalik arah saat menggulir ke atas dan ngebut sesuai kecepatan gulir */
+    var pita = [],
+      lajuPita = 1;
+    (window.portoIntroBuka || Promise.resolve()).then(function () {
+      document.getAnimations().forEach(function (a) {
+        if (a.animationName !== "porto-pita" && a.animationName !== "porto-kolab-jalan") return;
+        var dur = a.effect.getComputedTiming().duration;
+        if (!(dur > 0)) return;
+        /* diberi landasan waktu panjang: diputar mundur pun tidak pernah menyentuh waktu nol */
+        a.currentTime = dur * 600 + ((a.currentTime || 0) % dur);
+        pita.push(a);
+      });
+    });
+
+    /* 7. warna dasar latar sutra bergeser halus mengikuti bagian yang sedang dilihat */
+    var WARNA = [
+      ["#hero", [0.067, 0.067, 0.067]],
+      ["#cerita", [0.067, 0.067, 0.067]],
+      [".porto-kalimat", [0.082, 0.1, 0.052]],
+      ["#about", [0.11, 0.125, 0.065]],
+      ["#skills", [0.055, 0.1, 0.082]],
+      [".porto-duo", [0.095, 0.11, 0.055]],
+      [".porto-galeri", [0.12, 0.13, 0.075]],
+      ["#projects", [0.067, 0.067, 0.067]],
+      [".porto-hall", [0.09, 0.1, 0.06]],
+      ["#certs", [0.06, 0.09, 0.09]],
+      [".porto-hitung", [0.1, 0.125, 0.045]],
+      ["#contact", [0.085, 0.105, 0.05]],
+    ]
+      .map(function (w) {
+        return { e: document.querySelector(w[0]), c: w[1] };
+      })
+      .filter(function (w) {
+        return w.e;
+      });
+    var dasar = [0.067, 0.067, 0.067],
+      hitung = 0;
+    if (WARNA.length) window.__latarDasar = dasar;
+
+    gsap.ticker.add(function () {
+      lacak();
+      hitung++;
+      var H = window.innerHeight;
+      if (pita.length && !diam) {
+        var tuju = gulir.arah * (1 + Math.min(Math.abs(gulir.v) * 0.18, 5));
+        lajuPita += (tuju - lajuPita) * 0.1;
+        for (var i = 0; i < pita.length; i++) if (Math.abs(pita[i].playbackRate - lajuPita) > 0.003) pita[i].playbackRate = lajuPita;
+      }
+      if (WARNA.length && hitung % 6 === 0) {
+        var pilih = null;
+        for (var j = 0; j < WARNA.length; j++) {
+          var r = WARNA[j].e.getBoundingClientRect();
+          if (r.top <= H * 0.5 && r.bottom > H * 0.5) {
+            pilih = WARNA[j].c;
+            break;
+          }
+        }
+        if (pilih) for (var k = 0; k < 3; k++) dasar[k] += (pilih[k] - dasar[k]) * 0.06 * 6;
+      }
+    });
+  })();
 })();

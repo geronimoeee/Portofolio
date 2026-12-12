@@ -1,6 +1,6 @@
 /* sw.js — network first: visitors always get the newest deploy while online,
    and the last copy they saw when offline. */
-const CACHE = "porto-v50";
+const CACHE = "porto-v54";
 const CORE = [
   "./",
   "index.html",
@@ -60,6 +60,7 @@ const CORE = [
   "assets/js/porto-unggulan.js",
   "assets/js/porto-perjalanan.js",
   "assets/js/porto-foto.js",
+  "assets/js/porto-logo.js",
   "assets/js/porto-panel.js",
   "assets/css/porto-panel.css",
   "assets/css/porto-foto.css",
