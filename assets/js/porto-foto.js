@@ -84,6 +84,50 @@
   }
   if (!diam && daftar.length && window.gsap) gsap.ticker.add(putar);
 
+  /* ---------- 5. HP: miring perangkat menggeser foto hero sedikit ---------- */
+  (function () {
+    var bingkai = document.querySelector("#hero .portrait");
+    if (diam || !bingkai || !window.gsap || !matchMedia("(pointer: coarse)").matches || !("DeviceOrientationEvent" in window)) return;
+    /* iPhone/iPad meminta izin sensor lewat jendela sistem; dilewati agar tidak muncul tiba-tiba */
+    if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return;
+    var tx = 0,
+      ty = 0,
+      x = 0,
+      y = 0,
+      g0 = null,
+      b0 = null,
+      terlihat = true;
+    function batas(n) {
+      return Math.max(-1, Math.min(1, n));
+    }
+    addEventListener(
+      "deviceorientation",
+      function (e) {
+        if (e.gamma == null || e.beta == null) return;
+        if (g0 === null) {
+          g0 = e.gamma;
+          b0 = e.beta;
+        }
+        /* titik nol ikut bergeser pelan, jadi hanya gerakan miring yang terasa */
+        g0 += (e.gamma - g0) * 0.012;
+        b0 += (e.beta - b0) * 0.012;
+        tx = batas((e.gamma - g0) / 18) * 12;
+        ty = batas((e.beta - b0) / 18) * 9;
+      },
+      { passive: true },
+    );
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver(function (d) {
+        terlihat = d[d.length - 1].isIntersecting;
+      }).observe(bingkai);
+    gsap.ticker.add(function () {
+      if (!terlihat) return;
+      x += (tx - x) * 0.08;
+      y += (ty - y) * 0.08;
+      bingkai.style.translate = x.toFixed(2) + "px " + y.toFixed(2) + "px";
+    });
+  })();
+
   /* ---------- 4. ikon kecil berganti-ganti di atas judul ---------- */
   var IKON = [
     /* cangkir kopi */

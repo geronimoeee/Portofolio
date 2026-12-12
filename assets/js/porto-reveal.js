@@ -374,7 +374,21 @@
       requestAnimationFrame(putar);
     }
 
-    var sentuhan = 0;
+    /* getar singkat saat anime mulai terbuka (Android); dilewati jika pengguna belum pernah mengetuk halaman */
+    var getarLama = 0;
+    function getar() {
+      var n = performance.now();
+      if (!ponsel || !navigator.vibrate || n - getarLama < 1800) return;
+      if (!(navigator.userActivation && navigator.userActivation.hasBeenActive)) return;
+      getarLama = n;
+      try {
+        navigator.vibrate(14);
+      } catch (x) {}
+    }
+    var sentuhan = 0,
+      awalX = 0,
+      awalY = 0,
+      sudahGetar = false;
     function gerak(e) {
       if (!terlihat) return;
       var h = hero.getBoundingClientRect();
@@ -400,6 +414,11 @@
         lalu = null;
       }
       if (!jalan) lalu = titik.slice();
+      /* getar saat jari mulai menggeser mendatar, bukan saat hanya menggulir halaman */
+      if (e.pointerType === "touch" && !sudahGetar && Math.abs(e.clientX - awalX) > 10 && Math.abs(e.clientX - awalX) > Math.abs(e.clientY - awalY)) {
+        sudahGetar = true;
+        getar();
+      }
       kini = titik;
       sentuhan = terakhir = performance.now();
       hidupkan();
@@ -408,6 +427,9 @@
     window.addEventListener(
       "pointerdown",
       function (e) {
+        awalX = e.clientX;
+        awalY = e.clientY;
+        sudahGetar = false;
         lalu = null;
         gerak(e);
       },

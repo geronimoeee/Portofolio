@@ -216,14 +216,31 @@
     });
   }
 
+  /* janji yang selesai saat elemen sudah dekat dengan layar; model 3D baru diunduh saat itu */
+  function saatDekat(el) {
+    return new Promise(function (ya) {
+      if (!el || !("IntersectionObserver" in window)) return ya();
+      var o = new IntersectionObserver(
+        function (e) {
+          if (!e.some(function (x) { return x.isIntersecting; })) return;
+          o.disconnect();
+          ya();
+        },
+        { rootMargin: "1400px 0px" },
+      );
+      o.observe(el);
+    });
+  }
   var benda = {};
-  function muatBenda(akar) {
+  function muatBenda(akar, dekat) {
     var alamat = akar + "assets/3d/benda.glb";
-    if (!benda[alamat])
-      benda[alamat] = new Promise(function (ya, gagal) {
-        new T.GLTFLoader().load(alamat, ya, undefined, gagal);
-      });
-    return benda[alamat];
+    return saatDekat(dekat).then(function () {
+      if (!benda[alamat])
+        benda[alamat] = new Promise(function (ya, gagal) {
+          new T.GLTFLoader().load(alamat, ya, undefined, gagal);
+        });
+      return benda[alamat];
+    });
   }
   function ambil(gltf, nama) {
     var o = gltf.scene.getObjectByName(nama).clone(true);
@@ -247,6 +264,7 @@
     panggung: panggung,
     sentuh: sentuh,
     muatBenda: muatBenda,
+    saatDekat: saatDekat,
     ambil: ambil,
   };
 })();

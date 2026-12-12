@@ -431,7 +431,7 @@
     lantai.rotation.x = -Math.PI / 2;
     P.scene.add(lantai);
 
-    U.muatBenda("").then(function (gltf) {
+    U.muatBenda("", wadah).then(function (gltf) {
       model = U.ambil(gltf, "arcade");
       model.traverse(function (o) {
         if (o.name === "arcade_layar")
@@ -779,7 +779,7 @@
 
     var printer = null,
       led = null;
-    U.muatBenda("").then(function (gltf) {
+    U.muatBenda("", wadah).then(function (gltf) {
       printer = U.ambil(gltf, "printer");
       led = printer.getObjectByName("printer_led");
       P.scene.add(printer);

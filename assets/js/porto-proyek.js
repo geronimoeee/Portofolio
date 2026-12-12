@@ -71,7 +71,7 @@
       putar = 0,
       bahasa = "";
 
-    U.muatBenda("../").then(function (gltf) {
+    U.muatBenda("../", wadah).then(function (gltf) {
       semua.add(U.ambil(gltf, "lemari"));
       BARANG.forEach(function (b, i) {
         var isi = U.ambil(gltf, b.n);

@@ -718,6 +718,7 @@
 
     var per = [],
       tekanTombol = null;
+    U.saatDekat(wadah).then(function () {
     new T.GLTFLoader().load("assets/3d/mainan.glb", function (gltf) {
       var m = U.ambil(gltf, "vending");
       m.traverse(function (o) {
@@ -733,6 +734,7 @@
         }
       });
       mesin.add(m);
+    });
     });
 
     var fase = "diam",

@@ -1,0 +1,44 @@
+/* porto-panel.css — baris panel data dibuka balok lime (porto-panel.js) */
+.pp-baris {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pp-baris > * {
+  opacity: 0;
+}
+.pp-baris::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.pp-baris.pp-buka > * {
+  opacity: 1;
+  transition: opacity 0s calc(var(--tunda, 0ms) + 0.34s);
+}
+.pp-baris.pp-buka::after {
+  animation: pp-sapu 0.85s cubic-bezier(0.75, 0, 0.2, 1) var(--tunda, 0ms) both;
+}
+@keyframes pp-sapu {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  45% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  55% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}

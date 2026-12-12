@@ -171,21 +171,7 @@
         scrollTrigger: { trigger: s, start: "top 88%" },
       });
     });
-    [
-      [".fg > div", ".fg", { x: -50 }],
-      [".tk > div", ".tk", { scale: 0.7, y: 30 }],
-      [".ds dl > div", ".ds", { x: 50 }],
-    ].forEach(function (x) {
-      if (!$(x[1])) return;
-      var o = x[2];
-      o.opacity = 0;
-      o.duration = 0.6;
-      o.stagger = 0.09;
-      o.ease = "back.out(1.5)";
-      o.clearProps = "transform,opacity";
-      o.scrollTrigger = { trigger: x[1], start: "top 85%" };
-      gsap.from(x[0], o);
-    });
+    /* baris fitur, teknologi, dan detail dibuka oleh porto-panel.js */
   }
 
   /* ---------- latar sutra cair di kartu "semua project" ---------- */
