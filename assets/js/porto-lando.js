@@ -294,6 +294,23 @@
           "Warkop Konco, satu kedai",
         ],
       ],
+      [
+        "bawah",
+        -0.04,
+        [
+          "g",
+          "pilih-vga/cover.webp",
+          66,
+          16 / 9,
+          "Pilih VGA, landing page",
+          "Pilih VGA, halaman depan",
+        ],
+        [
+          "k",
+          "Pilih VGA recommends a graphics card and shows why.",
+          "Pilih VGA merekomendasikan kartu grafis dan menunjukkan alasannya.",
+        ],
+      ],
     ].forEach(function (k) {
       var kol = buat("div", "porto-kolom " + k[0]);
       k.slice(2).forEach(function (d) {

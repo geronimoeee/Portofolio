@@ -1,0 +1,283 @@
+/* projects */
+.bg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.bc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bc.hide {
+  display: none;
+}
+
+.bt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bt .chip {
+  margin: 0;
+  font-size: 11px;
+}
+
+.bt .mono {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.bc h3 {
+  font: 800 20px/1.3 var(--sans);
+}
+
+.bc p {
+  color: var(--mu);
+  font-size: 15px;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.bc .go {
+  font: 700 13px var(--mono);
+  color: var(--red);
+}
+
+.bc .go:hover {
+  color: #fff;
+}
+
+/* certs */
+.cl {
+  border-top: 1px solid var(--line);
+}
+
+.cr {
+  display: grid;
+  grid-template-columns: 96px 1fr auto 32px;
+  gap: 20px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 26px 18px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--tx);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cr:hover,
+.cr:focus-visible {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cy {
+  color: var(--mu);
+}
+
+.cn {
+  font: 800 clamp(20px, 2.6vw, 30px)/1.25 var(--sans);
+  transition: color 0.2s;
+}
+
+.cr:hover .cn,
+.cr:focus-visible .cn {
+  color: var(--red);
+}
+
+.ci {
+  color: var(--mu);
+  font-size: 15px;
+}
+
+.ca {
+  color: var(--dim);
+  font-size: 20px;
+  transition: 0.2s;
+}
+
+.cr:hover .ca {
+  color: var(--red);
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 700px) {
+  .cr {
+    grid-template-columns: 1fr 24px;
+    gap: 6px;
+  }
+
+  .cy,
+  .cn,
+  .ci {
+    grid-column: 1;
+  }
+
+  .ca {
+    grid-column: 2;
+    grid-row: 1/4;
+    align-self: center;
+  }
+}
+
+.pv {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: 380px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  border: 1px solid var(--line2);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.pv.on {
+  opacity: 1;
+}
+
+.pv img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pv span {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  font: 700 14px var(--sans);
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+@media (hover: none) {
+  .pv {
+    display: none;
+  }
+}
+
+.md {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.md[hidden] {
+  display: none;
+}
+
+.md.on {
+  opacity: 1;
+}
+
+.mb {
+  width: min(860px, 100%);
+  max-height: calc(100svh - 40px);
+  overflow: auto;
+  background: #0a0a0a;
+  border: 1px solid var(--line2);
+  border-radius: 20px;
+  padding: 28px;
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.25s;
+}
+
+.md.on .mb {
+  transform: none;
+}
+
+.mh {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.mh h3 {
+  font: 800 clamp(22px, 3vw, 30px)/1.25 var(--sans);
+}
+
+.mx {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line2);
+  background: #161616;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.18s;
+}
+
+.mx:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.mm {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+
+.vf {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(var(--ac), 0.12);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.my {
+  color: var(--mu);
+  margin-bottom: 18px;
+}
+
+.my b {
+  color: #fff;
+}
+
+.mf {
+  background: #141414;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.mf img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #fff;
+}
+

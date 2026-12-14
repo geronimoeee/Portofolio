@@ -1,0 +1,111 @@
+/* contact */
+.ct {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 64px 22px;
+}
+
+.ct::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  left: 50%;
+  top: -240px;
+  transform: translateX(-50%);
+  background: radial-gradient(var(--redg), transparent 70%);
+}
+
+.ct > * {
+  position: relative;
+}
+
+.ct h2 {
+  font: 400 clamp(44px, 7vw, 84px)/1 var(--bb);
+  margin-bottom: 14px;
+}
+
+.ct p {
+  color: var(--mu);
+  max-width: 54ch;
+  margin: 0 auto 26px;
+}
+
+.em {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  border: 1px solid var(--line2);
+  padding: 10px 10px 10px 18px;
+  background: #000;
+}
+
+.em span {
+  font: 700 15px var(--mono);
+}
+
+.so {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.so a {
+  border: 1px solid var(--line2);
+  padding: 9px 16px;
+  font: 500 13px var(--mono);
+  color: var(--mu);
+  transition: 0.18s;
+}
+
+.so a:hover {
+  color: #fff;
+  border-color: var(--red);
+}
+
+.fm {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 13px;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 30px);
+  opacity: 0;
+  background: #000;
+  border: 1px solid var(--red);
+  color: #fff;
+  padding: 11px 20px;
+  font: 700 13px var(--mono);
+  z-index: 200;
+  transition: 0.35s;
+  pointer-events: none;
+}
+
+#toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

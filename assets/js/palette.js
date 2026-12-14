@@ -63,6 +63,8 @@
       '<path d="M12 2c4 3 5 8 3 13H9C7 10 8 5 12 2z"/><circle cx="12" cy="9" r="1.5"/><path d="M9 15l-3 4M15 15l3 4M12 18v4"/>',
     "warkop-konco":
       '<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1a3 3 0 0 1 0 6h-2M8 3v3M12 3v3"/>',
+    "pilih-vga":
+      '<rect x="3" y="6" width="18" height="11" rx="2"/><circle cx="9" cy="11.5" r="2.5"/><circle cx="16" cy="11.5" r="2"/><path d="M6 17v3M10 17v3"/>',
     kurasi:
       '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
     email:

@@ -249,6 +249,15 @@ var PROJ = [
     y: "2026",
     img: "assets/img/projects/warkop-konco/cover.webp",
   },
+  {
+    c: "web",
+    n: "Pilih VGA",
+    d: "A decision support system that recommends a graphics card from budget, use, monitor resolution, and power supply, using the C4.5 decision tree.",
+    d_id: "Sistem pendukung keputusan yang merekomendasikan kartu grafis dari anggaran, kebutuhan, resolusi monitor, dan daya PSU, memakai decision tree C4.5.",
+    t: ["PHP", "MySQL", "JavaScript"],
+    y: "2026",
+    img: "assets/img/projects/pilih-vga/cover.webp",
+  },
 ];
 
 var CERT = [
@@ -293,7 +302,7 @@ var I18N = {
     abSub1: "// WHO I AM",
     abH3: "Informatics Engineering student building clean, usable applications.",
     abP1: "I'm <strong>Kaka Anditya Pambayung</strong>, a web and mobile developer based in South Tangerang, Indonesia. I'm a <strong>6th-semester Informatics Engineering student</strong> at <strong>Universitas Pamulang</strong>, where I build real world applications alongside my studies.",
-    abP2: "My latest project is Warkop Konco, a coffee ordering app for customers and staff, built with Expo, TypeScript, and Firebase. Before that, I built Kurasi, an Android app that turns personal collections into collectible cards, and RocketPrintz, a production and inventory management system for a printing business.",
+    abP2: "My latest project is Warkop Konco, a coffee ordering app for customers and staff, built with Expo, TypeScript, and Firebase. Before that, I built Kurasi, an Android app that turns personal collections into collectible cards, and RocketPrintz, a production and inventory management system for a printing business. I also built Pilih VGA, a PHP and MySQL system that recommends a graphics card with a decision tree.",
     m1L: "UNIVERSITY",
     m1V: "Universitas Pamulang",
     m2L: "PROGRAM",
@@ -378,7 +387,7 @@ var I18N = {
     abSub1: "// TENTANG SAYA",
     abH3: "Mahasiswa Teknik Informatika yang membangun aplikasi rapi dan fungsional.",
     abP1: "Saya <strong>Kaka Anditya Pambayung</strong>, pengembang web dan mobile yang berdomisili di Tangerang Selatan, Indonesia. Saya <strong>mahasiswa semester 6 Teknik Informatika</strong> di <strong>Universitas Pamulang</strong>, tempat saya membangun aplikasi nyata di sela perkuliahan.",
-    abP2: "Project terbaru saya adalah Warkop Konco, aplikasi pesan kopi untuk pembeli dan staf, dibangun dengan Expo, TypeScript, dan Firebase. Sebelumnya saya membangun Kurasi, aplikasi Android yang mengubah koleksi pribadi menjadi kartu koleksi, dan RocketPrintz, sistem manajemen produksi dan persediaan untuk usaha percetakan.",
+    abP2: "Project terbaru saya adalah Warkop Konco, aplikasi pesan kopi untuk pembeli dan staf, dibangun dengan Expo, TypeScript, dan Firebase. Sebelumnya saya membangun Kurasi, aplikasi Android yang mengubah koleksi pribadi menjadi kartu koleksi, dan RocketPrintz, sistem manajemen produksi dan persediaan untuk usaha percetakan. Saya juga membangun Pilih VGA, sistem PHP dan MySQL yang merekomendasikan kartu grafis dengan decision tree.",
     m1L: "UNIVERSITAS",
     m1V: "Universitas Pamulang",
     m2L: "PRODI",

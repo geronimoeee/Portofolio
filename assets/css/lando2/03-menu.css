@@ -1,0 +1,258 @@
+/* 1. menu selayar penuh */
+.porto-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px;
+  overflow-y: auto;
+  background: #23261a;
+  clip-path: circle(0% at calc(100% - 47px) calc(100% - 47px));
+  transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.porto-menu[hidden] {
+  display: none;
+}
+.porto-menu.buka {
+  clip-path: circle(150% at calc(100% - 47px) calc(100% - 47px));
+}
+body.porto-menu-terbuka .fo {
+  z-index: 410;
+}
+.porto-menu-foto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+.porto-menu-foto div {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #15170f;
+}
+.porto-menu-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) sepia(0.35) hue-rotate(35deg) brightness(0.75);
+  transition:
+    filter 0.35s,
+    transform 0.5s;
+}
+.porto-menu-foto div:last-child img {
+  object-fit: contain;
+  object-position: bottom;
+}
+.porto-menu-foto div.sorot img {
+  filter: none;
+  transform: scale(1.06);
+}
+.porto-menu-kanan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+}
+.porto-menu-daftar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.porto-menu-link {
+  position: relative;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: #f4f4ed;
+  font:
+    800 clamp(30px, min(5vw, 7.6vh), 74px) / 1.12 "Plus Jakarta Sans",
+    sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  translate: 0 34px;
+  transition:
+    color 0.2s,
+    opacity 0.4s calc(0.18s + var(--urut) * 0.05s),
+    translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1)
+      calc(0.18s + var(--urut) * 0.05s);
+}
+.porto-menu.buka .porto-menu-link {
+  opacity: 1;
+  translate: 0 0;
+}
+/* bagian yang sedang dibaca dicoret */
+.porto-menu-link.aktif {
+  color: #8b9072;
+}
+.porto-coretan {
+  position: absolute;
+  left: -3%;
+  top: 50%;
+  width: 106%;
+  height: 0.3em;
+  overflow: hidden;
+  transform: translateY(-50%);
+  pointer-events: none;
+  /* tergambar dari kiri saat menu dibuka */
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1) 0.45s;
+}
+.porto-menu.buka .porto-coretan {
+  clip-path: inset(0 0 0 0);
+}
+.porto-coretan path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+.porto-coretan g {
+  animation: porto-ombak 2.2s linear infinite;
+}
+@keyframes porto-ombak {
+  to {
+    transform: translateX(120px);
+  }
+}
+.porto-menu-bawah {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 460px;
+}
+.porto-menu-bawah button {
+  padding: 8px 14px;
+  border: 1px solid rgba(244, 244, 237, 0.25);
+  border-radius: 8px;
+  background: none;
+  color: #f4f4ed;
+  font:
+    700 13px "Plus Jakarta Sans",
+    sans-serif;
+  cursor: pointer;
+}
+.porto-menu-bawah button:hover {
+  border-color: var(--red);
+}
+/* huruf bergulir di menu, sama seperti di footer */
+.porto-menu-link .porto-gulung {
+  height: 1.12em;
+  line-height: 1.12em;
+  vertical-align: top;
+}
+.porto-menu-link:hover .porto-gulung > span,
+.porto-menu-link:focus-visible .porto-gulung > span,
+.porto-menu-bawah button:hover .porto-gulung > span,
+.porto-menu-bawah button:focus-visible .porto-gulung > span {
+  transform: translateY(-100%);
+}
+.porto-menu button:focus-visible,
+.porto-kaki button:focus-visible,
+.porto-kaki a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .porto-menu {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 150px 1fr;
+    padding: 16px 16px 90px;
+  }
+  .porto-menu-foto {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 1fr;
+    gap: 8px;
+  }
+  .porto-menu-kanan {
+    gap: 22px;
+  }
+  .porto-coret {
+    top: -52px;
+    right: 8px;
+  }
+  .porto-dinding {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-kalimat p,
+  .porto-coret,
+  .porto-plakat,
+  .porto-lembar,
+  .porto-menu,
+  .porto-menu-link,
+  .porto-kaki-ttd path {
+    transition: none !important;
+  }
+  .porto-kaki-pita > div {
+    animation: none;
+  }
+}
+
+/* kata tulisan tangan: di ruang kosong kanan judul; di layar sedang naik ke atas judul supaya tidak menimpanya */
+@media (min-width: 1280px) {
+  .porto-coret {
+    right: auto;
+    left: calc(100% - 30px);
+    top: -6px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1279px) {
+  .porto-coret {
+    top: -86px;
+    right: 2%;
+    font-size: 120px;
+  }
+}
+@media (max-width: 900px) {
+  .porto-coret {
+    top: -58px;
+    right: 4px;
+    font-size: 72px;
+  }
+}
+
+/* foto menu naik turun: kolom kiri dan kanan berlawanan arah */
+@media (min-width: 901px) {
+  .porto-menu-foto {
+    padding: 68px 6px;
+  }
+  .porto-menu-foto > div:nth-child(odd) {
+    transform: translate3d(0, var(--naik, 0px), 0);
+  }
+  .porto-menu-foto > div:nth-child(even) {
+    transform: translate3d(0, calc(var(--naik, 0px) * -1), 0);
+  }
+}
+/* layar sentuh tidak punya kursor: fotonya mengayun pelan bergantian */
+@media (max-width: 900px) {
+  .porto-menu-foto > div {
+    animation: porto-ayun 2.4s ease-in-out infinite alternate;
+  }
+  .porto-menu-foto > div:nth-child(even) {
+    animation-direction: alternate-reverse;
+  }
+}
+@keyframes porto-ayun {
+  from {
+    translate: 0 -6px;
+  }
+  to {
+    translate: 0 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .porto-menu-foto > div {
+    animation: none;
+  }
+}
+

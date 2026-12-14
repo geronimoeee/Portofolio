@@ -2,7 +2,7 @@
    1) menu selayar penuh  2) footer panel melengkung  3) hall of fame  4) kata tulisan tangan raksasa
    5) kartu menumpuk seperti kipas  6) kalimat besar di tengah  (7: batas melengkung ada di CSS)
 
-   Untuk membatalkan semuanya: hapus baris porto-lando2.js dan porto-lando2.css di index.html. */
+   Untuk membatalkan semuanya: hapus baris porto-lando2.js dan folder assets/css/lando2 di index.html. */
 (function () {
   "use strict";
   var tentang = document.getElementById("about");
@@ -221,7 +221,7 @@
       ["rocketprintz/rocketprintz2.png", "rocketprintz", "RocketPrintz"],
       ["kurasi/kurasi3.webp", "kurasi", "Kurasi"],
       ["warkop-konco/warkop2.webp", "warkop-konco", "Warkop Konco"],
-      ["warkop-konco/warkop1.webp", "warkop-konco", "Warkop Konco"],
+      ["pilih-vga/spkvga3.webp", "pilih-vga", "Pilih VGA"],
       ["kurasi/kurasi1.webp", "kurasi", "Kurasi"],
       ["warkop-konco/warkop3.webp", "warkop-konco", "Warkop Konco"],
       ["kurasi/kurasi2.webp", "kurasi", "Kurasi"],

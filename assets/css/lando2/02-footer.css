@@ -1,0 +1,338 @@
+/* 2. footer ala landonorris.com: selayar penuh, berbingkai warna aksen, tab melengkung di pojok bawah */
+.porto-kaki {
+  --gelap: #282c20;
+  position: relative;
+  display: flex;
+  height: 100vh;
+  min-height: 620px;
+  margin-top: 60px;
+  padding: 96px 20px 20px;
+  background: linear-gradient(transparent 0, var(--red) 150px);
+}
+.porto-kaki-panel {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: 26px;
+  background: var(--gelap);
+  text-align: center;
+}
+/* tonjolan melengkung di tengah atas panel */
+.porto-kaki-panel::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 1px);
+  width: 380px;
+  height: 36px;
+  transform: translateX(-50%);
+  background: var(--gelap);
+  clip-path: path("M0 36 C 60 36 70 0 130 0 L 250 0 C 310 0 320 36 380 36 Z");
+}
+.porto-kaki-ttd {
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  z-index: 4;
+  width: clamp(160px, 13vw, 220px);
+  margin-left: -70px;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.porto-kaki-ttd svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  stroke: var(--red);
+  stroke-width: 5;
+}
+.porto-kaki-ttd path {
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.5s ease;
+}
+.porto-kaki-panel.muncul .porto-kaki-ttd path {
+  stroke-dashoffset: 0;
+}
+.porto-kaki-panel.muncul .porto-kaki-ttd path:nth-child(2) {
+  transition-delay: 0.35s;
+}
+.porto-kaki-panel.muncul .porto-kaki-ttd path:nth-child(3) {
+  transition: stroke-dashoffset 1.4s ease 0.6s;
+}
+.porto-kaki-panel.muncul .porto-kaki-ttd path:nth-child(4) {
+  transition-delay: 2s;
+}
+.porto-kaki h2 {
+  position: relative;
+  z-index: 1;
+  padding: 70px 16px 0;
+  font:
+    800 clamp(34px, min(6.4vw, 11.5vh), 106px) / 0.98 "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #f4f4ed;
+}
+.porto-kaki h2 em {
+  font-size: 1.14em;
+}
+/* foto besar di depan judul, kakinya menembus tepi bawah panel */
+.porto-kaki-foto {
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  z-index: 3;
+  width: auto;
+  height: calc(82% + 20px);
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.porto-kaki-kolom {
+  position: absolute;
+  z-index: 2;
+  top: 56%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 26%;
+  transform: translateY(-50%);
+}
+.porto-kaki-kolom.kiri {
+  left: 3%;
+}
+.porto-kaki-kolom.kanan {
+  right: 3%;
+}
+.porto-kaki-kolom p {
+  margin-bottom: 14px;
+  font:
+    700 12px "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 237, 0.55);
+}
+.porto-kaki-kolom button,
+.porto-kaki-kolom a {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #f4f4ed;
+  font:
+    800 clamp(18px, min(2.1vw, 3.8vh), 31px) / 1.08 "Plus Jakarta Sans",
+    sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.porto-kaki-kolom .porto-kaki-surel {
+  margin-top: 22px;
+  color: var(--red);
+}
+/* huruf bergulir: huruf lama naik, huruf berwarna aksen menyusul dari bawah satu per satu */
+.porto-gulung {
+  display: inline-flex;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3em;
+}
+.porto-kaki-kolom .porto-gulung {
+  height: 1.12em;
+  line-height: 1.12em;
+  vertical-align: top;
+}
+.porto-gulung > span {
+  position: relative;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.25, 1);
+  transition-delay: calc(var(--i) * 22ms);
+}
+.porto-gulung > span::after {
+  content: attr(data-h);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: var(--red);
+}
+.porto-kaki-surel .porto-gulung > span::after {
+  color: #f4f4ed;
+}
+.porto-kaki-kolom button:hover .porto-gulung > span,
+.porto-kaki-kolom a:hover .porto-gulung > span,
+.porto-kaki-kolom button:focus-visible .porto-gulung > span,
+.porto-kaki-kolom a:focus-visible .porto-gulung > span {
+  transform: translateY(-100%);
+}
+/* logo berjalan di belakang foto, tanpa pita latar */
+.porto-kaki-pita {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 64px;
+  z-index: 2;
+  display: flex;
+  overflow: hidden;
+  padding: 8px 0;
+}
+.porto-kaki-pita > div {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 76px;
+  padding-right: 76px;
+  animation: porto-pita 46s linear infinite;
+}
+.porto-kaki-pita span {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  background: var(--red);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition:
+    transform 0.25s,
+    background-color 0.25s;
+}
+.porto-kaki-pita span:hover {
+  background: #f4f4ed;
+  transform: scale(1.3) rotate(-6deg);
+}
+@keyframes porto-pita {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.porto-kaki-ajak {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 20px;
+  border-radius: 9px;
+  background: var(--red);
+  color: #14150e;
+  font:
+    800 15px "Plus Jakarta Sans",
+    sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: transform 0.25s;
+}
+.porto-kaki-ajak:hover {
+  transform: translateX(-50%) scale(1.05);
+}
+.porto-kaki-ajak svg {
+  transition: transform 0.35s;
+}
+.porto-kaki-ajak:hover svg {
+  transform: rotate(45deg);
+}
+/* tab warna aksen di pojok bawah, dengan lengkung ke arah tengah */
+.porto-kaki-hak,
+.porto-kaki-atas {
+  position: absolute;
+  bottom: 19px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 6px 0 4px;
+  border: 0;
+  background: var(--red);
+  color: #14150e;
+  font:
+    600 13px "Plus Jakarta Sans",
+    sans-serif;
+  white-space: nowrap;
+}
+.porto-kaki-hak {
+  left: 20px;
+  min-width: 270px;
+  gap: 0.3em;
+}
+.porto-kaki-atas {
+  right: 20px;
+  justify-content: flex-end;
+  min-width: 170px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.porto-kaki-hak::after,
+.porto-kaki-atas::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(100% - 1px);
+  width: 60px;
+  height: 40px;
+  background: var(--red);
+  clip-path: path("M0 0 C 30 0 30 40 60 40 L 0 40 Z");
+}
+.porto-kaki-atas::after {
+  left: auto;
+  right: calc(100% - 1px);
+  transform: scaleX(-1);
+}
+/* sudut cekung tempat sisi panel menyambung ke tab */
+.porto-kaki-hak::before,
+.porto-kaki-atas::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent 26px,
+    var(--red) 26.5px
+  );
+}
+.porto-kaki-atas::before {
+  left: auto;
+  right: 0;
+  background: radial-gradient(
+    circle at 0 0,
+    transparent 26px,
+    var(--red) 26.5px
+  );
+}
+
+/* tombol melayang menyingkir saat footer memenuhi layar, supaya tidak menutupi tab */
+body.porto-di-kaki .porto-suara,
+body.porto-di-kaki .fx-themes {
+  opacity: 0;
+  visibility: hidden;
+}
+body.porto-di-kaki .fo {
+  translate: 0 -118px;
+}
+.fo {
+  transition: translate 0.35s;
+}
+.porto-suara,
+.fx-themes {
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+/* 7. batas galeri melengkung */
+.porto-galeri .porto-galeri-latar {
+  left: -9%;
+  right: -9%;
+  border-radius: 50% / 90px;
+}
+

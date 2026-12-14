@@ -1,0 +1,326 @@
+/* origami: kertas melipat mengikuti gulir */
+.porto-lipat {
+  height: 300vh;
+  margin: 30px 0;
+}
+.porto-lipat-isi {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+.porto-lipat-3d {
+  position: absolute;
+  inset: 0 0 110px;
+}
+.porto-judul {
+  font: 400 clamp(32px, 5vw, 60px)/1.05 var(--bb);
+  text-align: center;
+}
+.porto-lipat .porto-judul {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 52px;
+}
+.porto-lipat-batang {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  width: min(280px, 60%);
+  height: 4px;
+  transform: translateX(-50%);
+  background: var(--line2);
+}
+.porto-lipat-batang i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* domino alur order */
+.porto-domino {
+  margin: 60px 0;
+}
+.porto-domino-3d {
+  height: 440px;
+  cursor: pointer;
+}
+.porto-domino-langkah {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  list-style: none;
+}
+.porto-domino-langkah li {
+  padding-top: 12px;
+  border-top: 3px solid var(--line2);
+  color: var(--mu);
+  font-size: 14px;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+.porto-domino-langkah li.on {
+  border-color: var(--red);
+  color: var(--tx);
+}
+.porto-domino-langkah b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 800px) {
+  .porto-detail #detail .sh .porto-rak {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 270px;
+    margin: 0;
+  }
+  .porto-domino-3d {
+    height: 280px;
+  }
+  .porto-lipat .porto-judul {
+    padding: 0 56px;
+    font-size: 28px;
+  }
+  .porto-domino-langkah {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* kartu identitas bertali di About */
+.porto-kartu {
+  margin-top: 30px;
+}
+.porto-kartu-3d {
+  position: relative;
+  height: 720px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 12%);
+  mask-image: linear-gradient(transparent, #000 12%);
+}
+.porto-kartu-3d:active {
+  cursor: grabbing;
+}
+.porto-kartu-3d canvas,
+.porto-vending canvas {
+  display: block;
+}
+.porto-kartu-ket {
+  text-align: center;
+  color: var(--mu);
+}
+
+/* vending machine sertifikat */
+.porto-vending {
+  position: relative;
+  height: 620px;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+.porto-arcade-ket,
+.porto-vending-ket {
+  text-align: center;
+  color: var(--mu);
+}
+.porto-tombol button[hidden] {
+  display: none;
+}
+
+/* di layar laptop yang pendek, mesin beserta tombolnya muat dalam satu layar */
+@media (min-width: 701px) {
+  .porto-arcade,
+  .porto-vending {
+    height: clamp(420px, calc(100vh - 200px), 640px);
+  }
+  .porto-kartu-3d {
+    height: clamp(500px, calc(100vh - 190px), 720px);
+  }
+}
+
+@media (max-width: 700px) {
+  .porto-vending {
+    height: 480px;
+  }
+  .porto-kartu-3d {
+    height: 540px;
+  }
+}
+
+/* kartu grafis dan pohon keputusan di halaman Pilih VGA */
+.porto-vga,
+.porto-pohon-3d {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+}
+.porto-vga {
+  cursor: grab;
+}
+.porto-vga canvas,
+.porto-pohon-3d canvas {
+  display: block;
+}
+.porto-detail #detail .sh .porto-vga {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: min(540px, calc(100vw - 100% - 70px));
+  height: 400px;
+  margin-top: -200px;
+}
+.porto-pohon {
+  margin: 40px 0 56px;
+}
+.porto-pohon-3d {
+  height: 500px;
+}
+.porto-pohon-soal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.porto-pohon-baris {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 7px;
+  transition: opacity 0.25s;
+}
+.porto-pohon-baris.lewat {
+  opacity: 0.4;
+}
+.porto-pohon-baris span {
+  flex-basis: 100%;
+  color: var(--mu);
+  font-size: 12px;
+}
+.porto-pohon-baris button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tx);
+  font: 600 13px/1 var(--sans);
+  cursor: pointer;
+}
+.porto-pohon-baris button:hover,
+.porto-pohon-baris button:focus-visible {
+  border-color: var(--red);
+}
+.porto-pohon-baris button[aria-pressed="true"] {
+  border-color: var(--red);
+  background: var(--red);
+  color: #101010;
+}
+.porto-detail #detail .porto-pohon-hasil {
+  margin-top: 20px;
+  color: var(--mu);
+}
+.porto-pohon-hasil b {
+  font-size: 20px;
+}
+@media (max-width: 800px) {
+  .porto-detail #detail .sh.porto-ada-vga {
+    padding-top: 300px;
+  }
+  .porto-detail #detail .sh .porto-vga {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 290px;
+    margin: 0;
+  }
+  .porto-pohon-3d {
+    height: 300px;
+  }
+}
+
+/* racik minuman di samping judul halaman Warkop Konco */
+.porto-detail #detail .sh .porto-racik {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: min(540px, calc(100vw - 100% - 70px));
+  height: 580px;
+  margin-top: -290px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.porto-racik-3d {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  touch-action: pan-y;
+}
+.porto-racik-3d canvas {
+  display: block;
+}
+.porto-detail #detail .porto-racik-info {
+  margin: 4px 0 10px;
+  color: var(--tx);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+.porto-racik-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+.porto-racik-tombol button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tx);
+  font: 600 13px/1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.porto-racik-tombol button:hover,
+.porto-racik-tombol button:focus-visible {
+  border-color: var(--red);
+}
+.porto-racik-tombol i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.porto-racik-tombol button.aksi {
+  border-color: var(--red);
+}
+@media (max-width: 800px) {
+  .porto-detail #detail .sh.porto-ada-racik {
+    padding-top: 470px;
+  }
+  .porto-detail #detail .sh .porto-racik {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 450px;
+    margin: 0;
+  }
+  .porto-racik-tombol button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+

@@ -1,0 +1,242 @@
+/* galeri "di balik layar": digulir ke bawah, bergeser ke samping, di latar terang */
+.porto-galeri {
+  position: relative;
+  height: 320vh;
+  color: var(--tx);
+  transition: color 0.3s;
+}
+.porto-galeri.terang {
+  color: #17180f;
+}
+.porto-galeri-lengket {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+}
+.porto-galeri-latar {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: var(--terang, 0);
+}
+.porto-galeri-rel {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 7vw;
+  width: max-content;
+  height: 100%;
+  padding: 104px 12vw 46px 6vw;
+  will-change: transform;
+}
+/* satu kolom satu lajur: isi tidak pernah saling menimpa */
+.porto-kolom {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4vh;
+  justify-content: center;
+  will-change: transform;
+}
+.porto-kolom.atas {
+  justify-content: flex-start;
+}
+.porto-kolom.bawah {
+  justify-content: flex-end;
+}
+.porto-kolom.sebar {
+  justify-content: space-evenly;
+}
+.porto-galeri-judul h2 {
+  font:
+    800 clamp(48px, min(7.4vw, 15vh), 128px) / 0.96 "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.porto-galeri-judul h2 em {
+  display: block;
+  font:
+    400 1.08em / 1 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+}
+.porto-galeri-judul p {
+  margin-top: 18px;
+  font-size: 16px;
+  opacity: 0.7;
+}
+.porto-keping {
+  position: relative;
+  width: var(--w);
+  margin: 0;
+}
+.porto-keping figcaption {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 9px;
+  font:
+    700 11px "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* garis aksen memanjang saat gambar muncul */
+.porto-keping figcaption::before {
+  content: "";
+  width: 46px;
+  height: 4px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.45s;
+}
+.porto-keping.muncul figcaption::before {
+  transform: scaleX(1);
+}
+.porto-keping-foto {
+  position: relative;
+  overflow: hidden;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.95s cubic-bezier(0.75, 0, 0.15, 1);
+}
+.porto-keping.muncul .porto-keping-foto {
+  clip-path: inset(0 0 0 0);
+}
+/* di luar tengah layar gambar bernada hijau pudar, di tengah menjadi berwarna */
+.porto-keping img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: grayscale(1) sepia(0.45) hue-rotate(38deg) contrast(0.92);
+  transform: scale(1.28);
+  transition:
+    filter 0.6s,
+    transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.porto-keping.muncul img {
+  transform: scale(1);
+}
+.porto-keping.warna img,
+.porto-keping:hover img {
+  filter: none;
+}
+.porto-keping:hover img {
+  transform: scale(1.06);
+}
+.porto-kutipan {
+  width: clamp(240px, 52vh, 440px);
+}
+.porto-kutipan p {
+  display: inline;
+  font:
+    800 clamp(19px, 3.5vh, 30px) / 1.42 "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: -0.015em;
+  /* blok aksen menyapu di belakang tiap baris, lalu teksnya tampak */
+  background: linear-gradient(var(--red), var(--red)) no-repeat left / 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: transparent;
+}
+.porto-kutipan.muncul p {
+  animation: porto-sapu 1.15s cubic-bezier(0.75, 0, 0.2, 1) forwards;
+}
+@keyframes porto-sapu {
+  0% {
+    background-position: left;
+    background-size: 0% 100%;
+    color: transparent;
+  }
+  49% {
+    background-position: left;
+    background-size: 100% 100%;
+    color: transparent;
+  }
+  50% {
+    background-position: right;
+    background-size: 100% 100%;
+    color: inherit;
+  }
+  100% {
+    background-position: right;
+    background-size: 0% 100%;
+    color: inherit;
+  }
+}
+
+/* layar sempit atau animasi dimatikan: satu kolom tegak berselang-seling */
+.porto-galeri.tegak {
+  height: auto;
+}
+.porto-galeri.tegak .porto-galeri-lengket {
+  position: relative;
+  height: auto;
+}
+.porto-galeri.tegak .porto-galeri-rel {
+  flex-direction: column;
+  gap: 40px;
+  width: auto;
+  height: auto;
+  padding: 60px 18px 80px;
+}
+.porto-galeri.tegak .porto-kolom {
+  display: contents;
+}
+.porto-galeri.tegak .porto-keping {
+  width: min(100%, calc(var(--w) * 1.15));
+  min-width: 52%;
+}
+.porto-galeri.tegak .porto-keping.kanan {
+  align-self: flex-end;
+}
+.porto-galeri.tegak .porto-kutipan {
+  width: 90%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .porto-keping-foto {
+    clip-path: none;
+  }
+  .porto-keping img {
+    transform: none;
+    filter: none;
+  }
+  .porto-kutipan p {
+    color: inherit;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 800px) {
+  .portrait .porto-ttd {
+    right: -6%;
+    width: 62%;
+  }
+  .porto-duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .porto-sisi {
+    min-height: 340px;
+    padding: 20px;
+  }
+  .porto-sisi img {
+    opacity: 0.4;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-kontur canvas {
+    animation: none;
+  }
+  .porto-raksasa {
+    opacity: 0.12;
+  }
+}
+

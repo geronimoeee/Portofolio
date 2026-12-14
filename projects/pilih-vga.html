@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (sessionStorage.getItem("fx-pt") === "1" ||
+            (!/[?&]intro=off/.test(location.search) &&
+              !(nav && nav.type === "back_forward")))
+        ) {
+          document.documentElement.classList.add("fx-pt-in");
+          setTimeout(function () {
+            document.documentElement.classList.remove("fx-pt-in");
+          }, 7000);
+        }
+      } catch (e) {}
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#111112" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://my-porto-kk.vercel.app/projects/pilih-vga.html"
+    />
+    <link
+      rel="canonical"
+      href="https://my-porto-kk.vercel.app/projects/pilih-vga.html"
+    />
+    <meta property="og:title" content="Pilih VGA – Kaka Anditya Pambayung" />
+    <meta
+      property="og:description"
+      content="A decision support system that recommends a graphics card with the C4.5 decision tree. Built with PHP, MySQL, and JavaScript."
+    />
+    <meta />
+    <meta
+      property="og:image"
+      content="https://my-porto-kk.vercel.app/assets/img/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Pilih VGA – Kaka Anditya Pambayung</title>
+    <meta
+      name="description"
+      content="Pilih VGA: A decision support system that recommends a graphics card with the C4.5 decision tree. Built with PHP, MySQL, and JavaScript."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23d2ff00'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='black' font-family='Impact'%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style/01-dasar-dock.css" />
+    <link rel="stylesheet" href="../assets/css/style/02-hero.css" />
+    <link rel="stylesheet" href="../assets/css/style/03-tentang-skill.css" />
+    <link rel="stylesheet" href="../assets/css/style/04-project-sertifikat.css" />
+    <link rel="stylesheet" href="../assets/css/style/05-kontak.css" />
+    <link rel="stylesheet" href="../assets/css/style/06-detail-project.css" />
+    <link rel="stylesheet" href="../assets/css/lando-fx.css" />
+    <link rel="stylesheet" href="../assets/css/features.css" />
+    <link rel="stylesheet" href="../assets/css/porto/01-latar-menu.css" />
+    <link rel="stylesheet" href="../assets/css/porto/02-halaman-project.css" />
+    <link rel="stylesheet" href="../assets/css/porto/03-mainan.css" />
+    <link rel="stylesheet" href="../assets/css/porto/04-efek-hero.css" />
+    <link rel="stylesheet" href="../assets/css/porto/05-galeri.css" />
+    <link rel="stylesheet" href="../assets/css/porto/06-garis-cairan.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/01-bagian.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/02-footer.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/03-menu.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/04-layar-kecil.css" />
+    <link rel="stylesheet" href="../assets/css/porto-kepala.css" />
+    <link rel="stylesheet" href="../assets/css/porto-tambahan.css" />
+    <link rel="stylesheet" href="../assets/css/porto-panel.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../assets/img/icon-192.png" />
+    <style>
+      /* "Technologies Used" tiles */
+      .tk {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 22px 26px;
+        margin-top: 6px;
+      }
+      .tk > div {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .tk i {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--red);
+        color: #000;
+        font: 800 12px var(--mono);
+        font-style: normal;
+      }
+      .tk b {
+        display: block;
+        font: 700 15px var(--sans);
+        color: var(--tx);
+        margin-bottom: 4px;
+      }
+      .tk p {
+        color: var(--mu);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+      }
+      .ds .lk {
+        color: var(--red);
+        text-decoration: none;
+        border-bottom: 1px solid currentColor;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="dock">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html#hero" aria-label="Home"
+          ><i>KA</i>Kaka Anditya Pambayung</a
+        >
+        <div class="nl">
+          <a href="../index.html#about" data-id="Tentang">About</a>
+          <a href="../index.html#skills" data-id="Keahlian">Skills</a>
+          <a href="../index.html#projects" data-id="Proyek">Projects</a>
+          <a href="../index.html#certs" data-id="Sertifikasi">Certifications</a>
+        </div>
+        <div class="dr">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en">
+              EN
+            </button>
+            <button type="button" class="lang-btn" data-lang="id">ID</button>
+          </div>
+          <a class="cta" href="../index.html#contact" data-id="KONTAK →"
+            >CONTACT →</a
+          >
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section id="detail" style="display: block">
+        <a
+          class="back mono"
+          href="../index.html#projects"
+          data-id="← KEMBALI KE PROJECT"
+          >← BACK TO PROJECTS</a
+        >
+        <div class="sh">
+          <div class="chip mono" data-id="APLIKASI WEB">WEB APP</div>
+          <h2>Pilih VGA</h2>
+          <p
+            data-id="Sistem pendukung keputusan untuk memilih kartu grafis. Jawab empat pertanyaan, dapat rekomendasi beserta alasannya, dihitung dengan algoritma decision tree C4.5."
+          >
+            A decision support system for choosing a graphics card. Answer four
+            questions and get a recommendation with its reasoning, worked out by
+            the C4.5 decision tree algorithm.
+          </p>
+        </div>
+
+        <div class="gal gc">
+          <div class="gs">
+            <img
+              id="gim"
+              alt="Pilih VGA preview"
+              src="../assets/img/projects/pilih-vga/spkvga1.webp"
+            /><span class="gn" id="gnn"></span
+            ><button class="ga l" aria-label="Previous image">‹</button
+            ><button class="ga r" aria-label="Next image">›</button>
+          </div>
+          <div class="th">
+            <button aria-label="Image 1">
+              <img
+                alt=""
+                data-label="Pilih VGA – Landing page"
+                src="../assets/img/projects/pilih-vga/spkvga1.webp"
+              />
+            </button>
+            <button aria-label="Image 2">
+              <img
+                alt=""
+                data-label="Pilih VGA – Try without an account"
+                src="../assets/img/projects/pilih-vga/spkvga2.webp"
+              />
+            </button>
+            <button aria-label="Image 3">
+              <img
+                alt=""
+                data-label="Pilih VGA – Recommendation and decision path"
+                src="../assets/img/projects/pilih-vga/spkvga3.webp"
+              />
+            </button>
+            <button aria-label="Image 4">
+              <img
+                alt=""
+                data-label="Pilih VGA – Admin dashboard"
+                src="../assets/img/projects/pilih-vga/spkvga4.webp"
+              />
+            </button>
+            <button aria-label="Image 5">
+              <img
+                alt=""
+                data-label="Pilih VGA – C4.5 decision tree"
+                src="../assets/img/projects/pilih-vga/spkvga5.webp"
+              />
+            </button>
+            <button aria-label="Image 6">
+              <img
+                alt=""
+                data-label="Pilih VGA – Graphics card data"
+                src="../assets/img/projects/pilih-vga/spkvga6.webp"
+              />
+            </button>
+            <button aria-label="Image 7">
+              <img
+                alt=""
+                data-label="Pilih VGA – Consultation history"
+                src="../assets/img/projects/pilih-vga/spkvga7.webp"
+              />
+            </button>
+            <button aria-label="Image 8">
+              <img
+                alt=""
+                data-label="Pilih VGA – Training data"
+                src="../assets/img/projects/pilih-vga/spkvga8.webp"
+              />
+            </button>
+          </div>
+        </div>
+
+        <div class="dg">
+          <div class="dm">
+            <section>
+              <span class="mono">01 // OVERVIEW</span>
+              <h3 data-id="Konteks Project">Project Context</h3>
+              <p
+                data-id="Memilih kartu grafis itu membingungkan: harga, kebutuhan, monitor, dan daya listrik semuanya berpengaruh. Pilih VGA menanyakan empat hal lalu merekomendasikan kelas kartu beserta pilihannya. Tangkapan layar memakai data contoh."
+              >
+                Choosing a graphics card is confusing: price, use, monitor, and power supply all matter. Pilih VGA asks four questions and recommends a card class with the cards in it. Screenshots use sample data.
+              </p>
+            </section>
+
+            <section>
+              <span class="mono">02 // ENGINEERING</span>
+              <h3 data-id="Arsitektur &amp; Implementasi">
+                Architecture &amp; Implementation
+              </h3>
+              <p
+                data-id="Aplikasi ditulis dengan PHP tanpa framework dan memakai MySQL. Database dibuat otomatis saat pertama dijalankan. Ada dua peran: admin mengelola data, pelanggan berkonsultasi dan melihat riwayatnya."
+              >
+                The app is written in PHP without a framework, with MySQL behind it. The database is created on the first run. There are two roles: admin manages the data, customers consult and see their history.
+              </p>
+              <p
+                data-id="C4.5 memilih pertanyaan dengan gain ratio tertinggi di tiap simpul, lalu mengulanginya di setiap cabang. Halaman admin menampilkan pohon hasilnya beserta angka perhitungan di simpul akar."
+              >
+                C4.5 picks the question with the highest gain ratio at every node, then repeats on each branch. The admin page shows the resulting tree together with the numbers behind the root node.
+              </p>
+            </section>
+
+            <section>
+              <span class="mono">03 // FEATURES</span>
+              <h3 data-id="Fitur Utama">Key Technical Features</h3>
+              <div class="fg">
+                <div>
+                  <i>✓</i><span data-id="Empat pertanyaan: anggaran, kebutuhan, resolusi monitor, dan daya PSU">Four questions: budget, use, monitor resolution, and power supply</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Menampilkan jalur keputusan, jadi alasan hasilnya kelihatan">Shows the decision path, so the reason for the result is visible</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Pohon disusun ulang dari data latih, tanpa langkah latih ulang">The tree is rebuilt from the training data, with no retraining step</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Entropy, information gain, split info, dan gain ratio ditulis dengan PHP biasa">Entropy, information gain, split info, and gain ratio written in plain PHP</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Admin mengelola data VGA dan data latih">Admin manages graphics card data and training data</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Riwayat konsultasi untuk tiap pelanggan">Consultation history for each customer</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Coba aturannya di halaman depan tanpa akun">Try the rules on the landing page without an account</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Password di-hash, prepared statement, dan token formulir">Hashed passwords, prepared statements, and form tokens</span>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <span class="mono">04 // TECH STACK</span>
+              <h3 data-id="Teknologi yang Digunakan">Technologies Used</h3>
+              <div class="tk">
+                <div>
+                  <i>PHP</i>
+                  <div>
+                    <b>PHP Native</b>
+                    <p data-id="Logika server dan algoritma C4.5, tanpa framework.">Server logic and the C4.5 algorithm, without a framework.</p>
+                  </div>
+                </div>
+                <div>
+                  <i>SQL</i>
+                  <div>
+                    <b>MySQL</b>
+                    <p data-id="Pengguna, data VGA, data latih, dan riwayat konsultasi.">Users, graphics cards, training data, and consultation history.</p>
+                  </div>
+                </div>
+                <div>
+                  <i>3D</i>
+                  <div>
+                    <b>Three.js</b>
+                    <p data-id="Kartu grafis berputar di halaman depan dan halaman masuk.">The rotating graphics card on the landing and sign in pages.</p>
+                  </div>
+                </div>
+                <div>
+                  <i>GS</i>
+                  <div>
+                    <b>GSAP &amp; Motion</b>
+                    <p data-id="Animasi halaman dan tabel.">Page and table animations.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="gc ds">
+            <h4 data-id="DETAIL PROJECT">PROJECT DETAILS</h4>
+            <dl>
+              <div>
+                <dt data-id="KATEGORI">CATEGORY</dt>
+                <dd data-id="APLIKASI WEB">WEB APP</dd>
+              </div>
+              <div>
+                <dt data-id="TAHUN">DATE</dt>
+                <dd>2026</dd>
+              </div>
+              <div>
+                <dt data-id="PERAN">ROLE</dt>
+                <dd data-id="Pengembang Web">Web Developer</dd>
+              </div>
+              <div>
+                <dt data-id="PLATFORM">PLATFORM</dt>
+                <dd>Web</dd>
+              </div>
+            </dl>
+            <div class="tags">
+              <span class="tag">PHP</span><span class="tag">MySQL</span
+              ><span class="tag">JavaScript</span
+              ><span class="tag">Three.js</span>
+            </div>
+          </aside>
+        </div>
+
+        <a class="nx gc" href="../index.html#projects">
+          <div>
+            <span class="mono" data-id="KEMBALI">BACK TO</span>
+            <h3 data-id="SEMUA PROJECT">ALL PROJECTS</h3>
+            <p data-id="Lihat project lain di portfolio ini.">
+              See the other projects in this portfolio.
+            </p>
+          </div>
+          <b aria-hidden="true">→</b>
+        </a>
+      </section>
+    </main>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/vendor/gsap.min.js"></script>
+    <script src="../assets/vendor/SplitText.min.js"></script>
+    <script src="../assets/js/porto-transisi.js"></script>
+    <script src="../assets/js/lando/01-tema.js"></script>
+    <script src="../assets/js/lando/02-judul.js"></script>
+    <script src="../assets/js/lando/03-gulir.js"></script>
+    <script src="../assets/js/lando/04-interaksi.js"></script>
+    <script src="../assets/js/detail.js"></script>
+    <script src="../assets/js/palette.js"></script>
+    <script src="../assets/js/pwa.js"></script>
+    <!-- Library tambahan -->
+    <script src="../assets/vendor/three.min.js"></script>
+    <script src="../assets/js/porto-cair.js"></script>
+    <script src="../assets/vendor/three-GLTFLoader.js"></script>
+    <script src="../assets/vendor/three-DRACOLoader.js"></script>
+    <script src="../assets/js/porto-draco.js"></script>
+    <script src="../assets/vendor/rough-notation.iife.js"></script>
+    <script src="../assets/vendor/lottie_light.min.js"></script>
+    <script src="../assets/vendor/ScrollTrigger.min.js"></script>
+    <script src="../assets/vendor/motion.js"></script>
+    <script src="../assets/vendor/lenis.min.js"></script>
+    <script src="../assets/js/porto-umum.js"></script>
+    <script src="../assets/js/porto-proyek.js"></script>
+    <script src="../assets/js/porto-vga.js"></script>
+    <script src="../assets/js/porto-detail.js"></script>
+    <script src="../assets/js/porto-garis.js"></script>
+    <script src="../assets/js/porto-kepala.js"></script>
+    <script src="../assets/js/porto-lando2.js"></script>
+    <script src="../assets/js/porto-tambahan.js"></script>
+    <script src="../assets/js/porto-panel.js"></script>
+    <script src="../assets/js/porto-animasi.js"></script>
+  </body>
+</html>

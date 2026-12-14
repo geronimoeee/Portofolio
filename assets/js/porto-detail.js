@@ -7,6 +7,7 @@
   var kurasi = /kurasi/.test(location.pathname);
   var rocket = /rocketprintz/.test(location.pathname);
   var warkop = /warkop-konco/.test(location.pathname);
+  var vga = /pilih-vga/.test(location.pathname);
   function $(s) {
     return document.querySelector(s);
   }
@@ -66,6 +67,7 @@
         if (kurasi) window.PortoProyek.rak(kepala);
         else if (rocket) pasangMesin(kepala);
         else if (warkop) window.PortoKopi.racik(kepala);
+        else if (vga) window.PortoVga.kartu(kepala);
       });
     if (!galeri || !window.PortoProyek) return;
     aman("origami", function () {
@@ -73,10 +75,14 @@
       var utama = $("#gim");
       window.PortoProyek.origami(
         galeri,
-        rocket ? "laptop" : "hp",
+        rocket || vga ? "laptop" : "hp",
         kurasi || rocket || !utama ? null : utama.getAttribute("src"),
       );
     });
+    if (vga)
+      aman("pohon", function () {
+        window.PortoVga.pohon(galeri);
+      });
     if (rocket)
       aman("domino", function () {
         window.PortoProyek.domino(galeri);

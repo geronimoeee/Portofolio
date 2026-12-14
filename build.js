@@ -38,7 +38,9 @@ function hapusMap(dir) {
 hapusMap(TUJUAN);
 
 const folder = path.join(TUJUAN, "assets", "js");
-const daftar = fs.readdirSync(folder).filter((n) => n.endsWith(".js"));
+const daftar = fs
+  .readdirSync(folder, { recursive: true })
+  .filter((n) => n.endsWith(".js"));
 daftar.forEach((nama, i) => {
   const berkas = path.join(folder, nama);
   const hasil = pengacak.obfuscate(fs.readFileSync(berkas, "utf8"), {

@@ -541,9 +541,10 @@ $("#grid").addEventListener("click", function (e) {
 (function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var c = $("#aurora"),
-    x = c.getContext("2d"),
+    x = c && c.getContext("2d"),
     W,
     H;
+  if (!c) return;
   function rs() {
     W = c.width = innerWidth / 2;
     H = c.height = innerHeight / 2;

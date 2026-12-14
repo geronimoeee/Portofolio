@@ -1,0 +1,421 @@
+/* porto.css — gaya tambahan untuk portofolio. */
+
+/* Lenis mengambil alih gulir halus */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+html.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* latar Vanta menggantikan canvas aurora */
+.porto-on #aurora {
+  display: none;
+}
+.porto-latar {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.6;
+  pointer-events: none;
+}
+/* warna dasar tetap dari html; body harus bening supaya latarnya terlihat */
+.porto-on:not(.porto-detail) body {
+  background: transparent;
+}
+.porto-on #contact .ct {
+  background: rgba(14, 15, 12, 0.62);
+  backdrop-filter: blur(5px);
+}
+
+.porto-partikel .wm text {
+  fill: transparent;
+  stroke: rgba(var(--ac), 0.16);
+}
+
+/* section cerita: layar menempel, bentuk partikel di kanan, teks di kiri */
+.porto-cerita {
+  height: 690vh;
+  position: relative;
+}
+.porto-lengket {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.porto-panel {
+  position: relative;
+  max-width: 1180px;
+  height: 100%;
+  margin: 0 auto;
+}
+.porto-bab {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  width: min(520px, 46%);
+  transform: translateY(-50%);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+.porto-bab.on {
+  visibility: visible;
+  opacity: 1;
+}
+.porto-bab h2 {
+  font: 400 clamp(48px, 7vw, 104px)/0.98 var(--bb);
+  letter-spacing: 0.01em;
+  margin: 18px 0 20px;
+}
+.porto-kata {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.04em 0.02em 0;
+}
+.porto-kata > span {
+  display: inline-block;
+}
+.porto-bab:last-child .porto-kata > span,
+.porto-bab:first-child .porto-kata > span {
+  color: var(--tx);
+}
+.porto-bab p {
+  color: var(--mu);
+  font-size: 18px;
+  max-width: 40ch;
+  margin-bottom: 20px;
+}
+.porto-bab .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.porto-langkah {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  display: flex;
+  gap: 10px;
+  width: min(360px, 70%);
+  transform: translateX(-50%);
+  list-style: none;
+}
+.porto-langkah li {
+  flex: 1;
+  height: 4px;
+  background: var(--line2);
+  overflow: hidden;
+}
+.porto-langkah i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* kota skill, mesin arcade, printer struk */
+.porto-kota,
+.porto-arcade,
+.porto-struk-3d,
+.porto-rak,
+.porto-domino-3d {
+  position: relative;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.porto-kota canvas,
+.porto-arcade canvas,
+.porto-struk-3d canvas,
+.porto-rak canvas,
+.porto-domino-3d canvas,
+.porto-lipat-3d canvas {
+  display: block;
+}
+.porto-kota {
+  height: 560px;
+  margin: 0 0 44px;
+}
+.porto-ket {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  text-align: center;
+  color: var(--mu);
+  pointer-events: none;
+}
+.sk-card.porto-sorot {
+  border-color: var(--red);
+  box-shadow:
+    0 0 0 3px rgba(var(--ac), 0.45),
+    0 0 34px rgba(var(--ac), 0.35);
+}
+.porto-arcade {
+  height: 640px;
+  cursor: pointer;
+}
+.porto-arcade:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+.porto-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px 0 34px;
+}
+.porto-struk {
+  margin-bottom: 30px;
+}
+.porto-struk-3d {
+  height: 600px;
+}
+.porto-struk .porto-ket {
+  position: static;
+  margin-top: 6px;
+}
+
+/* timeline */
+.tl .porto-garis {
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: var(--red);
+  box-shadow: 0 0 14px rgba(var(--ac), 0.9);
+  transform-origin: top;
+  list-style: none;
+}
+.tl-dot.porto-nyala {
+  background: var(--red);
+  border-color: var(--red);
+  box-shadow: 0 0 0 6px rgba(var(--ac), 0.2);
+}
+
+/* judul selebar teksnya agar coretan pas */
+.sh h2,
+#contact h2 {
+  width: fit-content;
+}
+#contact h2 {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* centang Lottie */
+.porto-centang {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  width: 100px;
+  height: 100px;
+  transform: translateX(-50%);
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.porto-centang.on {
+  opacity: 1;
+}
+
+@media (max-width: 800px) {
+  .porto-bab {
+    left: 20px;
+    right: 20px;
+    width: auto;
+    top: auto;
+    bottom: 70px;
+    transform: none;
+  }
+  .porto-bab p {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  .porto-bab .tags {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .porto-kota {
+    height: 400px;
+    margin-bottom: 84px;
+  }
+  .porto-kota .porto-ket {
+    bottom: -62px;
+  }
+  .porto-arcade {
+    height: 480px;
+  }
+  .porto-struk-3d {
+    height: 500px;
+  }
+}
+
+/* menu melayang */
+.fo {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 150;
+}
+.fo-tombol {
+  position: relative;
+  display: block;
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+  cursor: pointer;
+  box-shadow:
+    0 0 0 6px rgba(var(--ac), 0.18),
+    0 12px 32px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.fo-tombol:hover {
+  transform: scale(1.07);
+  box-shadow:
+    0 0 0 9px rgba(var(--ac), 0.22),
+    0 0 30px rgba(var(--ac), 0.5);
+}
+.fo-tombol span {
+  position: absolute;
+  left: 18px;
+  width: 22px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #000;
+  transition:
+    transform 0.3s,
+    opacity 0.2s;
+}
+.fo-tombol span:nth-child(1) {
+  top: 20px;
+}
+.fo-tombol span:nth-child(2) {
+  top: 28px;
+}
+.fo-tombol span:nth-child(3) {
+  top: 36px;
+}
+.fo.buka .fo-tombol span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.fo.buka .fo-tombol span:nth-child(2) {
+  opacity: 0;
+}
+.fo.buka .fo-tombol span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+.fo-isi {
+  position: absolute;
+  right: 0;
+  bottom: 76px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.fo-isi[hidden] {
+  display: none;
+}
+.fo-kolom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px 7px 7px;
+  border: 1px solid var(--line2);
+  border-radius: 99px;
+  background: rgba(10, 11, 8, 0.94);
+  color: var(--tx);
+  font: 600 14px var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.fo-item i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(var(--ac), 0.16);
+  color: var(--red);
+}
+.fo-item:hover,
+.fo-item:focus-visible {
+  background: var(--red);
+  border-color: var(--red);
+  color: #000;
+}
+.fo-item:hover i,
+.fo-item:focus-visible i {
+  background: #000;
+}
+.fo-tirai {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.fo-tirai.buka {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* transisi antarhalaman */
+html.fx-pt-in::before {
+  background: var(--red);
+}
+.porto-pt {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+}
+.porto-pt svg {
+  display: block;
+}
+.porto-pt .layar {
+  fill: var(--red);
+}
+.porto-pt .logo {
+  fill: #14150e;
+}
+.porto-pt-teks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 66px);
+  text-align: center;
+  color: #14150e;
+  font: 400 24px/1 var(--bb);
+  letter-spacing: 0.14em;
+}
+

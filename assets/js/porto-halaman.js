@@ -424,6 +424,7 @@
           "Buka situs aslinya",
         ],
         ["projects/rocketprintz.html", "Case study", "Studi kasus"],
+        ["projects/pilih-vga.html", "Pilih VGA", "Pilih VGA"],
       ],
     });
     pernyataan(
@@ -522,11 +523,23 @@
         -0.04,
       ],
     ]);
+    pernyataan(
+      "And when picking a <em>graphics card</em> feels like guessing, a <em>decision tree</em> answers with its reasons.",
+      "Dan saat memilih <em>kartu grafis</em> terasa seperti menebak, <em>pohon keputusan</em> menjawab beserta alasannya.",
+    );
+    sebar([
+      ["pilih-vga/spkvga1.webp", "Pilih VGA landing page", "Halaman depan Pilih VGA", 0.1],
+      ["pilih-vga/spkvga3.webp", "Recommendation with its decision path", "Rekomendasi beserta jalur keputusannya", -0.07],
+      ["pilih-vga/spkvga5.webp", "The C4.5 tree, readable by the admin", "Pohon C4.5 yang bisa dibaca admin", 0.14],
+      ["pilih-vga/spkvga6.webp", "Graphics card data", "Data kartu grafis", -0.04],
+    ]);
     pita([
       ["expo", "Expo"],
       ["react", "React Native"],
       ["typescript", "TypeScript"],
       ["firebase", "Firebase"],
+      ["php", "PHP"],
+      ["mysql", "MySQL"],
     ]);
     lanjut("on-mobile.html", "Mobile", "Next", "Berikutnya");
   } else {

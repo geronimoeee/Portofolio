@@ -1,0 +1,44 @@
+/* ============ garis kontur bergerak (porto-garis.js) ============ */
+.porto-garis-kanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.porto-kontur {
+  inset: 0;
+}
+.porto-kontur canvas {
+  animation: none;
+}
+
+/* batang gulir di kanan disembunyikan; halaman tetap bisa digulir dengan roda, jari, dan papan ketik */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* cairan hero (porto-reveal.js): menutupi seluruh hero, di bawah foto, tanda tangan, dan teks */
+.hero canvas.porto-reveal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+.hero .portrait {
+  z-index: 2;
+  /* geser mendatar menggerakkan cairan, geser tegak tetap menggulir halaman */
+  touch-action: pan-y;
+}
