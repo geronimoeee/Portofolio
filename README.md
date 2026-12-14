@@ -1,11 +1,5 @@
 <div align="center">
 
-<a href="https://my-porto-kk.vercel.app">
-  <img src="assets/img/og-image.png" alt="Portfolio of Kaka Anditya Pambayung, web and mobile developer" width="100%">
-</a>
-
-<br><br>
-
 [![Live site](https://img.shields.io/badge/LIVE_SITE-my--porto--kk.vercel.app-d2ff00?style=for-the-badge&labelColor=111111)](https://my-porto-kk.vercel.app)
 
 ![HTML](https://img.shields.io/badge/HTML5-111111?style=flat-square&logo=html5&logoColor=d2ff00)
