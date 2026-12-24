@@ -28,6 +28,24 @@
   addEventListener("scroll", ukuran, { passive: true });
   ukuran();
 
+  /* nama dan monogram menyingkir saat menggulir ke bawah supaya tidak menimpa isi,
+     dan kembali saat menggulir ke atas (di layar kecil: hanya di puncak halaman) */
+  var gulirLama = window.scrollY;
+  addEventListener(
+    "scroll",
+    function () {
+      var y = window.scrollY,
+        beda = y - gulirLama;
+      if (y > 80 && Math.abs(beda) < 6) return;
+      gulirLama = y;
+      document.documentElement.classList.toggle(
+        "porto-nama-pergi",
+        y > 80 && (beda > 0 || window.innerWidth <= 900),
+      );
+    },
+    { passive: true },
+  );
+
   /* halaman tanpa app.js: bahasa mengikuti pilihan yang tersimpan */
   if (!hero) {
     var simpanan = "en";
@@ -61,7 +79,7 @@
     });
   }
 
-  /* halaman project: latar sutra dan garis bergerak yang sama dengan beranda */
+  /* halaman project: latar garis bergerak yang sama dengan beranda */
   if (!hero && !document.body.dataset.jalur) {
     document.documentElement.classList.add("porto-latar-halaman");
     var kontur = document.createElement("div");
@@ -69,21 +87,6 @@
     kontur.setAttribute("aria-hidden", "true");
     document.body.insertBefore(kontur, document.body.firstChild);
     if (window.portoGaris) window.portoGaris(kontur);
-    var sutra = function () {
-      var uji = document.createElement("canvas");
-      if (
-        !window.PortoCair ||
-        !(uji.getContext("webgl2") || uji.getContext("webgl"))
-      )
-        return;
-      var t = document.createElement("div");
-      t.className = "porto-latar";
-      t.setAttribute("aria-hidden", "true");
-      document.body.insertBefore(t, document.body.firstChild);
-      window.PortoCair.sutra(t);
-    };
-    if (document.readyState === "complete") sutra();
-    else addEventListener("load", sutra, { once: true });
   }
 
   var MONO =
@@ -164,7 +167,18 @@
     var bawah = document.createElement("div");
     bawah.className = "porto-hud-bawah";
     bawah.appendChild(hud);
-    hero.parentNode.insertBefore(bawah, hero.nextSibling);
+    var lepas = document.querySelector(".porto-hero-bawah");
+    lepas.parentNode.insertBefore(bawah, lepas.nextSibling);
+    /* di layar kecil hero hanya foto dan nama; keterangan dan tombolnya pindah ke bawah hero */
+    var info = hero.querySelector(".hr"),
+      rumah = info.parentNode,
+      kecil = matchMedia("(max-width: 1000px)");
+    var tempatkan = function () {
+      if (kecil.matches) lepas.appendChild(info);
+      else rumah.appendChild(info);
+    };
+    tempatkan();
+    kecil.addEventListener("change", tempatkan);
   }
   if (hero) dispatchEvent(new Event("resize"));
 })();

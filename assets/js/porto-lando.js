@@ -1,11 +1,10 @@
 /* porto-lando.js — efek yang terinspirasi landonorris.com:
    1) tanda tangan yang menulis sendiri di atas foto
-   2) teks raksasa berjalan di belakang foto, makin kencang saat digulir
    3) (project unggulan dipindah ke porto-unggulan.js)
    4) garis kontur bergerak pelan di latar
    5) galeri berlapis yang bergerak beda kecepatan
    6) dua pilihan besar: Web atau Mobile
-   7) latar berubah terang di bagian galeri */
+   7) latar halaman sendiri memudar jadi terang di bagian galeri, garis konturnya tetap menyambung */
 (function () {
   "use strict";
   var hero = document.getElementById("hero");
@@ -32,8 +31,10 @@
   }
 
   /* ---------- 4. garis kontur seperti peta ---------- */
+  var latarHalaman = null,
+    terangLama = 0;
   function kontur() {
-    var wadah = buat("div", "porto-kontur");
+    var wadah = (latarHalaman = buat("div", "porto-kontur"));
     wadah.setAttribute("aria-hidden", "true");
     document.body.insertBefore(wadah, document.body.firstChild);
     if (window.portoGaris) window.portoGaris(wadah);
@@ -84,35 +85,6 @@
       window.addEventListener("porto:siap", tulis, { once: true });
       setTimeout(tulis, 3500);
     }
-  }
-
-  /* ---------- 2. teks raksasa di belakang foto ---------- */
-  var rel = null,
-    geser = 0,
-    gulirLama = window.scrollY,
-    laju = 0;
-  function teksRaksasa() {
-    var pita = buat("div", "porto-raksasa");
-    pita.setAttribute("aria-hidden", "true");
-    rel = buat("div", "porto-rel");
-    var satu = "<span>WEB &amp; MOBILE DEVELOPER</span><i></i>";
-    rel.innerHTML =
-      "<div>" + satu + satu + "</div><div>" + satu + satu + "</div>";
-    pita.appendChild(rel);
-    hero.insertBefore(pita, hero.firstChild);
-    function letak() {
-      var bingkai = hero.querySelector(".portrait");
-      if (!bingkai) return;
-      var a = bingkai.getBoundingClientRect(),
-        b = hero.getBoundingClientRect();
-      pita.style.top =
-        Math.round(a.top - b.top + a.height * 0.56 - pita.offsetHeight / 2) +
-        "px";
-    }
-    letak();
-    addEventListener("resize", letak);
-    addEventListener("load", letak);
-    setTimeout(letak, 2500);
   }
 
   /* ---------- 6. dua pilihan: Web atau Mobile ---------- */
@@ -166,15 +138,18 @@
     keping = [],
     kolom = [],
     geserGaleri = 0,
+    judulGaleri = null,
+    benang = null,
     tegak = false;
   function buatGaleri() {
     galeri = buat("section", "porto-galeri");
     var lengket = buat("div", "porto-galeri-lengket");
-    var latar = buat("div", "porto-galeri-latar");
-    lengket.appendChild(latar);
-    if (window.portoGaris)
-      window.portoGaris(latar, { warna: "rgba(20,22,12,.13)" });
     relGaleri = buat("div", "porto-galeri-rel");
+    /* garis aksen yang tergambar mengikuti guliran: dua kotak bergeser berlawanan arah, jadi
+       browser cukup menggeser gambar yang sudah jadi, tidak menggambar ulang garisnya */
+    benang = buat("div", "porto-benang", "<div></div>");
+    benang.setAttribute("aria-hidden", "true");
+    relGaleri.appendChild(benang);
 
     /* gambar: ["g", berkas, lebar (vh), rasio, keterangan en, id]; kalimat: ["k", en, id]
        tiap kolom: [letak isi, kecepatan naik-turun, ...butir] — satu kolom tidak pernah menimpa kolom lain */
@@ -191,6 +166,7 @@
     );
     var pertama = buat("div", "porto-kolom tengah");
     pertama.appendChild(judul);
+    judulGaleri = judul;
     relGaleri.appendChild(pertama);
 
     var urut = 0;
@@ -200,11 +176,11 @@
         0.03,
         [
           "g",
-          "rocketprintz/rocketprintz1.png",
+          "rocketprintz/rocketprintz4.png",
           62,
           1918 / 895,
-          "RocketPrintz, sign in",
-          "RocketPrintz, halaman masuk",
+          "RocketPrintz, planning",
+          "RocketPrintz, rencana produksi",
         ],
         [
           "k",
@@ -325,6 +301,7 @@
           g.src = GAMBAR + d[1];
           g.alt = d[4];
           g.loading = "lazy";
+          g.decoding = "async";
           bungkus.appendChild(g);
           f.appendChild(bungkus);
         } else {
@@ -332,7 +309,7 @@
           f.appendChild(dua(buat("p"), d[1], d[2]));
         }
         if (urut++ % 2) f.classList.add("kanan");
-        keping.push({ e: f });
+        keping.push({ e: f, g: f.querySelector("img") });
         kol.appendChild(f);
       });
       relGaleri.appendChild(kol);
@@ -342,8 +319,52 @@
     galeri.appendChild(lengket);
     proyek.parentNode.insertBefore(galeri, proyek);
     ukurGaleri();
+    /* foto dibuka satu per satu sebelum galeri terlihat, supaya geserannya tidak tersendat */
+    if ("IntersectionObserver" in window) {
+      var siap = new IntersectionObserver(
+        function (d) {
+          if (!d[0].isIntersecting) return;
+          siap.disconnect();
+          keping.reduce(function (antre, k) {
+            if (!k.g) return antre;
+            k.g.loading = "eager";
+            return antre
+              .then(function () {
+                return k.g.decode();
+              })
+              .catch(function () {});
+          }, Promise.resolve());
+        },
+        { rootMargin: "2000px 0px" },
+      );
+      siap.observe(galeri);
+    }
     addEventListener("resize", ukurGaleri);
     addEventListener("load", ukurGaleri);
+  }
+  /* garis berjalan di atas atau di bawah isi kolom dan hanya menyeberang di sela antar kolom,
+     jadi tidak pernah lewat di belakang tulisan */
+  function gambarBenang(W, T) {
+    var sela = innerWidth * 0.07,
+      y = T * 0.965,
+      d = "M0 " + y.toFixed(0);
+    kolom.forEach(function (k, i) {
+      var awal = k.e.offsetLeft - sela * 1.15,
+        akhir = k.e.offsetLeft + sela * 0.15,
+        tengah = (awal + akhir) / 2,
+        ky = T * (i % 2 ? 0.965 : 0.115);
+      d +=
+        "L" +
+        [awal, y].map(Math.round).join(" ") +
+        "C" +
+        [tengah + sela * 0.25, y, tengah - sela * 0.25, ky, akhir, ky]
+          .map(Math.round)
+          .join(" ");
+      y = ky;
+    });
+    d += "L" + W + " " + Math.round(y);
+    benang.firstChild.innerHTML =
+      '<svg width="' + W + '" height="' + T + '"><path d="' + d + '"/></svg>';
   }
   /* tinggi bagian = jarak geser mendatar; di layar sempit dibuat tegak biasa */
   function ukurGaleri() {
@@ -358,20 +379,20 @@
       return;
     }
     var jauh = Math.max(0, relGaleri.offsetWidth - innerWidth);
+    gambarBenang(relGaleri.offsetWidth, relGaleri.offsetHeight);
     galeri.style.height = Math.round(jauh * 0.85 + innerHeight) + "px";
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
 
   kontur();
   tandaTangan();
-  teksRaksasa();
-  pilihan();
+  if (window.portoPakai("duo")) pilihan();
   buatGaleri();
 
   /* ---------- satu putaran per bingkai ---------- */
+  var kolab; // bagian kolaborasi, dibuat belakangan oleh porto-perjalanan.js
   var bahasa = window.curLang,
-    hitungan = 0,
-    setengahRel = 0;
+    hitungan = 0;
   function putar() {
     if (document.hidden) return;
     hitungan++;
@@ -383,30 +404,50 @@
         t[0].innerHTML = bahasa === "id" ? t[2] : t[1];
       });
     }
-    /* teks raksasa: jalan pelan, dipercepat oleh gerakan gulir */
-    var y = window.scrollY;
-    laju += (Math.abs(y - gulirLama) - laju) * 0.08;
-    gulirLama = y;
-    if (rel && !diam && y < H * 1.5) {
-      /* lebar rel jarang berubah: dibaca sesekali saja, membacanya memaksa hitung ulang tata letak */
-      if (!setengahRel || hitungan % 90 === 0)
-        setengahRel = rel.scrollWidth / 2;
-      if (setengahRel) {
-        geser = (geser + 0.7 + laju * 0.45) % setengahRel;
-        rel.style.transform = "translate3d(" + -geser + "px,0,0)";
-      }
-    }
     var g = galeri.getBoundingClientRect();
-    if (g.top < H && g.bottom > 0) {
-      /* latar putih muncul saat bagian ini masuk, memudar saat ditinggalkan */
-      var terang = Math.min(
-        jepit((H * 0.75 - g.top) / (H * 0.45)),
-        jepit((g.bottom - H * 0.25) / (H * 0.45)),
-      );
-      galeri.style.setProperty("--terang", terang.toFixed(3));
+    /* latar halaman memudar ke terang saat galeri hampir memenuhi layar, kembali gelap sebelum ditinggalkan:
+       bagian sebelum dan sesudahnya berteks terang, jadi tidak boleh ikut berlatar terang */
+    var terang = Math.min(
+      jepit((H * 0.15 - g.top) / (H * 0.45)),
+      jepit((g.bottom - H * 0.85) / (H * 0.45)),
+    );
+    /* bagian kolaborasi memakai latar terang yang sama; baru meredup setelah teksnya lewat ke atas layar,
+       juga di HP yang bagiannya lebih pendek dari layar */
+    if (!kolab) kolab = document.querySelector(".porto-kolab");
+    if (kolab) {
+      var kr = kolab.getBoundingClientRect();
+      if (kr.top < H && kr.bottom > 0)
+        terang = Math.max(
+          terang,
+          Math.min(
+            jepit((H * 0.36 - kr.top) / (H * 0.24)),
+            jepit((kr.bottom - H * 0.18) / (H * 0.3)),
+          ),
+        );
+    }
+    terang = terang * terang * (3 - 2 * terang);
+    /* menyusul pelan-pelan, jadi perubahan warnanya tetap halus walau roda mouse melompat */
+    if (Math.abs(terang - terangLama) > 0.002)
+      terang = terangLama + (terang - terangLama) * 0.14;
+    if (terang !== terangLama) {
+      terangLama = terang;
+      latarHalaman.style.setProperty("--terang", terang.toFixed(3));
       galeri.classList.toggle("terang", terang > 0.5);
+      if (kolab) kolab.classList.toggle("terang", terang > 0.5);
+    }
+    if (g.top < H && g.bottom > 0) {
       var L = window.innerWidth;
       if (tegak) {
+        if (!diam)
+          keping.forEach(function (k) {
+            if (!k.g) return;
+            var r = k.e.getBoundingClientRect();
+            if (r.top > H || r.bottom < 0) return;
+            k.g.style.translate =
+              "0 " +
+              (((r.top + r.height / 2 - H / 2) / H) * -1.8).toFixed(2) +
+              "%";
+          });
         if (hitungan % 6 === 0)
           keping.forEach(function (k) {
             var r = k.e.getBoundingClientRect();
@@ -426,16 +467,34 @@
             : geserGaleri + (tuju - geserGaleri) * 0.12;
         relGaleri.style.transform =
           "translate3d(" + geserGaleri.toFixed(1) + "px,0,0)";
+        if (-geserGaleri < L)
+          judulGaleri.style.setProperty(
+            "--belah",
+            Math.min(L * 0.22, -geserGaleri * 0.3).toFixed(1) + "px",
+          );
+        /* ujung garis berada di 78% lebar layar */
+        var sisa = Math.min(0, L * 0.78 - geserGaleri - relGaleri.offsetWidth);
+        benang.style.transform = "translate3d(" + sisa.toFixed(1) + "px,0,0)";
+        benang.firstChild.style.transform =
+          "translate3d(" + (-sisa).toFixed(1) + "px,0,0)";
         kolom.forEach(function (k) {
           var tengah =
             k.e.offsetLeft + geserGaleri + k.e.offsetWidth / 2 - L / 2;
           var naik = Math.max(-1, Math.min(1, tengah / L)) * k.v * H;
-          k.e.style.transform = "translate3d(0," + naik.toFixed(1) + "px,0)";
+          k.e.style.transform =
+            "translate3d(" +
+            (naik * 0.6).toFixed(1) +
+            "px," +
+            naik.toFixed(1) +
+            "px,0)";
         });
         keping.forEach(function (k) {
           var r = k.e.getBoundingClientRect();
           if (r.left < L * 0.92 && g.top < H * 0.55)
             k.e.classList.add("muncul");
+          if (k.g && r.left < L && r.right > 0)
+            k.g.style.translate =
+              (((r.left + r.width / 2 - L / 2) / L) * -2.6).toFixed(2) + "% 0";
           k.e.classList.toggle(
             "warna",
             Math.abs(r.left + r.width / 2 - L / 2) < L * 0.27,

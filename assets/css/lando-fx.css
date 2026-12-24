@@ -133,7 +133,7 @@ html.fx-on .fx-clip:not(.fx-done) > * {
 /* certificate modal: credential link */
 .mdl {
   display: inline-block;
-  margin: 12px 0 0;
+  margin: 12px 0 16px;
   font: 700 12px/1 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;

@@ -23,7 +23,7 @@
   }
   .porto-kaki h2 {
     grid-column: 1 / -1;
-    padding-top: 46px;
+    padding-top: 68px;
     font-size: clamp(30px, 10vw, 62px);
   }
   .porto-kaki-foto {
@@ -44,6 +44,16 @@
     margin-top: 26px;
     transform: none;
     order: 2;
+  }
+  /* area ketuk minimal 28px, dan empat ikon sosmed menjadi dua baris */
+  .porto-kaki-kolom > a,
+  .porto-kaki-kolom > button {
+    padding-block: 5px;
+  }
+  .porto-kaki-kolom .porto-sosmed {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 120px;
   }
   .porto-kaki-pita {
     bottom: 92px;

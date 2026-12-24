@@ -223,13 +223,22 @@ var STACK = [
 
 var PROJ = [
   {
+    c: "mobile",
+    n: "Warkop Konco",
+    d: "A coffee ordering app for customers and staff, with a custom drink builder, live order tracking, loyalty points, staff attendance, and sales reports.",
+    d_id: "Aplikasi pesan kopi untuk pembeli dan staf, dengan racik minuman sendiri, lacak pesanan, poin belanja, absensi staf, dan laporan penjualan.",
+    t: ["Expo", "TypeScript", "Firebase", "Midtrans"],
+    y: "2026",
+    img: "assets/img/projects/warkop-konco/cover.webp",
+  },
+  {
     c: "web",
     n: "RocketPrintz",
     d: "A production management and raw material inventory system for a printing business, with order management, production planning, and role-based access for admins, supervisors, and operators.",
     d_id: "Sistem manajemen produksi dan persediaan bahan baku untuk usaha percetakan, dengan manajemen order, planning produksi, dan akses berbasis peran untuk admin, supervisor, dan operator.",
     t: ["Expo", "TypeScript", "Firebase"],
     y: "2026",
-    img: "assets/img/projects/rocketprintz/rocketprintz2.png",
+    img: "assets/img/projects/rocketprintz/rocketprintz3.png",
   },
   {
     c: "mobile",
@@ -239,15 +248,6 @@ var PROJ = [
     t: ["Java", "Android", "SQLite"],
     y: "2026",
     img: "assets/img/projects/kurasi/cover.webp",
-  },
-  {
-    c: "mobile",
-    n: "Warkop Konco",
-    d: "A coffee ordering app for customers and staff, with a custom drink builder, live order tracking, loyalty points, staff attendance, and sales reports.",
-    d_id: "Aplikasi pesan kopi untuk pembeli dan staf, dengan racik minuman sendiri, lacak pesanan, poin belanja, absensi staf, dan laporan penjualan.",
-    t: ["Expo", "TypeScript", "Firebase", "Midtrans"],
-    y: "2026",
-    img: "assets/img/projects/warkop-konco/cover.webp",
   },
   {
     c: "web",
@@ -260,7 +260,36 @@ var PROJ = [
   },
 ];
 
+/* Bagian beranda yang sedang dilepas supaya halamannya ringkas. Kodenya tetap ada:
+   hapus satu nama dari daftar ini untuk memunculkan bagiannya lagi.
+   duo = pilihan Web/Mobile, unggulan = project unggulan, hall = dinding karya, kipas = tumpukan kartu,
+   juara = sorotan Warkop Konco, hitung = hitung mundur, arcade = mesin arcade,
+   vending = mesin sertifikat, turun = foto turun di atas kalimat besar,
+   ajakan = kartu kontak "Got an idea?" (tugasnya dipegang footer) */
+window.PORTO_LEPAS = [
+  "duo",
+  "unggulan",
+  "hall",
+  "kipas",
+  "juara",
+  "hitung",
+  "arcade",
+  "vending",
+  "turun",
+  "ajakan",
+];
+window.portoPakai = function (nama) {
+  return window.PORTO_LEPAS.indexOf(nama) < 0;
+};
+
 var CERT = [
+  {
+    n: "CCNA: Switching, Routing, and Wireless Essentials (v7)",
+    o: "Cisco Networking Academy · Universitas Pamulang",
+    y: "2026",
+    img: "assets/img/certs/ccna-srwe.webp",
+    url: "https://www.netacad.com/certificates/?issuanceId=389e268b-70e7-46da-a52c-0137b005958c",
+  },
   {
     n: "Sertifikat Member Resmi IMPHNEN",
     o: "IMPHNEN Community, Banten",
@@ -278,13 +307,15 @@ var I18N = {
     script: "Hello, I'm",
     pill: "WEB & MOBILE DEVELOPER ",
     heroD:
-      "I build <strong>fast, clean web applications</strong>, from interface design to APIs and databases, for small businesses and product teams.",
+      "I build <strong>fast, clean web and mobile apps,</strong> from interface design to APIs and databases, for small businesses and product teams.",
     btnProj: "VIEW PROJECTS →",
     btnTalk: "LET'S TALK",
-    st1: "Project shipped",
+    btnCv: "DOWNLOAD CV ↓",
+    cv: "assets/cv/CV-Kaka-Anditya-Pambayung.pdf",
+    st1: "Projects shipped",
     st2Val: "1 yr",
     st2: "Experience",
-    st3: "Certificate",
+    st3: "Certificates",
     badge: '<span class="pd"></span>OPEN TO WORK',
     hc1Cat: "WEB & MOBILE",
     hc1T: "Web & Mobile Apps",
@@ -363,9 +394,11 @@ var I18N = {
     script: "Halo, Saya",
     pill: "PENGEMBANG WEB & MOBILE ",
     heroD:
-      "Saya membangun <strong>aplikasi web & mobile yang cepat dan rapi</strong>, mulai dari desain antarmuka hingga API dan database, untuk bisnis maupun tim produk.",
+      "Saya membangun <strong>aplikasi web & mobile yang cepat dan rapi,</strong> mulai dari desain antarmuka hingga API dan database, untuk bisnis maupun tim produk.",
     btnProj: "LIHAT PROYEK →",
     btnTalk: "DISKUSI YUK",
+    btnCv: "UNDUH CV ↓",
+    cv: "assets/cv/CV-Kaka-Anditya-Pambayung-ID.pdf",
     st1: "Proyek selesai",
     st2Val: "1 thn",
     st2: "Pengalaman",

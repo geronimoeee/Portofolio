@@ -21,9 +21,23 @@ const SITUS = [
 ];
 
 fs.rmSync(TUJUAN, { recursive: true, force: true });
+// tidak dipakai situs, jadi tidak ikut tayang
+const LEWATI = [
+  "assets/img/foto-profil.png",
+  "assets/img/certs/imphnen.png",
+  "assets/js/porto-cair.js",
+  "assets/js/github.js",
+  "assets/js/swarm.js",
+  "assets/js/swarm-init.js",
+  "assets/vendor/vanta.dots.min.js",
+  "assets/vendor/vanta.globe.min.js",
+  "assets/vendor/vanta.waves.min.js",
+].map((n) => path.join(__dirname, n));
+
 for (const nama of SITUS) {
   fs.cpSync(path.join(__dirname, nama), path.join(TUJUAN, nama), {
     recursive: true,
+    filter: (asal) => !LEWATI.includes(asal),
   });
 }
 

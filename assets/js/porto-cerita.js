@@ -97,7 +97,8 @@
     s.innerHTML =
       '<div class="porto-lengket"><div class="porto-studio"></div><div class="porto-panel"></div>' +
       '<ol class="porto-langkah" aria-hidden="true"><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li></ol></div>';
-    hero.parentNode.insertBefore(s, hero.nextSibling);
+    var bawah = document.querySelector(".porto-hero-bawah") || hero;
+    bawah.parentNode.insertBefore(s, bawah.nextSibling);
     return s;
   }
   function isiPanel(panel, bahasa) {

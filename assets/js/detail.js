@@ -157,7 +157,7 @@
   } catch (e) {}
   var tr = $$("[data-id]");
   tr.forEach(function (el) {
-    el.setAttribute("data-en", el.innerHTML);
+    if (!el.hasAttribute("data-en")) el.setAttribute("data-en", el.innerHTML);
   });
   function apply(l) {
     lang = l === "id" ? "id" : "en";
@@ -166,6 +166,9 @@
     } catch (e) {}
     document.documentElement.lang = lang;
     tr.forEach(function (el) {
+      // the markup is already English: rewriting it on load would cut off the reveal animation
+      if (lang === "en" && !el._id) return;
+      el._id = lang === "id";
       el.innerHTML = el.getAttribute(lang === "id" ? "data-id" : "data-en");
       // the hover effect caches an aria-label; drop it so it follows the language
       el.removeAttribute("aria-label");

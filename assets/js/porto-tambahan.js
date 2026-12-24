@@ -1,5 +1,6 @@
 /* porto-tambahan.js — tujuh efek lanjutan ala landonorris.com:
-   1) pesan: dua baris teks raksasa berlawanan arah, foto di tengah, tanda tangan tergambar saat digulir
+   1) pembuka: hero putih selayar menyusut ke tengah dan menggelap saat digulir, di belakangnya dua baris
+      teks raksasa berlawanan arah, lalu tanda tangan tergambar di atas foto
    2) coretan tulisan tangan di atas angka (halaman on-web dan on-mobile)
    3) jalur menyala: perjalanan satu order di RocketPrintz (halaman on-web)
    4) kartu "project terbaru" di hero
@@ -54,12 +55,14 @@
     o.observe(induk);
   }
 
-  /* ---------- 1. pesan ---------- */
-  function pesan() {
-    var sebelum = document.querySelector(".porto-kalimat");
-    if (!sebelum) return;
-    var s = buat("section", "porto-pesan");
-    var tempel = buat("div", "porto-pesan-tempel");
+  /* ---------- 1. pembuka ---------- */
+  function pembuka() {
+    var s = document.querySelector(".porto-pembuka");
+    if (!s || !hero) return;
+    var tempel = s.firstElementChild;
+    if (window.portoGaris)
+      window.portoGaris(hero, { warna: "rgba(40,44,32,.13)" });
+    if (diam) return;
     var kepala = buat(
       "div",
       "porto-pesan-kepala",
@@ -70,7 +73,6 @@
     kepala.appendChild(
       dua(buat("span"), "A message from Kaka", "Pesan dari Kaka"),
     );
-    tempel.appendChild(kepala);
     function baris(kelas, en, id) {
       var b = buat("div", "porto-pesan-baris " + kelas);
       var rel = buat("div");
@@ -80,7 +82,7 @@
         rel.appendChild(t);
       }
       b.appendChild(rel);
-      tempel.appendChild(b);
+      tempel.insertBefore(b, hero);
       return rel;
     }
     var satu = baris(
@@ -93,101 +95,48 @@
       "from the first sketch to the final deploy",
       "dari coretan pertama sampai tayang",
     );
-    /* kartu foto: mulai selayar penuh berlatar putih, lalu menyusut menjadi kotak di tengah */
-    var kartu = buat("figure", "porto-pesan-foto");
-    var nama = buat("figcaption", "porto-pesan-nama", "<em>Kaka</em> Anditya");
-    nama.setAttribute("aria-hidden", "true");
-    kartu.appendChild(nama);
-    var g = buat("img");
-    g.src = akar + "assets/img/foto-profil.webp";
-    g.alt = "";
-    g.loading = "lazy";
-    kartu.appendChild(g);
-    tempel.appendChild(kartu);
-    if (window.portoGaris && window.innerWidth > 800)
-      window.portoGaris(kartu, { warna: "rgba(30,34,20,.13)" });
+    /* lapisan hijau tua yang menggelapkan kartu selama menyusut */
+    var redup = buat("div", "porto-pembuka-redup");
+    redup.setAttribute("aria-hidden", "true");
+    hero.appendChild(redup);
+    tempel.appendChild(kepala);
     var tanda = buat("div", "porto-pesan-ttd", TTD);
     tanda.setAttribute("aria-hidden", "true");
     tempel.appendChild(tanda);
-    s.appendChild(tempel);
-    sebelum.parentNode.insertBefore(s, sebelum);
     var garis = [].slice.call(tanda.querySelectorAll("path"));
     var bagi = [0.1, 0.08, 0.66, 0.16];
-    var terakhir = -1;
-    function antara(a, b, t) {
-      return a + (b - a) * t;
-    }
+    var lama = -1;
     gerak.push(function (H) {
       var r = s.getBoundingClientRect();
-      if (r.top > H || r.bottom < 0) return;
-      var L = tempel.clientWidth,
-        T = tempel.clientHeight;
-      var p = diam ? 0.75 : jepit(-r.top / (r.height - T));
-      var masuk = diam ? 1 : jepit((T - r.top) / r.height);
+      if (r.bottom < 0) return;
+      var T = tempel.clientHeight,
+        L = tempel.clientWidth;
+      /* satuan gulir: satu tinggi layar */
+      var p = Math.max(0, -r.top / T);
+      if (Math.abs(p - lama) < 0.0005 && lama >= 0) return;
+      lama = p;
+      window.portoHeroPenuh = p === 0;
       satu.style.transform =
-        "translate3d(" + (-L * 0.05 - masuk * L * 0.75).toFixed(1) + "px,0,0)";
+        "translate3d(" + (-L * (0.05 + p * 0.3)).toFixed(1) + "px,0,0)";
       kedua.style.transform =
-        "translate3d(" + (-L * 0.95 + masuk * L * 0.75).toFixed(1) + "px,0,0)";
-      /* tahap susut */
-      var e = jepit(p / 0.42);
+        "translate3d(" + (-L * (0.95 - p * 0.3)).toFixed(1) + "px,0,0)";
+      var e = jepit(p);
       e = e * e * (3 - 2 * e);
-      var akhir = 1 - 0.12 * jepit((p - 0.75) / 0.25);
-      var kunci = e.toFixed(3) + "/" + akhir.toFixed(3) + "/" + L + "x" + T;
-      if (kunci !== terakhir) {
-        terakhir = kunci;
-        var lebarKotak = Math.min(380, L * 0.62, T * 0.66) * akhir,
-          tinggiKotak = lebarKotak * 0.75;
-        var x = antara(14, (L - lebarKotak) / 2, e),
-          y = antara(14, (T - tinggiKotak) / 2, e);
-        kartu.style.clipPath =
-          "inset(" +
-          y.toFixed(1) +
-          "px " +
-          x.toFixed(1) +
-          "px round " +
-          antara(22, 2, e).toFixed(1) +
-          "px)";
-        /* latar putih menjadi hijau zaitun */
-        kartu.style.backgroundColor =
-          "rgb(" +
-          Math.round(antara(255, 65, e)) +
-          "," +
-          Math.round(antara(255, 70, e)) +
-          "," +
-          Math.round(antara(255, 58, e)) +
-          ")";
-        var tinggiAwal = Math.min(T * 1.06, L * 1.5),
-          lebarAwal = tinggiAwal * 0.8;
-        var atasAkhir =
-          (T - tinggiKotak) / 2 - (lebarKotak * 1.25 - tinggiKotak) * 0.46;
-        g.style.width = lebarAwal.toFixed(0) + "px";
-        g.style.height = tinggiAwal.toFixed(0) + "px";
-        g.style.transform =
-          "translate(-50%, " +
-          antara(T - tinggiAwal, atasAkhir, e).toFixed(1) +
-          "px) scale(" +
-          antara(1, lebarKotak / lebarAwal, e).toFixed(4) +
-          ")";
-        g.style.filter =
-          "grayscale(" +
-          e.toFixed(2) +
-          ") sepia(" +
-          (0.35 * e).toFixed(2) +
-          ") hue-rotate(" +
-          Math.round(35 * e) +
-          "deg)";
-        nama.style.opacity = (1 - jepit(e * 2.2)).toFixed(2);
-        nama.style.transform =
-          "translate3d(0," + (-60 * e).toFixed(1) + "px,0)";
-      }
-      s.style.setProperty("--teks", jepit((e - 0.45) / 0.45).toFixed(3));
-      var q = diam ? 1 : jepit((p - 0.4) / 0.38),
+      var kecil = L > 1000 ? 0.33 : 0.46;
+      hero.style.transform = e
+        ? "scale(" + (1 - (1 - kecil) * e).toFixed(4) + ")"
+        : "";
+      redup.style.opacity = (0.66 * e).toFixed(3);
+      hero.style.setProperty("--isi", (1 - jepit(e / 0.3)).toFixed(3));
+      hero.classList.toggle("porto-menyusut", e > 0.3);
+      kepala.style.opacity = jepit((p - 0.85) / 0.15).toFixed(3);
+      var q = jepit((p - 0.48) / 0.67),
         lewat = 0;
-      garis.forEach(function (x2, i) {
+      garis.forEach(function (x, i) {
         var k = jepit((q - lewat) / bagi[i]);
         lewat += bagi[i];
-        x2.style.strokeDashoffset = (1 - k).toFixed(3);
-        x2.style.opacity = k > 0.002 ? 1 : 0;
+        x.style.strokeDashoffset = (1 - k).toFixed(3);
+        x.style.opacity = k > 0.002 ? 1 : 0;
       });
     });
   }
@@ -267,14 +216,15 @@
       return e;
     }
     var simpul = [
-      [0.01, 62, "Order", "Order", "Admin writes it down", "Admin mencatat"],
+      [0.01, 70, "Order", "Order", "Admin writes it down", "Admin mencatat"],
       [
         0.33,
-        -48,
+        42,
         "Planning",
         "Planning",
         "Machine and operator set",
         "Mesin dan operator diatur",
+        -34,
       ],
       [
         0.64,
@@ -286,7 +236,7 @@
       ],
       [
         0.99,
-        62,
+        70,
         "Stock",
         "Stok",
         "Materials stay in check",
@@ -296,18 +246,21 @@
       var t = lintas.getPointAtLength(panjang * d[0]);
       var k = unsur("g", { class: "simpul" }, svg);
       unsur("circle", { cx: t.x, cy: t.y, r: 16 }, k);
+      /* d[6]: label digeser ke samping titik supaya tidak tertimpa garis */
+      var tx = t.x + (d[6] || 0);
+      var rata = d[6] ? "end" : "middle";
       var nama = unsur(
         "text",
-        { class: "nama", x: t.x, y: t.y + d[1], "text-anchor": "middle" },
+        { class: "nama", x: tx, y: t.y + d[1], "text-anchor": rata },
         k,
       );
       var ket = unsur(
         "text",
         {
           class: "ket",
-          x: t.x,
+          x: tx,
           y: t.y + d[1] + (d[1] > 0 ? 24 : -32),
-          "text-anchor": "middle",
+          "text-anchor": rata,
         },
         k,
       );
@@ -488,11 +441,11 @@
     });
   }
 
-  pesan();
+  pembuka();
   coretAngka();
   jalurMenyala();
   terbaru();
-  hitungMundur();
+  if (window.portoPakai("hitung")) hitungMundur();
   tombol();
 
   var bahasa = bhs();

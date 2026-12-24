@@ -1,5 +1,5 @@
 /* porto-detail.js — efek untuk halaman project: Lenis, Three.js (lemari koleksi / mesin
-   sablon, origami, domino, latar sutra), GSAP, Rough Notation, Lottie, dan Motion. */
+   sablon, origami, domino, garis kontur), GSAP, Rough Notation, Lottie, dan Motion. */
 (function () {
   "use strict";
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -135,11 +135,12 @@
       ease: "power3.out",
       clearProps: "transform,opacity",
     });
+    /* perspektif dipasang tetap: kalau ikut di from(), nilainya dianimasikan ke 0 dan fotonya melar ke bawah */
+    gsap.set(".gal", { transformPerspective: 1200 });
     gsap.from(".gal", {
       y: 100,
       scale: 0.9,
       rotationX: 14,
-      transformPerspective: 1200,
       opacity: 0,
       duration: 1.1,
       ease: "power3.out",
@@ -180,35 +181,16 @@
     /* baris fitur, teknologi, dan detail dibuka oleh porto-panel.js */
   }
 
-  /* ---------- latar sutra cair di kartu "semua project" ---------- */
-  function pasangSutra() {
+  /* ---------- garis kontur di kartu "semua project" ---------- */
+  function pasangGaris() {
     var kartu = $(".nx");
-    if (!kartu || !window.PortoCair || !adaWebGL()) return;
+    if (!kartu || !window.portoGaris) return;
     var tuan = document.createElement("span");
-    tuan.className = "porto-vanta-kartu";
+    tuan.className = "porto-garis-kartu";
     tuan.setAttribute("aria-hidden", "true");
     kartu.classList.add("porto-ombak");
     kartu.insertBefore(tuan, kartu.firstChild);
-    var efek = null,
-      terlihat = false;
-    function nyala() {
-      if (!efek && terlihat) efek = window.PortoCair.sutra(tuan);
-    }
-    function mati() {
-      if (efek) efek.destroy();
-      efek = null;
-    }
-    new IntersectionObserver(function (e) {
-      terlihat = e[e.length - 1].isIntersecting;
-      if (terlihat) nyala();
-      else mati();
-    }).observe(kartu);
-    new MutationObserver(function () {
-      setTimeout(function () {
-        mati();
-        nyala();
-      }, 30);
-    }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    window.portoGaris(tuan, { warna: "rgb(70,76,48)" });
   }
 
   /* ---------- Lottie: centang daftar fitur ---------- */
@@ -356,8 +338,8 @@
     pengamat = [];
     coretan = [];
     var warna = "rgb(" + rgb().join(",") + ")";
-    $$("#detail .sh h2, .dm h3").forEach(function (el) {
-      var judul = el.tagName === "H2";
+    $$("#detail .sh h1, .dm h3").forEach(function (el) {
+      var judul = el.tagName === "H1";
       var a = RoughNotation.annotate(el, {
         type: "underline",
         color: warna,
@@ -418,7 +400,7 @@
       aman("lenis", pasangLenis);
       aman("tiga", pasangTiga);
       aman("gsap", pasangGsap);
-      aman("sutra", pasangSutra);
+      aman("garis", pasangGaris);
       aman("lottie", pasangLottie);
       aman("rough notation", coret);
       aman("motion", pasangMotion);

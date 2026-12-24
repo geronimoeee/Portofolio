@@ -7,7 +7,7 @@
   min-height: 56vh;
   max-width: min(64ch, 56%);
 }
-.porto-detail #detail .sh h2 {
+.porto-detail #detail .sh h1 {
   font-size: clamp(54px, 8vw, 112px);
 }
 .porto-detail .dm h3 {
@@ -25,7 +25,7 @@
   border: 1px solid var(--line2);
   border-radius: 14px;
 }
-.porto-vanta-kartu {
+.porto-garis-kartu {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -58,6 +58,12 @@
 .porto-detail .ds {
   overflow-x: clip;
 }
+/* di layar yang selebar main, efek masuk galeri yang membesar tidak boleh melebarkan halaman */
+@media (max-width: 1180px) {
+  .porto-detail main {
+    overflow-x: clip;
+  }
+}
 
 /* studio 3D di belakang teks cerita */
 .porto-studio {
@@ -85,7 +91,7 @@
   padding: 9px 16px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
-  background: rgba(17, 17, 18, 0.72);
+  background: rgba(40, 44, 32, 0.72);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--tx);
@@ -128,7 +134,7 @@
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
-  background: rgba(17, 17, 18, 0.72);
+  background: rgba(40, 44, 32, 0.72);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--tx);
@@ -161,8 +167,8 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(17, 17, 18, 0.94) 18%,
-    rgba(17, 17, 18, 0.65) 36%,
+    rgba(40, 44, 32, 0.94) 18%,
+    rgba(40, 44, 32, 0.65) 36%,
     transparent 54%
   );
   pointer-events: none;
@@ -190,7 +196,7 @@
 }
 @media (max-width: 800px) {
   .porto-lengket::after {
-    background: linear-gradient(transparent 40%, rgba(17, 17, 18, 0.95) 56%);
+    background: linear-gradient(transparent 40%, rgba(40, 44, 32, 0.95) 56%);
   }
   .porto-mesin {
     left: 0;

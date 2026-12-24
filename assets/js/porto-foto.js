@@ -233,54 +233,14 @@
       });
     });
 
-    /* 7. warna dasar latar sutra bergeser halus mengikuti bagian yang sedang dilihat */
-    var WARNA = [
-      ["#hero", [0.067, 0.067, 0.067]],
-      ["#cerita", [0.067, 0.067, 0.067]],
-      [".porto-kalimat", [0.082, 0.1, 0.052]],
-      ["#about", [0.11, 0.125, 0.065]],
-      ["#skills", [0.055, 0.1, 0.082]],
-      [".porto-duo", [0.095, 0.11, 0.055]],
-      [".porto-galeri", [0.12, 0.13, 0.075]],
-      ["#projects", [0.067, 0.067, 0.067]],
-      [".porto-hall", [0.09, 0.1, 0.06]],
-      ["#certs", [0.06, 0.09, 0.09]],
-      [".porto-hitung", [0.1, 0.125, 0.045]],
-      ["#contact", [0.085, 0.105, 0.05]],
-    ]
-      .map(function (w) {
-        return { e: document.querySelector(w[0]), c: w[1] };
-      })
-      .filter(function (w) {
-        return w.e;
-      });
-    var dasar = [0.067, 0.067, 0.067],
-      hitung = 0;
-    if (WARNA.length) window.__latarDasar = dasar;
-
     gsap.ticker.add(function () {
       lacak();
-      hitung++;
-      var H = window.innerHeight;
       if (pita.length && !diam) {
         var tuju = gulir.arah * (1 + Math.min(Math.abs(gulir.v) * 0.18, 5));
         lajuPita += (tuju - lajuPita) * 0.1;
         for (var i = 0; i < pita.length; i++)
           if (Math.abs(pita[i].playbackRate - lajuPita) > 0.003)
             pita[i].playbackRate = lajuPita;
-      }
-      if (WARNA.length && hitung % 6 === 0) {
-        var pilih = null;
-        for (var j = 0; j < WARNA.length; j++) {
-          var r = WARNA[j].e.getBoundingClientRect();
-          if (r.top <= H * 0.5 && r.bottom > H * 0.5) {
-            pilih = WARNA[j].c;
-            break;
-          }
-        }
-        if (pilih)
-          for (var k = 0; k < 3; k++)
-            dasar[k] += (pilih[k] - dasar[k]) * 0.06 * 6;
       }
     });
   })();

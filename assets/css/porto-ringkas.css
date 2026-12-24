@@ -1,0 +1,367 @@
+/* porto-ringkas.css — beranda versi ringkas: satu gaya untuk semua bagian. Dimuat paling akhir.
+   Daftar bagian yang dilepas ada di PORTO_LEPAS (assets/js/data.js). */
+
+/* ---------- yang disembunyikan ---------- */
+main > .div,
+.fx-marquee,
+.porto-hud-bawah,
+#grid[hidden],
+#certGrid[hidden],
+main .sec .sh .chip,
+main .ct[hidden],
+#contact .ct .chip {
+  display: none;
+}
+
+/* ---------- hero: angka sebaris tanpa kotak, tanda tangan tidak menyentuhnya ---------- */
+main .hr .stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0 26px;
+}
+main .hr .stats div,
+#hero .hr .stats div {
+  min-width: 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 2px solid var(--red);
+  background: none;
+}
+main .hr .stats b {
+  font-size: 30px;
+}
+@media (min-width: 1001px) {
+  html.porto-kepala-baru #hero .portrait .porto-ttd {
+    right: 12%;
+    width: 46%;
+  }
+}
+
+/* ---------- judul semua bagian memakai huruf yang sama ---------- */
+main > .sec .sh {
+  max-width: none;
+  margin-bottom: 44px;
+}
+main > .sec .sh h2,
+#contact .ct h2 {
+  font:
+    800 clamp(36px, 5.6vw, 80px) / 1.02 "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+main > .sec .sh p {
+  max-width: 52ch;
+  margin-top: 16px;
+}
+
+/* judul bagian dibuka polos: blok penyapunya sewarna latar */
+main > .sec .porto-blok {
+  background: var(--bg);
+}
+@media (min-width: 1001px) {
+  #skills .porto-coret {
+    left: auto;
+    right: 0;
+    top: -44px;
+    font-size: clamp(90px, 9.5vw, 140px);
+  }
+}
+.porto-bab h2 {
+  font:
+    800 clamp(36px, 4.8vw, 72px) / 1.02 "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* ---------- tentang: tanpa kotak, cukup garis tipis ---------- */
+#about .gc.ab {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+  gap: clamp(36px, 6vw, 90px);
+}
+#about .ab-sub {
+  display: none;
+}
+#about .ab-bio h3 {
+  font-size: clamp(24px, 2.7vw, 36px);
+  letter-spacing: -0.02em;
+}
+#about .ab-meta {
+  gap: 0 28px;
+  margin: 30px 0;
+}
+#about .ab-meta div {
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--line2);
+  border-radius: 0;
+  background: none;
+}
+#about .ab-meta .mono {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: var(--mu);
+}
+#about .q {
+  display: none;
+}
+#about .tl-box {
+  padding: 0 0 26px;
+  border: 0;
+  border-bottom: 1px solid var(--line2);
+  border-radius: 0;
+  background: none;
+}
+#about .tl-dot {
+  top: 4px;
+}
+#about .tl-tag {
+  display: none;
+}
+#about .tl-box b {
+  margin-top: 8px;
+  font-size: clamp(19px, 1.9vw, 25px);
+  letter-spacing: -0.015em;
+}
+#about .tl-box p {
+  font-size: 15px;
+}
+
+/* ---------- keahlian: daftar ringkas, bukan 22 kartu ---------- */
+#skills .sk-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 28px;
+}
+#skills .sk-card {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border: 0;
+  border-top: 1px solid var(--line2);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+}
+#skills .sk-card.hide {
+  display: none;
+}
+#skills .sk-card::before,
+#skills .sk-meta,
+#skills .sk-card p,
+#skills .sk-foot .mono {
+  display: none;
+}
+#skills .sk-top,
+#skills .sk-card h3 {
+  margin: 0;
+}
+#skills .sk-card h3 {
+  font-size: 16px;
+}
+#skills .sk-ico {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: none;
+}
+#skills .sk-ico svg {
+  width: 22px;
+  height: 22px;
+}
+#skills .sk-card:hover .sk-ico {
+  background: none;
+  color: var(--red);
+}
+#skills .sk-card:hover h3 {
+  color: var(--red);
+}
+#skills .sk-foot {
+  padding: 0;
+  border: 0;
+}
+#skills .sk-bars i {
+  width: 9px;
+  box-shadow: none;
+}
+
+/* ---------- project dan sertifikat ---------- */
+#projects.sec {
+  padding-top: 60px;
+}
+#projects.sec {
+  padding-bottom: 40px;
+}
+#certs.sec {
+  padding-top: 60px;
+}
+
+/* ---------- galeri: kutipan naik pelan, blok lime hanya untuk foto ---------- */
+main .porto-kutipan p {
+  display: block;
+  background: none;
+  color: inherit;
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.7s,
+    translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+main .porto-kutipan.muncul p {
+  animation: none;
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- kolaborasi: latar halaman yang memudar, bukan panel putih ---------- */
+main > .porto-kolab {
+  /* jarak atas berpasangan dengan awal pergantian latar di porto-lando.js: tabel sertifikat yang berteks
+     terang harus sudah hampir lewat sebelum latarnya menjadi terang */
+  min-height: 78vh;
+  margin: 12vh 0 14vh;
+  border-radius: 0;
+  background: none;
+  color: var(--tx);
+  overflow: visible;
+  overflow-x: clip;
+  transition: color 0.3s;
+}
+main > .porto-kolab.terang {
+  color: #1d2015;
+}
+/* selama latar masih gelap teksnya terang, jadi kuas lime di belakangnya diredupkan supaya terbaca */
+main > .porto-kolab .porto-kolab-coret {
+  opacity: 0.16;
+  transition: opacity 0.3s;
+}
+main > .porto-kolab.terang .porto-kolab-coret {
+  opacity: 1;
+}
+
+#struk.sec {
+  padding-top: 0;
+  padding-bottom: 20px;
+}
+
+/* ---------- kontak: tanpa kotak ---------- */
+.porto-on #contact .gc.ct,
+#contact .gc.ct {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+  overflow: visible;
+}
+#contact .ct::before,
+#contact .ct .fm {
+  display: none;
+}
+#contact .ct {
+  padding-bottom: 20px;
+}
+#contact .ct h2 {
+  max-width: 13em;
+  text-wrap: balance;
+}
+#contact .em {
+  background: none;
+}
+
+@media (max-width: 1000px) {
+  #skills .sk-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .porto-hero-bawah .hr {
+    padding: 40px 18px 30px;
+  }
+}
+@media (max-width: 700px) {
+  main > .sec.sec {
+    padding-top: 56px;
+    padding-bottom: 40px;
+  }
+  #skills .sk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+  }
+  #skills .sk-card {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 13px 0;
+  }
+  #skills .sk-card h3 {
+    font-size: 14px;
+  }
+  #skills .sk-ico,
+  #skills .sk-ico svg {
+    width: 20px;
+    height: 20px;
+  }
+  #skills .sk-bars {
+    gap: 3px;
+  }
+  #skills .sk-bars i {
+    width: 6px;
+  }
+  #about .ab-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  main > .porto-kolab {
+    min-height: 64vh;
+  }
+}
+
+/* ---------- cerita 3D sedikit lebih singkat ---------- */
+main > .porto-cerita {
+  height: 540vh;
+}
+@media (min-width: 1001px) {
+  main > .porto-cerita {
+    margin-top: -12vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main .porto-kutipan p {
+    transition: none;
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* ---------- galeri: foto di tepi layar cukup dipudarkan, filter warna membuat gulirannya tersendat ---------- */
+main .porto-keping img {
+  filter: none;
+  opacity: 0.5;
+  transition:
+    opacity 0.5s,
+    transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+main .porto-keping.warna img,
+main .porto-keping:hover img {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  main .porto-keping img {
+    opacity: 1;
+  }
+}
+
+/* ---------- coretan di judul keahlian: di kanan judul, tidak menempel ---------- */
+#skills .porto-coret {
+  font-size: clamp(56px, 7.6vw, 112px);
+}

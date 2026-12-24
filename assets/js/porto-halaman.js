@@ -54,7 +54,7 @@
   document.body.insertBefore(kontur, document.body.firstChild);
   if (window.portoGaris)
     window.portoGaris(kontur, {
-      warna: web ? "rgba(255,255,255,.12)" : "rgba(20,22,12,.12)",
+      warna: web ? "rgb(54,59,37)" : "rgba(20,22,12,.12)",
     });
 
   /* gulir halus */
@@ -163,7 +163,9 @@
       var p = diam ? 0.6 : jepit((H - r.top) / r.height);
       n.style.transform = "scale(" + (0.35 + p * 1.15).toFixed(3) + ")";
       k.style.transform =
-        "translate3d(" + ((0.6 - p) * 60).toFixed(2) + "vw,0,0)";
+        "translate3d(" +
+        ((0.6 - p) * (innerWidth <= 800 ? 20 : 45)).toFixed(2) +
+        "vw,0,0)";
     });
   }
 

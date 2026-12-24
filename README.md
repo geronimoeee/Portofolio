@@ -33,12 +33,10 @@ This repository is the source of my portfolio site: a place to show my projects,
 | 🏠 | **3D story room** | Scroll from the room to the laptop, phone, server, screen-printing press and coffee corner |
 | 🪪 | **ID card on a lanyard** | An interactive 3D card in the About section |
 | 🏙️ | **Skill city** | The tech stack as a 3D scene |
-| 🕹️ | **Arcade machine** | Pick a project from an arcade cabinet |
-| 🥤 | **Certificate vending machine** | Certificates come out of a 3D vending machine |
+| 🕹️ | **Arcade machine** | Waits on the 404 page (drag to rotate) |
 | 🧾 | **Receipt printer** | A 3D printer near the contact section |
 | 🎵 | **Vinyl player** | Optional music and sound effects, off by default |
 | ⌨️ | **Command menu** | Press `Ctrl + K` or `Cmd + K` |
-| 📈 | **GitHub activity** | Recent activity pulled from the public GitHub API |
 | 🌐 | **Two languages** | English and Indonesian |
 | 📲 | **Installable** | Works offline after the first visit |
 
@@ -73,6 +71,16 @@ A production management and raw material inventory system for a printing busines
 `Expo` `TypeScript` `Firebase`
 
 [Case study](https://my-porto-kk.vercel.app/projects/rocketprintz.html) · [Source code](https://github.com/geronimoeee/rocketprintz) · [Website](https://rocketprintz.my.id)
+
+### Pilih VGA
+
+<img src="assets/img/projects/pilih-vga/cover.webp" alt="Pilih VGA: graphics card recommendation system" width="100%">
+
+A decision support system that recommends a graphics card from budget, use, monitor resolution and power supply, using the C4.5 decision tree.
+
+`PHP` `MySQL` `JavaScript`
+
+[Case study](https://my-porto-kk.vercel.app/projects/pilih-vga.html) · [Source code](https://github.com/geronimoeee/Spk-Vga)
 
 ## Tech stack
 

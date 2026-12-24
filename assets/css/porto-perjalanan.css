@@ -55,10 +55,11 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* ujung kanan kuas ada di sekitar 68% lebar layar; kolom teks dimulai sesudahnya */
+  grid-template-columns: minmax(0, 1fr) 24vw;
   align-items: center;
   gap: 18px 24px;
-  padding: 0 max(22px, calc((100% - 1204px) / 2));
+  padding: 0 4vw 0 max(22px, calc((100% - 1204px) / 2));
 }
 .porto-kolab h2 {
   font:
@@ -232,12 +233,20 @@
   .porto-kolab {
     min-height: 80vh;
   }
+  /* di HP kuasnya di belakang judul saja, teksnya turun ke bawah kuas */
   .porto-kolab-coret {
+    top: 30px;
+    bottom: auto;
     left: -5%;
     width: 96%;
+    height: 66vw;
   }
   .porto-kolab-isi {
     grid-template-columns: minmax(0, 1fr);
+    padding-inline: 22px;
+  }
+  .porto-kolab-teks {
+    margin-top: 27vw;
   }
   .porto-juara {
     grid-template-columns: minmax(0, 1fr);

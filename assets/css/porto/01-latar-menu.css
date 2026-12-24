@@ -12,16 +12,9 @@ html.lenis.lenis-stopped {
   overflow: hidden;
 }
 
-/* latar Vanta menggantikan canvas aurora */
+/* garis kontur (porto-garis.js) menggantikan canvas aurora */
 .porto-on #aurora {
   display: none;
-}
-.porto-latar {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.6;
-  pointer-events: none;
 }
 /* warna dasar tetap dari html; body harus bening supaya latarnya terlihat */
 .porto-on:not(.porto-detail) body {
@@ -30,11 +23,6 @@ html.lenis.lenis-stopped {
 .porto-on #contact .ct {
   background: rgba(14, 15, 12, 0.62);
   backdrop-filter: blur(5px);
-}
-
-.porto-partikel .wm text {
-  fill: transparent;
-  stroke: rgba(var(--ac), 0.16);
 }
 
 /* section cerita: layar menempel, bentuk partikel di kanan, teks di kiri */
@@ -208,6 +196,7 @@ html.lenis.lenis-stopped {
 }
 
 /* judul selebar teksnya agar coretan pas */
+.sh h1,
 .sh h2,
 #contact h2 {
   width: fit-content;

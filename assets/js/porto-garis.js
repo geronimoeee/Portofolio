@@ -63,9 +63,9 @@
 
   window.portoGaris = function (wadah, opsi) {
     opsi = opsi || {};
-    var warna = opsi.warna || "rgba(255,255,255,.13)",
-      skala = opsi.skala || 270,
-      cepat = opsi.cepat || 0.09;
+    var warna = opsi.warna || "rgb(54,59,37)",
+      skala = opsi.skala || 330,
+      cepat = opsi.cepat || 0.05;
     var c = document.createElement("canvas");
     c.className = "porto-garis-kanvas";
     c.setAttribute("aria-hidden", "true");
@@ -110,16 +110,24 @@
           );
       x.clearRect(0, 0, L, T);
       x.strokeStyle = warna;
-      x.lineWidth = 1.15;
+      x.lineWidth = 1.4;
       x.lineCap = "round";
       x.beginPath();
-      for (var tinggi = 0.2; tinggi < 0.84; tinggi += 0.095)
+      for (var tinggi = 0.2; tinggi < 0.84; tinggi += 0.125)
         for (j = 0; j < bar - 1; j++)
           for (i = 0; i < kol - 1; i++) {
             var a = nilai[j * kol + i],
               b = nilai[j * kol + i + 1],
               d = nilai[(j + 1) * kol + i + 1],
               e = nilai[(j + 1) * kol + i];
+            /* kotak yang tidak dilewati garis dilompati */
+            var dalam = a < tinggi;
+            if (
+              dalam === b < tinggi &&
+              dalam === d < tinggi &&
+              dalam === e < tinggi
+            )
+              continue;
             var t = [];
             if (a < tinggi !== b < tinggi)
               t.push(i + (tinggi - a) / (b - a), j);
@@ -140,6 +148,7 @@
     /* latar halaman berhenti digambar ulang selama ruangan 3D memenuhi layar, supaya adegannya tetap mulus */
     var latarHalaman = wadah.classList.contains("porto-kontur");
     function tertutup() {
+      if (latarHalaman && window.portoHeroPenuh) return true;
       var s = latarHalaman && document.getElementById("cerita");
       if (!s) return false;
       var r = s.getBoundingClientRect();

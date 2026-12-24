@@ -108,9 +108,30 @@
     return b;
   }
   function hurufMuncul(el, jeda) {
+    /* baris dipecah setelah hurufnya termuat, supaya pemotongannya tidak salah; ditunggu paling lama 1,2 detik */
+    if (
+      !el._tungguHuruf &&
+      document.fonts &&
+      document.fonts.status === "loading" &&
+      !el.matches(".name, .script, .chip")
+    ) {
+      el._tungguHuruf = true;
+      Promise.race([
+        document.fonts.ready,
+        new Promise(function (siap) {
+          setTimeout(siap, 1200);
+        }),
+      ]).then(function () {
+        hurufMuncul(el, jeda);
+      });
+      return;
+    }
     var tampil = function () {
       el.style.visibility = "";
     };
+    /* simpan teks Inggris asli sebelum dipecah; detail.js memakainya untuk ganti bahasa */
+    if (el.hasAttribute("data-id") && !el.hasAttribute("data-en"))
+      el.setAttribute("data-en", el.innerHTML);
     try {
       var pecah = null,
         bagian = [];
@@ -174,7 +195,7 @@
   }
 
   var targets = [];
-  $$(".sh .chip, .sh h2, .sh p").forEach(function (el, i) {
+  $$(".sh .chip, .sh h1, .sh h2, .sh p").forEach(function (el, i) {
     var d = (i % 3) * 150;
     if (perHuruf) targets.push({ w: bungkusDiam(el), d: d, huruf: true });
     else targets.push({ w: wrapClip(el), d: d });

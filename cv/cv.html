@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- Sumber CV PDF di assets/cv/. Ubah isinya di sini, buka di Chrome (tambahkan ?id untuk versi Indonesia),
+     lalu Ctrl+P > Save as PDF, kertas A4, tanpa header dan footer. Folder ini tidak ikut tayang.
+     Pakai huruf bawaan Windows, bukan Google Fonts: huruf variabel ditanam Chrome sebagai Type 3 dan tampil
+     kosong di sebagian aplikasi PDF. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CV Kaka Anditya Pambayung</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 11mm 15mm;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        max-width: 180mm;
+        margin: 0 auto;
+        font: 400 9.1pt/1.4 "Segoe UI", Arial, sans-serif;
+        color: #1d2015;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      header {
+        padding-bottom: 9pt;
+        border-bottom: 2.5pt solid #1d2015;
+      }
+      h1 {
+        font-size: 23pt;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      header p {
+        margin-top: 2pt;
+        font-size: 11pt;
+        font-weight: 700;
+      }
+      header div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1pt 11pt;
+        margin-top: 6pt;
+        font-size: 8.8pt;
+      }
+      h2 {
+        margin: 9pt 0 3pt;
+        font-size: 10.5pt;
+        font-weight: 800;
+      }
+      h2::after {
+        content: "";
+        display: block;
+        margin-top: 2pt;
+        border-top: 0.6pt solid #b9bbae;
+      }
+      article {
+        margin-top: 6pt;
+        break-inside: avoid;
+      }
+      h3 {
+        display: flex;
+        justify-content: space-between;
+        font-size: 9.8pt;
+        font-weight: 700;
+      }
+      h3 span {
+        font-weight: 500;
+      }
+      .ket {
+        font-size: 8.8pt;
+        color: #55584a;
+      }
+      ul {
+        margin: 2pt 0 0 12pt;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 30mm 1fr;
+        gap: 2pt 0;
+      }
+      dt {
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      var ID = /[?&]id\b/.test(location.search);
+      function t(en, id) {
+        return ID ? id : en;
+      }
+      if (ID) document.documentElement.lang = "id";
+      function butir(a) {
+        return "<ul>" + a.map((x) => "<li>" + x + "</li>").join("") + "</ul>";
+      }
+      function kerja(judul, tahun, ket, isi) {
+        return (
+          "<article><h3>" + judul + "<span>" + tahun + '</span></h3><p class="ket">' + ket + "</p>" + butir(isi) + "</article>"
+        );
+      }
+      document.body.innerHTML =
+        "<header><h1>Kaka Anditya Pambayung</h1><p>" +
+        t("Web &amp; Mobile Developer", "Pengembang Web &amp; Mobile") +
+        "</p><div>" +
+        "<span>" + t("South Tangerang, Indonesia", "Tangerang Selatan, Indonesia") + "</span>" +
+        '<a href="mailto:kakapambayungajah@gmail.com">kakapambayungajah@gmail.com</a>' +
+        '<a href="https://my-porto-kk.vercel.app/">my-porto-kk.vercel.app</a>' +
+        '<a href="https://github.com/geronimoeee">github.com/geronimoeee</a></div></header>' +
+        "<h2>" + t("Profile", "Profil") + "</h2><p>" +
+        t(
+          "Informatics Engineering student who builds web and mobile applications, from interface design to databases. Works mainly with React Native, Expo, TypeScript, and Firebase, and also builds native Android apps in Java and web systems in PHP and MySQL. Open to work.",
+          "Mahasiswa Teknik Informatika yang membangun aplikasi web dan mobile, dari desain antarmuka hingga database. Terutama memakai React Native, Expo, TypeScript, dan Firebase, serta membangun aplikasi Android native dengan Java dan sistem web dengan PHP dan MySQL. Siap bekerja.",
+        ) +
+        "</p><h2>" + t("Experience", "Pengalaman") + "</h2>" +
+        kerja(
+          t("Developer Intern (Kerja Praktik), Rocket Printz", "Developer Magang (Kerja Praktik), Rocket Printz"),
+          "2026",
+          '<a href="https://rocketprintz.my.id/">rocketprintz.my.id</a> · Expo, React Native, TypeScript, Firebase',
+          t(
+            [
+              "Built RocketPrintz, a production management and raw material inventory system that replaces manual record keeping, as the solo full stack developer.",
+              "Covered order management, production planning, stock levels with minimum stock, and printable Work Orders.",
+              "Set up role-based access for admins, supervisors, and operators, with changes shown to every role in real time.",
+              "Shipped the web and Android versions from a single codebase.",
+            ],
+            [
+              "Membangun RocketPrintz, sistem manajemen produksi dan persediaan bahan baku yang menggantikan pencatatan manual, sebagai satu-satunya pengembang full stack.",
+              "Mencakup manajemen order, planning produksi, stok beserta stok minimum, dan Work Order yang bisa dicetak.",
+              "Mengatur akses berbasis peran untuk admin, supervisor, dan operator, dengan perubahan data yang tampil real-time.",
+              "Merilis versi web dan Android dari satu basis kode.",
+            ],
+          ),
+        ) +
+        "<h2>" + t("Projects", "Proyek") + "</h2>" +
+        kerja(
+          "Warkop Konco",
+          "2026",
+          t("Coffee ordering app", "Aplikasi pesan kopi") +
+            ' · Expo, TypeScript, Firebase, Midtrans · <a href="https://github.com/geronimoeee/warkop-konco">github.com/geronimoeee/warkop-konco</a>',
+          t(
+            [
+              "One app for customers and shop staff: custom drink builder, live order tracking, loyalty points, staff attendance, and sales reports.",
+              "Prices are recalculated by a server function before an order is saved, and Firestore security rules limit what each role can read and change.",
+            ],
+            [
+              "Satu aplikasi untuk pembeli dan staf: racik minuman sendiri, lacak pesanan, poin belanja, absensi staf, dan laporan penjualan.",
+              "Harga dihitung ulang oleh fungsi server sebelum pesanan disimpan, dan aturan keamanan Firestore membatasi data yang bisa dibaca dan diubah tiap peran.",
+            ],
+          ),
+        ) +
+        kerja(
+          "Kurasi",
+          "2026",
+          t("Android collection manager", "Aplikasi Android pengelola koleksi") +
+            ' · Java, SQLite, ZXing · <a href="https://github.com/geronimoeee/kurasi">github.com/geronimoeee/kurasi</a>',
+          t(
+            [
+              "Turns collection items into cards with a rarity tier, with printable QR labels, loan tracking, and spending statistics.",
+              "Works without a server: 10 related SQLite tables with schema migrations, plus unit tests for the rarity rules.",
+            ],
+            [
+              "Mengubah barang koleksi menjadi kartu dengan tingkat kelangkaan, dilengkapi label QR yang bisa dicetak, pencatatan peminjaman, dan statistik pengeluaran.",
+              "Berjalan tanpa server: 10 tabel SQLite yang saling terhubung dengan migrasi skema, serta unit test untuk aturan kelangkaan.",
+            ],
+          ),
+        ) +
+        kerja(
+          "Pilih VGA",
+          "2026",
+          t("Decision support system", "Sistem pendukung keputusan") +
+            ' · PHP, MySQL, JavaScript · <a href="https://github.com/geronimoeee/Spk-Vga">github.com/geronimoeee/Spk-Vga</a>',
+          t(
+            ["Recommends a graphics card from four answers and shows the reasoning, using a C4.5 decision tree written in plain PHP."],
+            ["Merekomendasikan kartu grafis dari empat jawaban beserta alasannya, memakai decision tree C4.5 yang ditulis dengan PHP murni."],
+          ),
+        ) +
+        "<h2>" + t("Skills", "Keahlian") + "</h2><dl><dt>" +
+        t("Core", "Utama") + "</dt><dd>React Native, Expo, TypeScript, Firebase, PHP, MySQL</dd><dt>" +
+        t("Proficient", "Mahir") + "</dt><dd>Java, SQLite, JavaScript, Tailwind CSS, Python, Streamlit, Git &amp; GitHub, Postman, Figma</dd><dt>" +
+        t("Familiar", "Dasar") + "</dt><dd>Laravel, Flutter, React, Next.js, Node.js, PostgreSQL, Docker</dd></dl>" +
+        "<h2>" + t("Education", "Pendidikan") + "</h2><article><h3>Universitas Pamulang<span>" +
+        t("6th semester, 2026", "Semester 6, 2026") + '</span></h3><p class="ket">' +
+        t("Bachelor's degree (S1) in Informatics Engineering", "S1 Teknik Informatika") + "</p></article>" +
+        "<h2>" + t("Certificates", "Sertifikat") + "</h2>" +
+        "<article><h3>CCNA: Switching, Routing, and Wireless Essentials (v7)<span>2026</span></h3>" +
+        '<p class="ket">Cisco Networking Academy, Universitas Pamulang</p></article>' +
+        "<article><h3>" + t("IMPHNEN Official Member Certificate", "Sertifikat Member Resmi IMPHNEN") +
+        '<span>2026</span></h3><p class="ket">' + t("IMPHNEN Community, Banten", "Komunitas IMPHNEN, Banten") + "</p></article>";
+    </script>
+  </body>
+</html>

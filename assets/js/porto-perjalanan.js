@@ -1,5 +1,5 @@
 /* porto-perjalanan.js — dua bagian di beranda:
-   1) kolaborasi: latar putih, kata "Collab" disapu kuas raksasa mengikuti gulir, logo berjalan
+   1) kolaborasi: latar halaman memudar terang (diatur porto-lando.js), kata "Collab" disapu kuas raksasa mengikuti gulir, logo berjalan
    2) sorotan project terbaru, ala bagian "World Champion": judul besar dan tumpukan layar
       yang bergerak dengan kecepatan berbeda */
 (function () {
@@ -95,8 +95,6 @@
   pita.appendChild(rel);
   kolab.appendChild(pita);
   kipas.parentNode.insertBefore(kolab, kipas);
-  if (window.portoGaris && window.innerWidth > 800)
-    window.portoGaris(kolab, { warna: "rgba(30,34,20,.1)" });
 
   /* ---------- 2. sorotan project terbaru ---------- */
   var juara = buat("section", "porto-juara");
@@ -134,7 +132,8 @@
   tumpukan.appendChild(cap);
   lapis.push({ e: cap, v: 0.22 });
   juara.appendChild(tumpukan);
-  hitung.parentNode.insertBefore(juara, hitung);
+  if (window.portoPakai("juara"))
+    hitung.parentNode.insertBefore(juara, hitung);
 
   /* ---------- gerak mengikuti gulir ---------- */
   var sapu = coret.querySelector("mask path");

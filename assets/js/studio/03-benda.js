@@ -275,15 +275,25 @@
       );
     }
     var depan = new T.Vector3();
-    return function (t) {
+    return function (t, kamera) {
       var a = t * 0.3;
       m.position.copy(di(a));
+      /* dekat kamera pesawatnya mengecil sampai hilang, supaya tidak menutupi layar */
+      var dekat = kamera
+        ? Math.max(
+            0,
+            Math.min(1, (m.position.distanceTo(kamera.position) - 2) / 1.2),
+          )
+        : 1;
+      m.visible = dekat > 0.01;
+      m.scale.setScalar(0.95 * dekat);
       depan.copy(di(a + 0.06));
       m.lookAt(depan);
       m.rotateZ(0.45);
       jejak.forEach(function (sp, i) {
         sp.position.copy(di(a - (i + 1) * 0.07));
-        sp.scale.setScalar(0.05 * (1 - i / 10));
+        sp.visible = m.visible;
+        sp.scale.setScalar(0.05 * dekat * (1 - i / 10));
         sp.material.opacity = 0.5 * (1 - i / 9);
       });
     };

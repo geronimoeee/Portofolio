@@ -1,6 +1,6 @@
 /* sw.js — network first: visitors always get the newest deploy while online,
    and the last copy they saw when offline. */
-const CACHE = "porto-v56";
+const CACHE = "porto-v69";
 const CORE = [
   "./",
   "index.html",
@@ -26,8 +26,6 @@ const CORE = [
   "assets/js/lando/02-judul.js",
   "assets/js/lando/03-gulir.js",
   "assets/js/lando/04-interaksi.js",
-  "assets/js/swarm-init.js",
-  "assets/js/swarm.js",
   "assets/css/porto/01-latar-menu.css",
   "assets/css/porto/02-halaman-project.css",
   "assets/css/porto/03-mainan.css",
@@ -40,7 +38,6 @@ const CORE = [
   "assets/js/porto-transisi.js",
   "assets/js/porto-fx.js",
   "assets/vendor/three.min.js",
-  "assets/js/porto-cair.js",
   "assets/vendor/three-GLTFLoader.js",
   "assets/js/studio/01-dasar.js",
   "assets/js/studio/02-tekstur.js",
@@ -83,6 +80,11 @@ const CORE = [
   "assets/js/porto-perjalanan.js",
   "assets/js/porto-foto.js",
   "assets/js/porto-logo.js",
+  "assets/js/porto-rekap.js",
+  "assets/js/porto-nyasar.js",
+  "assets/css/porto-rekap.css",
+  "assets/css/porto-ringkas.css",
+  "assets/css/porto-ringkas-project.css",
   "assets/js/porto-panel.js",
   "assets/css/porto-panel.css",
   "assets/css/porto-foto.css",
@@ -129,6 +131,8 @@ const CORE = [
   "assets/vendor/motion.js",
   "assets/vendor/lenis.min.js",
   "assets/img/foto-profil.webp",
+  "assets/img/foto-kedua.webp",
+  "assets/img/certs/ccna-srwe.webp",
   "assets/img/certs/imphnen.webp",
   "assets/img/projects/rocketprintz/rocketprintz1.png",
   "assets/img/projects/rocketprintz/rocketprintz2.png",

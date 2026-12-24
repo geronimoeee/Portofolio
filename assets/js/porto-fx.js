@@ -65,17 +65,6 @@
       });
     });
 
-    gsap.to(".hero .portrait", {
-      y: 70,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".hero",
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-
     /* garis timeline tergambar mengikuti gulir */
     var tl = $(".tl");
     if (tl) {
@@ -167,10 +156,6 @@
           padding: 6,
         },
       ],
-      ["#skills .sh h2", { type: "underline", strokeWidth: 4, padding: 0 }],
-      ["#projects .sh h2", { type: "underline", strokeWidth: 4, padding: 0 }],
-      ["#certs .sh h2", { type: "underline", strokeWidth: 4, padding: 0 }],
-      ["#contact h2", { type: "circle", strokeWidth: 2.5, padding: [22, 34] }],
     ].forEach(function (x) {
       var el = $(x[0]);
       if (!el) return;

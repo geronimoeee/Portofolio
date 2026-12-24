@@ -2,8 +2,10 @@
    tampak sebagai bentuk putih pucat, di atas foto ia menyingkap foto kedua.
 
    Cairannya simulasi fluida (kecepatan diangkut, lalu dibuat tak termampatkan lewat tekanan),
-   metode dan angkanya mengikuti hero landonorris.com: pemudaran 0,96, dorongan kursor 50,
+   metode dan angkanya mengikuti hero landonorris.com (kecuali pemudaran, aslinya 0,96): dorongan kursor 50,
    ukuran kursor 18, kisi 10% layar, 4 putaran tekanan.
+
+   Kartu "project terbaru" disorot: foto kedua menyapu seluruh hero dari atas, tepinya melengkung.
 
    FOTO KEDUA: simpan sebagai assets/img/foto-kedua.png (atau .webp / .jpg). Paling pas bila
    ukurannya 4:5 (misalnya 800x1000), latarnya transparan, dan posisi kepala serta bahunya sama
@@ -23,7 +25,7 @@
 
   var ponsel = matchMedia("(pointer: coarse)").matches;
   var ATUR = {
-    pudar: ponsel ? 0.995 : 0.96, // di ponsel cairan bertahan lebih lama (jari menyapu sekali, tidak terus bergerak)
+    pudar: ponsel ? 0.995 : 0.975, // aslinya 0,96; dibuat sedikit lebih lama. Di ponsel cairan bertahan lebih lama (jari menyapu sekali, tidak terus bergerak)
     dorong: ponsel ? 90 : 50,
     maks: ponsel ? 2.6 : 1.6, // batas dorongan per sapuan
     kursor: ponsel ? 36 : 18, // jari lebih lebar daripada kursor
@@ -32,8 +34,8 @@
     dt: 0.014,
     ambang: ponsel ? 0.18 : 0.24, // kecepatan minimal yang terlihat sebagai cairan
     tepi: ponsel ? 0.035 : 0.006, // kelembutan tepi bentuk
-    putih: 0.11, // kepekatan bentuk putih di atas latar
-    diam: ponsel ? 4800 : 2200, // ms tanpa sentuhan sebelum kanvas berhenti
+    putih: 0.11, // kepekatan bentuk abu di atas latar terang
+    diam: ponsel ? 4800 : 4000, // ms tanpa sentuhan sebelum kanvas berhenti
   };
 
   /* gambar dipaskan ke 800x1000 seperti object-fit: cover, rata bawah */
@@ -88,17 +90,20 @@
       "void main(){float a=texture2D(tek,uv+vec2(px.x,0.)).r,b=texture2D(tek,uv-vec2(px.x,0.)).r;" +
       "float c=texture2D(tek,uv+vec2(0.,px.y)).r,d=texture2D(tek,uv-vec2(0.,px.y)).r;" +
       "gl_FragColor=vec4(texture2D(v,uv).xy-vec2(a-b,c-d)*.5*dt,0.,1.);}",
-    /* tampilan: tepi tegas; di foto menyingkap foto kedua, di latar menjadi putih pucat */
+    /* tampilan: tepi tegas; di foto menyingkap foto kedua, di latar menjadi abu pucat */
     tampil:
       AWAL +
-      "uniform sampler2D v,fa,fb;uniform vec4 kotak;uniform float ambang,putih,tepi;" +
+      "uniform sampler2D v,fa,fb;uniform vec4 kotak;uniform float ambang,putih,tepi,penuh;" +
       "void main(){float l=length(texture2D(v,uv).xy);" +
       "float m=smoothstep(ambang-tepi,ambang+tepi,l);" +
+      /* sapuan penuh dari atas ke bawah, tepinya melengkung di tengah jalan */
+      "float s=uv.y+sin(uv.x*3.141593)*sin(penuh*3.141593)*.2;" +
+      "m=max(m,step(.0001,penuh)*smoothstep(-.0015,.0015,s-1.+penuh));" +
       "vec2 q=(vec2(uv.x,1.-uv.y)-kotak.xy)/kotak.zw;" +
       "vec4 a=vec4(0.),b=vec4(0.);" +
       "if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){a=texture2D(fa,q);b=texture2D(fb,q);}" +
       "vec4 f=mix(a,b,m);" +
-      "gl_FragColor=f+(1.-f.a)*vec4(putih*m);}",
+      "gl_FragColor=f+(1.-f.a)*vec4(vec3(.157,.173,.125)*putih*m,putih*m);}",
   };
 
   function mulai(foto, kedua) {
@@ -261,12 +266,18 @@
       terakhir = 0,
       jalan = false,
       terlihat = true;
+    var penuh = { v: 0, gerak: false }, // sapuan foto kedua saat kartu disorot
+      kosong = true; // cairan sudah dibersihkan
 
-    function langkah() {
+    function langkah(selang) {
       var u;
       u = pakai("angkut", medan.v2, { v: medan.v.t });
       gl.uniform1f(u.dt, ATUR.dt);
-      gl.uniform1f(u.pudar, ATUR.pudar);
+      /* di layar 120/144 Hz bingkainya lebih rapat: pudarnya disesuaikan supaya lamanya tetap sama */
+      gl.uniform1f(
+        u.pudar,
+        ponsel ? ATUR.pudar : Math.pow(ATUR.pudar, selang * 60),
+      );
       lukis();
       var tukar = medan.v;
       medan.v = medan.v2;
@@ -310,7 +321,12 @@
     function tampilkan() {
       var k = kv.getBoundingClientRect(),
         r = img.getBoundingClientRect();
-      var u = pakai("tampil", null, { v: medan.v.t, fa: tFoto, fb: tKedua });
+      var u = pakai("tampil", null, {
+        v: medan.v.t,
+        fa: tFoto,
+        fb: tKedua,
+      });
+      gl.uniform1f(u.penuh, penuh.v);
       gl.uniform4f(
         u.kotak,
         (r.left - k.left) / k.width,
@@ -329,6 +345,10 @@
       jalan = false;
       img.style.opacity = "";
       kv.style.visibility = "hidden";
+      bersihkan();
+    }
+    function bersihkan() {
+      kosong = true;
       kini = lalu = null;
       if (!medan) return;
       [medan.v, medan.v2, medan.a, medan.b].forEach(function (m) {
@@ -359,13 +379,19 @@
           terakhir = performance.now();
         }
       }
-      if (!terlihat || performance.now() - terakhir > ATUR.diam)
-        return berhenti();
-      langkah();
+      if (!terlihat) return berhenti();
+      var cair = performance.now() - terakhir <= ATUR.diam;
+      if (cair) {
+        kosong = false;
+        langkah(selang);
+      } else if (!kosong) bersihkan();
       tampilkan();
       kv.style.visibility = "visible";
       img.style.opacity = "0";
-      requestAnimationFrame(putar);
+      if (cair || penuh.gerak) return requestAnimationFrame(putar);
+      /* semua sudah tenang: kembali ke foto biasa, atau kanvas dibiarkan pada gambar terakhirnya */
+      jalan = false;
+      if (!penuh.v) berhenti();
     }
     function hidupkan() {
       if (jalan || !ukur()) return;
@@ -454,7 +480,39 @@
     bingkai.dataset.reveal = "siap";
     addEventListener("resize", function () {
       if (jalan) ukur();
+      else if (kv.style.visibility === "visible") hidupkan();
     });
+
+    /* kartu project terbaru disorot: foto kedua menyapu penuh, lama dan iramanya seperti aslinya */
+    var kartu = hero.querySelector(".porto-terbaru");
+    function sapuPenuh(ke) {
+      if (!window.gsap) return;
+      penuh.gerak = true;
+      gsap.to(penuh, {
+        v: ke,
+        duration: diam ? 0 : ke ? 1.5 : 1,
+        ease: "expo.inOut",
+        overwrite: true,
+        onComplete: function () {
+          penuh.gerak = false;
+        },
+      });
+      hidupkan();
+    }
+    if (kartu) {
+      kartu.addEventListener("pointerenter", function (e) {
+        if (e.pointerType === "mouse") sapuPenuh(1);
+      });
+      kartu.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") sapuPenuh(0);
+      });
+      kartu.addEventListener("focus", function () {
+        if (kartu.matches(":focus-visible")) sapuPenuh(1);
+      });
+      kartu.addEventListener("blur", function () {
+        if (penuh.v || penuh.gerak) sapuPenuh(0);
+      });
+    }
     if ("IntersectionObserver" in window)
       new IntersectionObserver(function (e) {
         terlihat = e[e.length - 1].isIntersecting;

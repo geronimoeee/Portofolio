@@ -9,25 +9,6 @@
   overflow: hidden;
 }
 
-.wm {
-  width: 100%;
-  line-height: 0;
-}
-
-.wm svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.wm text {
-  font-family: var(--bb);
-  fill: rgba(var(--ac), 0.14);
-  stroke: var(--red-d);
-  stroke-width: 1.5;
-  paint-order: stroke;
-}
-
 .stage {
   position: relative;
   z-index: 2;
@@ -425,6 +406,7 @@
   margin-bottom: 14px;
 }
 
+.sh h1,
 .sh h2 {
   font: 400 clamp(42px, 6vw, 72px)/1 var(--bb);
   letter-spacing: 0.02em;

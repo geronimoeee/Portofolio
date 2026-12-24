@@ -646,8 +646,8 @@
 
   /* ================================================== printer struk */
   function struk() {
-    var bagian = document.getElementById("contact");
-    var kartu = bagian && bagian.querySelector(".ct");
+    var kartu = document.querySelector("main .ct");
+    var bagian = kartu && kartu.parentNode;
     if (!kartu) return;
     var blok = U.elemen("div", "porto-struk");
     var wadah = U.elemen("div", "porto-struk-3d");
@@ -656,7 +656,9 @@
     var bSobek = U.elemen("button", "btn r mono");
     var bSimpan = U.elemen("button", "btn mono");
     bSobek.type = bSimpan.type = "button";
-    tombol.append(bSobek, bSimpan);
+    var bCv = U.elemen("a", "btn mono");
+    bCv.download = "";
+    tombol.append(bSobek, bSimpan, bCv);
     blok.append(wadah, ket, tombol);
     bagian.insertBefore(blok, kartu);
 
@@ -855,6 +857,8 @@
           : "My CV as a shop receipt. Pull it down to tear it off.";
         bSobek.textContent = id ? "SOBEK & CETAK LAGI" : "TEAR & REPRINT";
         bSimpan.textContent = id ? "SIMPAN GAMBAR" : "SAVE IMAGE";
+        bCv.textContent = id ? "UNDUH CV PDF" : "DOWNLOAD PDF CV";
+        bCv.href = window.I18N[bahasaAktif].cv;
         lukis();
       }
       var mencetak = false;

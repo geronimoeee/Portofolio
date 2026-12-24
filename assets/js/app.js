@@ -147,13 +147,20 @@ function applyLang(lang, showNotice) {
   var heroBtns = $$(".hr .btns .btn");
   if (heroBtns[0]) heroBtns[0].textContent = L.btnProj;
   if (heroBtns[1]) heroBtns[1].textContent = L.btnTalk;
+  if (heroBtns[2]) {
+    heroBtns[2].textContent = L.btnCv;
+    heroBtns[2].href = L.cv;
+  }
   var statDivs = $$(".hr .stats div");
   if (statDivs[0]) statDivs[0].querySelector("span").textContent = L.st1;
   if (statDivs[1]) {
     statDivs[1].querySelector("b").textContent = L.st2Val;
     statDivs[1].querySelector("span").textContent = L.st2;
   }
-  if (statDivs[2]) statDivs[2].querySelector("span").textContent = L.st3;
+  if (statDivs[2]) {
+    statDivs[2].querySelector("b").textContent = CERT.length;
+    statDivs[2].querySelector("span").textContent = L.st3;
+  }
   if ($(".portrait .badge")) $(".portrait .badge").innerHTML = L.badge;
 
   var hcs = $$(".hud .hc");
@@ -245,11 +252,11 @@ function applyLang(lang, showNotice) {
   }
 
   /* Contact */
-  if ($("#contact .chip")) $("#contact .chip").textContent = L.ctChip;
-  if ($("#contact h2")) $("#contact h2").textContent = L.ctH2;
-  if ($("#contact p")) $("#contact p").textContent = L.ctP;
+  if ($("#copy")) $(".ct .chip").textContent = L.ctChip;
+  if ($("#copy")) $(".ct h2").textContent = L.ctH2;
+  if ($("#copy")) $(".ct p").textContent = L.ctP;
   if ($("#copy")) $("#copy").textContent = L.copyBtn;
-  if ($("#contact .fm span")) $("#contact .fm span").textContent = L.footer;
+  if ($("#copy")) $(".ct .fm span").textContent = L.footer;
 
   if (showNotice) {
     toast(

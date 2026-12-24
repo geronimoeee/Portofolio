@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   var proyek = document.getElementById("projects");
-  if (!proyek) return;
+  if (!proyek || !window.portoPakai("unggulan")) return;
   var diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var G = "assets/img/projects/rocketprintz/";
 

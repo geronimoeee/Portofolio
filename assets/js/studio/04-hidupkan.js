@@ -153,7 +153,10 @@
         sertifikat = gambarBergilir(
           760,
           520,
-          [akar + "assets/img/certs/imphnen.webp"],
+          [
+            akar + "assets/img/certs/ccna-srwe.webp",
+            akar + "assets/img/certs/imphnen.webp",
+          ],
           "#ece9e0",
           false,
         );
@@ -238,7 +241,7 @@
       redup = new T.Color(0x12301a),
       toska = new T.Color(0x35e0d0);
     var ketuk = -1;
-    var api = function (tr) {
+    var api = function (tr, kamera) {
       var t = DIAM ? 3.2 : tr;
       var ganti = Math.floor(t / 2.8);
       if (laptop) laptop.pada(ganti);
@@ -270,7 +273,7 @@
         );
       kabelData(t, S.tahap);
       penyapu(tr, DIAM);
-      kertas(t);
+      kertas(t, kamera);
       not(t, Math.min(1, laju * 1.2));
       var lamaB = tr - bangun;
       var bk =

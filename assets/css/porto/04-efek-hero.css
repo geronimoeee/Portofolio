@@ -83,57 +83,6 @@ body.porto-di-foto .fx-trail {
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
 }
 
-/* teks raksasa di belakang foto */
-.porto-raksasa {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0.2;
-}
-/* di layar lebar teks hanya tampak di sekitar foto, supaya tidak menimpa paragraf */
-@media (min-width: 1001px) {
-  .porto-raksasa {
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent 12%,
-      #000 30%,
-      #000 58%,
-      transparent 67%
-    );
-    mask-image: linear-gradient(
-      90deg,
-      transparent 12%,
-      #000 30%,
-      #000 58%,
-      transparent 67%
-    );
-  }
-}
-.porto-rel {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-.porto-rel > div {
-  display: flex;
-  align-items: center;
-}
-.porto-rel span {
-  font: 400 clamp(90px, 13vw, 200px) / 1 var(--bb);
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--red);
-}
-.porto-rel i {
-  width: 0.35em;
-  height: 0.35em;
-  margin: 0 0.5em;
-  border-radius: 50%;
-  background: var(--red);
-  font-size: clamp(90px, 13vw, 200px);
-}
 .hero .stage {
   position: relative;
   z-index: 1;

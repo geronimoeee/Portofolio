@@ -19,7 +19,7 @@
 })();
 
 /* porto-animasi.js — animasi muncul untuk semua halaman. Dimuat paling akhir.
-   SAPU : judul dan kalimat besar, tiap baris dibuka di bawah blok aksen. Waktunya mengikuti
+   SAPU : hanya beberapa kalimat terbesar supaya tetap terasa istimewa, tiap baris dibuka di bawah blok aksen. Waktunya mengikuti
           landonorris.com: 0,6 detik, jeda antar baris 0,15 detik, mulai saat masuk 90% layar.
    NAIK : kartu, tombol, dan teks kecil naik sambil muncul, bergantian.
    Untuk menambah animasi ke elemen lain, cukup tambahkan pemilihnya ke salah satu daftar. */
@@ -38,9 +38,7 @@
     ".porto-hall-judul h2",
     ".porto-galeri-judul h2",
     ".porto-kaki h2",
-    "#contact .ct h2",
     ".porto-jalur h2",
-    ".porto-kolab h2",
     ".porto-juara h2",
     "#jalur .j-ponsel figcaption",
     "#jalur .j-sebar-item figcaption",
@@ -52,6 +50,8 @@
     "#hero .hl .pill",
     ".porto-terbaru",
     ".porto-hitung-awal",
+    ".porto-kolab h2",
+    "#contact .ct h2",
     ".porto-kolab-teks > *",
     ".porto-juara-teks > p",
     ".porto-juara-teks > a",

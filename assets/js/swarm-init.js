@@ -28,6 +28,8 @@
     auto: true,
     // Settle time after load+fonts before we snapshot the page.
     delayMs: 350,
+    // Batas lama intro. Lewat dari ini halaman asli langsung dibuka.
+    maxMs: 12000,
     // Wait for webfonts before capturing, otherwise headings get captured with
     // a fallback font and the rebuilt page renders in the wrong typeface.
     waitFonts: true,
@@ -257,6 +259,11 @@
       await loadEngine();
       markDone();
       patchHud();
+      setTimeout(function () {
+        try {
+          if (window[KEY] && window[KEY].app) window[KEY].stop(true);
+        } catch (_) {}
+      }, opts.maxMs);
       // Auto-start Tour: visitors get the smooth scroll-driven build
       // from the first paint instead of a static half-built page.
       // Cancelled by any real user scroll, so it never fights the wheel.

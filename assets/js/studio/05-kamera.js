@@ -190,7 +190,7 @@
           H,
         );
         cam.updateProjectionMatrix();
-        perbarui(t);
+        perbarui(t, cam);
         if (kom && S.bloomOn) kom.render();
         else r.render(scene, cam);
         /* terlalu lambat: bloom dimatikan permanen */

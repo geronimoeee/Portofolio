@@ -1,7 +1,7 @@
 /* porto-halaman.css — halaman on-web.html (gelap) dan on-mobile.html (putih) */
 
 html.j-web {
-  --dasar: #121211;
+  --dasar: #282c20;
   --tinta: #f6f6f2;
   --pudar: rgba(246, 246, 242, 0.62);
   --garis: rgba(246, 246, 242, 0.16);
@@ -282,8 +282,8 @@ html.j-mobile body {
   align-items: center;
   justify-content: center;
   gap: 26px;
-  min-height: 92vh;
-  padding: 90px 20px;
+  min-height: 72vh;
+  padding: 70px 20px;
   text-align: center;
 }
 #jalur .j-sapu {
@@ -301,6 +301,8 @@ html.j-mobile body {
 .j-raksasa {
   position: relative;
   height: 220vh;
+  /* angkanya mulai kecil di tengah layar: dinaikkan supaya tidak jauh dari kalimat di atasnya */
+  margin-top: -18vh;
 }
 .j-raksasa-tempel {
   position: sticky;
@@ -405,7 +407,7 @@ html.j-mobile body {
 .j-tabel {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 80px 5vw 120px;
+  padding: 80px 5vw 50px;
 }
 .j-baris-wadah {
   margin-top: 50px;
@@ -500,7 +502,7 @@ html.j-mobile body {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 90px 20px;
-  padding: 100px 5vw 160px;
+  padding: 100px 5vw 100px;
 }
 #jalur .j-sebar-item figcaption {
   margin-bottom: 10px;
@@ -713,6 +715,20 @@ html.j-mobile body {
   color: var(--tinta);
 }
 
+/* tablet tegak: gambar mengisi ruang di bawah judul */
+@media (min-width: 801px) and (max-width: 1100px) and (orientation: portrait) {
+  .j-web .j-hero-foto {
+    top: 30vh;
+    bottom: auto;
+    width: 96vw;
+  }
+  .j-mobile .j-hero-foto {
+    top: 31vh;
+    right: 6vw;
+    bottom: auto;
+    height: 60vh;
+  }
+}
 @media (max-width: 800px) {
   .j-hero {
     min-height: 720px;
@@ -770,8 +786,14 @@ html.j-mobile body {
     gap: 50px;
     padding: 80px 18px;
   }
+  .j-pernyataan {
+    min-height: 62vh;
+  }
   .j-raksasa {
     height: 160vh;
+  }
+  .j-raksasa span {
+    font-size: 9.6vw;
   }
   .j-raksasa b {
     font-size: 46vh;
@@ -792,7 +814,7 @@ html.j-mobile body {
     display: flex;
     flex-direction: column;
     gap: 40px;
-    padding: 60px 18px 90px;
+    padding: 60px 18px 50px;
   }
   .j-sebar-item.s1,
   .j-sebar-item.s3 {

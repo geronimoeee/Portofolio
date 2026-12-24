@@ -18,16 +18,117 @@
   }
 }
 
-/* ---------- 1. pesan ---------- */
-.porto-pesan {
+/* ---------- 1. pembuka: hero putih yang menyusut saat digulir ---------- */
+.porto-pembuka {
   position: relative;
-  height: 320vh;
+  height: 225vh;
+  height: 225svh;
 }
-.porto-pesan-tempel {
+.porto-pembuka-tempel {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100svh;
   overflow: clip;
+}
+html.porto-kepala-baru .porto-pembuka #hero.hero {
+  --tx: #1d2015;
+  --mu: #555949;
+  --line: rgba(40, 44, 32, 0.16);
+  --line2: rgba(40, 44, 32, 0.32);
+  z-index: 2;
+  height: 100%;
+  min-height: 0;
+  background: #f4f4ed;
+  color: var(--tx);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+#hero .d strong,
+#hero .btn:not(.r) {
+  color: var(--tx);
+}
+#hero .btn:hover {
+  border-color: var(--tx);
+}
+#hero .stats div {
+  background: rgba(255, 255, 255, 0.72);
+}
+#hero .pill b {
+  color: #7f9400;
+}
+#hero .badge {
+  color: #f4f4ed;
+}
+#hero .hl,
+#hero .hr,
+#hero .badge,
+#hero .porto-ttd,
+#hero .rough-annotation,
+#hero .porto-terbaru {
+  opacity: var(--isi, 1);
+}
+#hero.porto-menyusut a {
+  visibility: hidden;
+}
+.porto-pembuka-redup {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: #282c20;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 1000px) {
+  html.porto-kepala-baru .porto-pembuka #hero.hero {
+    display: block;
+    padding: 0;
+  }
+  #hero .stage {
+    position: static;
+    display: block;
+    height: 100%;
+    margin: 0;
+  }
+  #hero .portrait {
+    position: absolute;
+    --tinggi: min(90svh, 190vw);
+    /* bukan translate: porto-foto.js memakainya untuk efek miring di HP */
+    left: calc(50% - var(--tinggi) * 0.36);
+    bottom: 0;
+    width: calc(var(--tinggi) * 0.8);
+    height: var(--tinggi);
+    max-width: none;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+  #hero .hl {
+    position: absolute;
+    left: 16px;
+    bottom: 20px;
+    z-index: 3;
+    padding: 0;
+  }
+  #hero .hl .pill {
+    margin: 0;
+    background: rgba(244, 244, 237, 0.86);
+  }
+  #hero .hl .name {
+    margin-bottom: 12px;
+  }
+  #hero .portrait .porto-ttd {
+    right: 25%;
+    width: 38%;
+  }
+  #hero .portrait .badge,
+  #hero .porto-terbaru {
+    display: none;
+  }
+}
+.porto-hero-bawah .hr {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 70px 18px 50px;
 }
 .porto-pesan-kepala {
   position: absolute;
@@ -68,7 +169,7 @@
     400 clamp(52px, 9.4vw, 160px) / 1 "Instrument Serif",
     Georgia,
     serif;
-  color: var(--red);
+  color: var(--red-d);
 }
 .porto-pesan-baris.kedua {
   top: calc(50% + 8px);
@@ -76,57 +177,10 @@
     800 clamp(40px, 7.2vw, 122px) / 1 "Plus Jakarta Sans",
     sans-serif;
   letter-spacing: -0.03em;
-  color: #f4f4ed;
+  color: #dde1d2;
 }
-.porto-pesan-foto {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  margin: 0;
-  overflow: hidden;
-  background: #fff;
-  clip-path: inset(14px round 22px);
-  will-change: clip-path;
-}
-.porto-pesan-foto .porto-garis-kanvas {
-  z-index: 0;
-}
-.porto-pesan-foto img {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  z-index: 1;
-  display: block;
-  max-width: none;
-  object-fit: cover;
-  object-position: center bottom;
-  transform-origin: 50% 0;
-}
-.porto-pesan-nama {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 11vh;
-  z-index: 0;
-  text-align: center;
-  white-space: nowrap;
-  text-transform: uppercase;
-  font:
-    800 clamp(40px, 10vw, 170px) / 0.95 "Plus Jakarta Sans",
-    sans-serif;
-  letter-spacing: -0.045em;
-  color: #1d2015;
-}
-.porto-pesan-nama em {
-  font:
-    400 1.1em "Instrument Serif",
-    Georgia,
-    serif;
-}
-/* teks pembuka baru terlihat setelah kartunya menyusut */
-.porto-pesan-kepala,
-.porto-pesan-baris {
-  opacity: var(--teks, 0);
+.porto-pesan-kepala {
+  opacity: 0;
 }
 .porto-pesan-ttd {
   position: absolute;
@@ -170,7 +224,7 @@
   display: block;
   white-space: nowrap;
   font:
-    600 clamp(38px, 5vw, 80px) / 0.9 "Caveat",
+    600 clamp(32px, 3.7vw, 60px) / 0.9 "Caveat",
     cursive;
   font-style: normal;
   color: var(--red);
@@ -192,6 +246,25 @@
 .j-kisi > div.muncul .porto-coret-angka,
 .porto-coret-angka.muncul {
   clip-path: inset(-40% -15% -40% -10%);
+}
+/* catatan duduk di samping angkanya, tidak menimpa */
+.j-kisi > div:has(> .porto-coret-angka) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.j-kisi > div:has(> .porto-coret-angka) p {
+  grid-column: 1 / -1;
+}
+.j-kisi .porto-coret-angka {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  align-self: center;
+  justify-self: start;
+  margin-left: 14px;
+}
+.j-kisi .porto-coret-angka i {
+  font-size: clamp(28px, 2.7vw, 46px);
 }
 .porto-coret-angka.besar {
   left: 54%;
@@ -284,9 +357,28 @@
 .porto-jalur .simpul.hidup text {
   opacity: 1;
 }
+@media (max-width: 1000px) {
+  .porto-jalur-tempel {
+    top: 14svh;
+    height: 72svh;
+    padding: 0 18px;
+  }
+}
 @media (max-width: 800px) {
+  .j-kisi .porto-coret-angka {
+    margin-left: 8px;
+  }
+  .porto-coret-angka.besar {
+    left: 42%;
+    top: 11%;
+  }
+  .porto-hero-bawah {
+    position: relative;
+    z-index: 1;
+    margin-top: -14svh;
+  }
   .porto-jalur .nama {
-    font-size: 54px;
+    font-size: 46px;
   }
   .porto-jalur .ket {
     display: none;
@@ -503,17 +595,11 @@ html body .j-btn.j-btn.porto-sorot {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .porto-pesan,
   .porto-jalur {
     height: 100vh;
   }
-  .porto-pesan-kepala,
-  .porto-pesan-baris {
-    opacity: 1;
-  }
-  .porto-pesan-ttd path {
-    stroke-dashoffset: 0;
-    opacity: 1;
+  .porto-pembuka {
+    height: auto;
   }
   .porto-coret-angka {
     clip-path: none;
@@ -525,8 +611,7 @@ html body .j-btn.j-btn.porto-sorot {
 }
 
 /* kanvas 3D yang belum diukur berukuran 450px: di ponsel melebarkan halaman ke samping */
-main canvas,
-.porto-latar canvas {
+main canvas {
   max-width: 100%;
 }
 /* efek kabur di belakang elemen sangat berat saat digulir di ponsel */

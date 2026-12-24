@@ -1,6 +1,6 @@
 /* porto-lando2.js — tahap kedua efek ala landonorris.com:
    1) menu selayar penuh  2) footer panel melengkung  3) hall of fame  4) kata tulisan tangan raksasa
-   5) kartu menumpuk seperti kipas  6) kalimat besar di tengah  (7: batas melengkung ada di CSS)
+   5) kartu menumpuk seperti kipas  6) kalimat besar di tengah
 
    Untuk membatalkan semuanya: hapus baris porto-lando2.js dan folder assets/css/lando2 di index.html. */
 (function () {
@@ -204,7 +204,8 @@
       dinding.appendChild(a);
     });
     hall.appendChild(dinding);
-    sertif.parentNode.insertBefore(hall, sertif);
+    if (window.portoPakai("hall"))
+      sertif.parentNode.insertBefore(hall, sertif);
     amati(dinding);
 
     /* ---------- 5. kartu menumpuk seperti kipas ---------- */
@@ -272,7 +273,8 @@
       if (e.target === tumpuk) sorot(-1);
     });
     kipas.appendChild(tumpuk);
-    kontak.parentNode.insertBefore(kipas, kontak);
+    if (window.portoPakai("kipas"))
+      kontak.parentNode.insertBefore(kipas, kontak);
     amati(tumpuk);
   }
 
@@ -305,7 +307,11 @@
     if (!s)
       return pindah(akar + "index.html" + (id === "hero" ? "" : "#" + id));
     if (window.portoLenis)
-      window.portoLenis.scrollTo(s, { offset: id === "hero" ? 0 : -60 });
+      window.portoLenis.scrollTo(id === "hero" ? 0 : s, {
+        offset: id === "hero" ? 0 : -60,
+      });
+    else if (id === "hero")
+      window.scrollTo({ top: 0, behavior: diam ? "auto" : "smooth" });
     else s.scrollIntoView({ behavior: diam ? "auto" : "smooth" });
   }
   function pindah(href) {
@@ -324,8 +330,29 @@
     });
     kiri.appendChild(t);
   });
-  var surel = dua(buat("a", "porto-kaki-surel"), "Email", "Email");
-  surel.href = "mailto:" + window.EMAIL;
+  var surel = dua(
+    buat("button", "porto-kaki-surel"),
+    "Copy email",
+    "Salin email",
+  );
+  surel.type = "button";
+  surel.title = window.EMAIL;
+  surel.addEventListener("click", function () {
+    function surat() {
+      location.href = "mailto:" + window.EMAIL;
+    }
+    if (!navigator.clipboard) return surat();
+    navigator.clipboard.writeText(window.EMAIL).then(function () {
+      var id = window.curLang === "id";
+      surel.textContent = id ? "Tersalin!" : "Copied!";
+      gulung();
+      setTimeout(function () {
+        surel.textContent =
+          window.curLang === "id" ? "Salin email" : "Copy email";
+        gulung();
+      }, 1800);
+    }, surat);
+  });
   kiri.appendChild(surel);
   var kanan = buat("div", "porto-kaki-kolom kanan");
   kanan.appendChild(dua(buat("p"), "Projects", "Proyek"));
@@ -337,6 +364,7 @@
   });
   var sosmed = buat("div", "porto-sosmed");
   [
+    ["github", "GitHub", "https://github.com/geronimoeee"],
     ["instagram", "Instagram", "https://www.instagram.com/pmbyungs"],
     ["tiktok", "TikTok", "https://www.tiktok.com/@pmbyungs"],
     ["facebook", "Facebook", "https://www.facebook.com/pmbyngzx"],
@@ -524,11 +552,12 @@
         window.portoTirai(t.textContent.toUpperCase(), function () {
           tutup();
           if (window.portoLenis)
-            window.portoLenis.scrollTo(s, {
+            window.portoLenis.scrollTo(b[0] === "hero" ? 0 : s, {
               offset: b[0] === "hero" ? 0 : -60,
               immediate: true,
               force: true,
             });
+          else if (b[0] === "hero") window.scrollTo(0, 0);
           else s.scrollIntoView();
           dispatchEvent(new Event("scroll"));
         });
@@ -585,6 +614,7 @@
     kontakMenu.appendChild(salin);
     var baris = buat("div");
     [
+      ["GitHub", "https://github.com/geronimoeee"],
       ["TikTok", "https://www.tiktok.com/@pmbyungs"],
       ["Instagram", "https://www.instagram.com/pmbyungs"],
       ["Facebook", "https://www.facebook.com/pmbyngzx"],
