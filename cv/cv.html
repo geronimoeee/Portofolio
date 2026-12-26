@@ -114,28 +114,28 @@
         '<a href="https://github.com/geronimoeee">github.com/geronimoeee</a></div></header>' +
         "<h2>" + t("Profile", "Profil") + "</h2><p>" +
         t(
-          "Informatics Engineering student who builds web and mobile applications, from interface design to databases. Works mainly with React Native, Expo, TypeScript, and Firebase, and also builds native Android apps in Java and web systems in PHP and MySQL. Open to work.",
-          "Mahasiswa Teknik Informatika yang membangun aplikasi web dan mobile, dari desain antarmuka hingga database. Terutama memakai React Native, Expo, TypeScript, dan Firebase, serta membangun aplikasi Android native dengan Java dan sistem web dengan PHP dan MySQL. Siap bekerja.",
+          "7th-semester Informatics Engineering student at Universitas Pamulang. During my internship I built the production system for Rocket Printz, a print shop in Tangerang, and wrote a journal article about it. I mostly work with React Native, TypeScript, and Firebase. Open to web or mobile developer roles.",
+          "Mahasiswa semester 7 Teknik Informatika, Universitas Pamulang. Saat kerja praktik saya membuat sistem produksi untuk Rocket Printz, usaha percetakan di Tangerang, lalu menulisnya menjadi artikel jurnal. Paling sering memakai React Native, TypeScript, dan Firebase. Terbuka untuk posisi developer web atau mobile.",
         ) +
         "</p><h2>" + t("Experience", "Pengalaman") + "</h2>" +
         kerja(
           t("Developer Intern (Kerja Praktik), Rocket Printz", "Developer Magang (Kerja Praktik), Rocket Printz"),
-          "2026",
+          t("Sep – Oct 2026", "Sep – Okt 2026"),
           '<a href="https://rocketprintz.my.id/">rocketprintz.my.id</a> · Expo, React Native, TypeScript, Firebase',
           t(
             [
-              "Built RocketPrintz, a production management and raw material inventory system that replaces manual record keeping, as the solo full stack developer.",
-              "Covered order management, production planning, stock levels with minimum stock, and printable Work Orders.",
-              "Set up role-based access for admins, supervisors, and operators, with changes shown to every role in real time.",
-              "Shipped the web and Android versions from a single codebase.",
-              'Published the results as first author, with Syahwal Taufik Hidayat and Wasis Haryono, in <a href="https://ejournal.mediaantartika.id/index.php/jka/article/view/1608">Jurnal Komputer Antartika, Vol.&nbsp;4 No.&nbsp;4 (2026), pp. 212–223</a>.',
+              "Rocket Printz kept its orders, schedules, and stock in chats, notebooks, and spreadsheets. I built one app to replace them, as the only developer.",
+              "Admins enter orders and schedules, and operators tap start and finish. Admins and supervisors see the status change right away.",
+              "Access is enforced in the database too, with Firestore Security Rules that passed 27 access tests. All 42 functional test scenarios passed.",
+              "Five users at Rocket Printz tried the app and rated it 88% in the acceptance test.",
+              "First author of the article about this system, with Syahwal Taufik Hidayat and Wasis Haryono: <a href='https://ejournal.mediaantartika.id/index.php/jka/article/view/1608'>Jurnal Komputer Antartika, Vol.&nbsp;4 No.&nbsp;4 (2026), pp. 212–223</a>.",
             ],
             [
-              "Membangun RocketPrintz, sistem manajemen produksi dan persediaan bahan baku yang menggantikan pencatatan manual, sebagai satu-satunya pengembang full stack.",
-              "Mencakup manajemen order, planning produksi, stok beserta stok minimum, dan Work Order yang bisa dicetak.",
-              "Mengatur akses berbasis peran untuk admin, supervisor, dan operator, dengan perubahan data yang tampil real-time.",
-              "Merilis versi web dan Android dari satu basis kode.",
-              'Menerbitkan hasilnya sebagai penulis pertama, bersama Syahwal Taufik Hidayat dan Wasis Haryono, di <a href="https://ejournal.mediaantartika.id/index.php/jka/article/view/1608">Jurnal Komputer Antartika, Vol.&nbsp;4 No.&nbsp;4 (2026), hlm. 212–223</a>.',
+              "Rocket Printz mencatat pesanan, jadwal, dan stok lewat chat, buku catatan, dan spreadsheet. Saya membuat satu aplikasi untuk menggantikannya, dan seluruh kodenya saya kerjakan sendiri.",
+              "Admin memasukkan order dan jadwal, operator menekan mulai dan selesai. Admin dan supervisor langsung melihat perubahan statusnya.",
+              "Hak akses juga dijaga di database dengan Firestore Security Rules, lolos 27 uji akses. Seluruh 42 skenario uji fungsi berhasil.",
+              "Lima pengguna di Rocket Printz mencoba aplikasinya dan memberi nilai 88% pada uji penerimaan.",
+              "Penulis pertama artikel tentang sistem ini, bersama Syahwal Taufik Hidayat dan Wasis Haryono: <a href='https://ejournal.mediaantartika.id/index.php/jka/article/view/1608'>Jurnal Komputer Antartika, Vol.&nbsp;4 No.&nbsp;4 (2026), hlm. 212–223</a>.",
             ],
           ),
         ) +
@@ -147,47 +147,52 @@
             ' · Expo, TypeScript, Firebase, Midtrans · <a href="https://github.com/geronimoeee/warkop-konco">github.com/geronimoeee/warkop-konco</a>',
           t(
             [
-              "One app for customers and shop staff: custom drink builder, live order tracking, loyalty points, staff attendance, and sales reports.",
-              "Prices are recalculated by a server function before an order is saved, and Firestore security rules limit what each role can read and change.",
+              "Customers mix their own drinks and track their orders. Staff use the same app for attendance and sales reports.",
+              "The server recalculates every price before saving an order, so the total cannot be changed from the app.",
             ],
             [
-              "Satu aplikasi untuk pembeli dan staf: racik minuman sendiri, lacak pesanan, poin belanja, absensi staf, dan laporan penjualan.",
-              "Harga dihitung ulang oleh fungsi server sebelum pesanan disimpan, dan aturan keamanan Firestore membatasi data yang bisa dibaca dan diubah tiap peran.",
+              "Pembeli bisa meracik minuman sendiri dan melacak pesanannya. Staf memakai aplikasi yang sama untuk absensi dan laporan penjualan.",
+              "Server menghitung ulang harga sebelum pesanan disimpan, jadi totalnya tidak bisa diubah dari aplikasi.",
             ],
           ),
         ) +
         kerja(
           "Kurasi",
           "2026",
-          t("Android collection manager", "Aplikasi Android pengelola koleksi") +
+          t("Android app for collectors", "Aplikasi Android untuk kolektor") +
             ' · Java, SQLite, ZXing · <a href="https://github.com/geronimoeee/kurasi">github.com/geronimoeee/kurasi</a>',
           t(
             [
-              "Turns collection items into cards with a rarity tier, with printable QR labels, loan tracking, and spending statistics.",
-              "Works without a server: 10 related SQLite tables with schema migrations, plus unit tests for the rarity rules.",
+              "Each item becomes a card with a rarity tier and a QR label that can be printed. It also records who borrowed what.",
+              "Runs without a server. The data sits in 23 SQLite tables on the phone.",
             ],
             [
-              "Mengubah barang koleksi menjadi kartu dengan tingkat kelangkaan, dilengkapi label QR yang bisa dicetak, pencatatan peminjaman, dan statistik pengeluaran.",
-              "Berjalan tanpa server: 10 tabel SQLite yang saling terhubung dengan migrasi skema, serta unit test untuk aturan kelangkaan.",
+              "Setiap barang menjadi kartu dengan tingkat kelangkaan dan label QR yang bisa dicetak. Barang yang sedang dipinjam orang juga tercatat.",
+              "Berjalan tanpa server. Datanya disimpan di HP dalam 23 tabel SQLite.",
             ],
           ),
         ) +
         kerja(
           "Pilih VGA",
           "2026",
-          t("Decision support system", "Sistem pendukung keputusan") +
+          t("Graphics card recommender", "Sistem rekomendasi kartu grafis") +
             ' · PHP, MySQL, JavaScript · <a href="https://github.com/geronimoeee/Spk-Vga">github.com/geronimoeee/Spk-Vga</a>',
           t(
-            ["Recommends a graphics card from four answers and shows the reasoning, using a C4.5 decision tree written in plain PHP."],
-            ["Merekomendasikan kartu grafis dari empat jawaban beserta alasannya, memakai decision tree C4.5 yang ditulis dengan PHP murni."],
+            [
+              "Asks four questions, then suggests a graphics card and shows why. I wrote the C4.5 decision tree in plain PHP.",
+            ],
+            [
+              "Mengajukan empat pertanyaan, lalu menyarankan kartu grafis beserta alasannya. Decision tree C4.5-nya saya tulis dengan PHP murni.",
+            ],
           ),
         ) +
         "<h2>" + t("Skills", "Keahlian") + "</h2><dl><dt>" +
-        t("Core", "Utama") + "</dt><dd>React Native, Expo, TypeScript, Firebase, PHP, MySQL</dd><dt>" +
-        t("Proficient", "Mahir") + "</dt><dd>Java, SQLite, JavaScript, Tailwind CSS, Python, Streamlit, Git &amp; GitHub, Postman, Figma</dd><dt>" +
-        t("Familiar", "Dasar") + "</dt><dd>Laravel, Flutter, React, Next.js, Node.js, PostgreSQL, Docker</dd></dl>" +
+        t("Languages", "Bahasa") + "</dt><dd>TypeScript, JavaScript, PHP, Java, Python</dd><dt>" +
+        t("Frameworks", "Framework") + "</dt><dd>React Native, Expo, Tailwind CSS, Streamlit</dd><dt>" +
+        t("Databases", "Database") + "</dt><dd>Firebase (Firestore), MySQL, SQLite</dd><dt>" +
+        t("Tools", "Alat") + "</dt><dd>Git &amp; GitHub, Postman, Figma</dd></dl>" +
         "<h2>" + t("Education", "Pendidikan") + "</h2><article><h3>Universitas Pamulang<span>" +
-        t("6th semester, 2026", "Semester 6, 2026") + '</span></h3><p class="ket">' +
+        t("7th semester, 2026", "Semester 7, 2026") + '</span></h3><p class="ket">' +
         t("Bachelor's degree (S1) in Informatics Engineering", "S1 Teknik Informatika") + "</p></article>" +
         "<h2>" + t("Certificates", "Sertifikat") + "</h2>" +
         "<article><h3>CCNA: Switching, Routing, and Wireless Essentials (v7)<span>2026</span></h3>" +
