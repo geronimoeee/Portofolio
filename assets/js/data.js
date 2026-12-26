@@ -355,7 +355,7 @@ var I18N = {
     tl2Title: "Developer Intern (Kerja Praktik)",
     tl2Org: "Rocket Printz",
     tl2Desc:
-      "Built RocketPrintz, a production management and raw material inventory system with order management, production planning, and role-based access for admins, supervisors, and operators.",
+      "Built RocketPrintz, a production management and raw material inventory system with order management, production planning, and role-based access for admins, supervisors, and operators. The work was published in Jurnal Komputer Antartika, Vol. 4 No. 4 (2026).",
     skChip: "TECH STACK",
     skH2: "Skills & technology",
     skDesc:
@@ -443,7 +443,7 @@ var I18N = {
     tl2Title: "Developer Magang (Kerja Praktik)",
     tl2Org: "Rocket Printz",
     tl2Desc:
-      "Membangun RocketPrintz, sistem manajemen produksi dan persediaan bahan baku dengan manajemen order, planning produksi, dan akses berbasis peran untuk admin, supervisor, dan operator.",
+      "Membangun RocketPrintz, sistem manajemen produksi dan persediaan bahan baku dengan manajemen order, planning produksi, dan akses berbasis peran untuk admin, supervisor, dan operator. Hasilnya terbit di Jurnal Komputer Antartika, Vol. 4 No. 4 (2026).",
     skChip: "TEKNOLOGI",
     skH2: "Keahlian & Teknologi",
     skDesc:
