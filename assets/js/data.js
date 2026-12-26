@@ -344,7 +344,7 @@ var I18N = {
     m4V: "● Open to Work",
     quote: "“I learn by building things that real people use.”",
     abSub2: "// EDUCATION & EXPERIENCE",
-    tl1Yr: "7TH SEMESTER · 2026",
+    tl1Yr: "7TH SEMESTER · 2027",
     tl1Tag: "BACHELOR'S DEGREE",
     tl1Title: "Informatics Engineering (S1)",
     tl1Org: "Universitas Pamulang, South Tangerang",
@@ -432,7 +432,7 @@ var I18N = {
     quote:
       "“Saya belajar dengan membangun hal yang benar-benar dipakai orang.”",
     abSub2: "// PENDIDIKAN & PENGALAMAN",
-    tl1Yr: "SEMESTER 7 · 2026",
+    tl1Yr: "SEMESTER 7 · 2027",
     tl1Tag: "SARJANA (S1)",
     tl1Title: "Teknik Informatika (S1)",
     tl1Org: "Universitas Pamulang, Tangerang Selatan",

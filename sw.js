@@ -1,6 +1,6 @@
 /* sw.js — network first: visitors always get the newest deploy while online,
    and the last copy they saw when offline. */
-const CACHE = "porto-v71";
+const CACHE = "porto-v72";
 const CORE = [
   "./",
   "index.html",
