@@ -183,7 +183,6 @@ function applyLang(lang, showNotice) {
   /* About */
   if ($("#about .sh .chip")) $("#about .sh .chip").textContent = L.abChip;
   if ($("#about .sh h2")) $("#about .sh h2").textContent = L.abH2;
-  if ($("#about .sh p")) $("#about .sh p").textContent = L.abDesc;
   if ($(".ab-bio .ab-sub")) $(".ab-bio .ab-sub").textContent = L.abSub1;
   if ($(".ab-bio h3")) $(".ab-bio h3").textContent = L.abH3;
   var abPs = $$(".ab-bio > p");

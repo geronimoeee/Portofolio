@@ -307,7 +307,7 @@ var I18N = {
     script: "Hello, I'm",
     pill: "WEB & MOBILE DEVELOPER ",
     heroD:
-      "I build <strong>fast, clean web and mobile apps,</strong> from interface design to APIs and databases, for small businesses and product teams.",
+      "I built <strong>a production system for a print shop, a coffee ordering app, and a collection catalog.</strong> Mostly with React Native, TypeScript, and Firebase.",
     btnProj: "VIEW PROJECTS →",
     btnTalk: "LET'S TALK",
     btnCv: "DOWNLOAD CV ↓",
@@ -328,10 +328,8 @@ var I18N = {
     hc3P: "Growing my stack with Laravel, Flutter, and Docker, one project at a time.",
     abChip: "PROFILE",
     abH2: "Background & journey",
-    abDesc:
-      "A closer look at who I am, what I build, and my academic & internship background.",
     abSub1: "// WHO I AM",
-    abH3: "Informatics Engineering student building clean, usable applications.",
+    abH3: "Studying informatics, building apps people actually use.",
     abP1: "I'm <strong>Kaka Anditya Pambayung</strong>, a web and mobile developer based in South Tangerang, Indonesia. I'm a <strong>7th-semester Informatics Engineering student</strong> at <strong>Universitas Pamulang</strong>, where I build real world applications alongside my studies.",
     abP2: "My latest project is Warkop Konco, a coffee ordering app for customers and staff, built with Expo, TypeScript, and Firebase. Before that, I built Kurasi, an Android app that turns personal collections into collectible cards, and a production and inventory management system for Rocket Printz, a print shop. I also built Pilih VGA, a PHP and MySQL system that recommends a graphics card with a decision tree.",
     m1L: "UNIVERSITY",
@@ -394,7 +392,7 @@ var I18N = {
     script: "Halo, Saya",
     pill: "PENGEMBANG WEB & MOBILE ",
     heroD:
-      "Saya membangun <strong>aplikasi web & mobile yang cepat dan rapi,</strong> mulai dari desain antarmuka hingga API dan database, untuk bisnis maupun tim produk.",
+      "Saya membuat <strong>sistem produksi untuk percetakan, aplikasi pesan kopi, dan aplikasi katalog koleksi.</strong> Biasanya pakai React Native, TypeScript, dan Firebase.",
     btnProj: "LIHAT PROYEK →",
     btnTalk: "DISKUSI YUK",
     btnCv: "UNDUH CV ↓",
@@ -415,10 +413,8 @@ var I18N = {
     hc3P: "Mengembangkan keahlian dengan Laravel, Flutter, dan Docker, satu project demi satu project.",
     abChip: "PROFIL",
     abH2: "Latar Belakang & Perjalanan",
-    abDesc:
-      "Mengenal lebih dekat siapa saya, apa yang saya bangun, serta latar belakang akademik & pengalaman magang saya.",
     abSub1: "// TENTANG SAYA",
-    abH3: "Mahasiswa Teknik Informatika yang membangun aplikasi rapi dan fungsional.",
+    abH3: "Kuliah Informatika, sambil bikin aplikasi yang benar-benar dipakai.",
     abP1: "Saya <strong>Kaka Anditya Pambayung</strong>, pengembang web dan mobile yang berdomisili di Tangerang Selatan, Indonesia. Saya <strong>mahasiswa semester 7 Teknik Informatika</strong> di <strong>Universitas Pamulang</strong>, tempat saya membangun aplikasi nyata di sela perkuliahan.",
     abP2: "Project terbaru saya adalah Warkop Konco, aplikasi pesan kopi untuk pembeli dan staf, dibangun dengan Expo, TypeScript, dan Firebase. Sebelumnya saya membangun Kurasi, aplikasi Android yang mengubah koleksi pribadi menjadi kartu koleksi, dan sistem manajemen produksi dan persediaan untuk percetakan Rocket Printz. Saya juga membangun Pilih VGA, sistem PHP dan MySQL yang merekomendasikan kartu grafis dengan decision tree.",
     m1L: "UNIVERSITAS",
