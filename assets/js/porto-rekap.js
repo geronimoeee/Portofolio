@@ -168,6 +168,7 @@
   var JENIS = {
     web: ["Web app", "Aplikasi web"],
     mobile: ["Mobile app", "Aplikasi mobile"],
+    game: ["Game", "Game"],
     data: ["Data &amp; AI", "Data &amp; AI"],
   };
   /* ---------- 4. kontak cukup satu tempat: footer. Bagian lamanya tinggal berisi printer struk ---------- */

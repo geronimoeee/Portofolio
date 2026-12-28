@@ -1,0 +1,573 @@
+/* porto-roblox.css — bagian interaktif Our Memory (porto-roblox.js), dipakai
+   on-roblox.html dan projects/our-memory.html */
+
+.r-suasana,
+.r-mancing,
+.r-joran,
+.r-telepon {
+  --r-tinta: #f6f6f2;
+  --r-pudar: rgba(246, 246, 242, 0.68);
+  --r-garis: rgba(246, 246, 242, 0.18);
+  color: var(--r-tinta);
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+.r-judul {
+  margin: 0;
+  font:
+    800 clamp(34px, 5.4vw, 82px) / 0.98 "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.r-judul em {
+  display: block;
+  font:
+    400 1.1em / 0.98 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+  color: var(--red);
+}
+
+/* ---------- pembuka ---------- */
+.r-pembuka {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.r-pembuka.tampil {
+  opacity: 1;
+}
+
+/* ---------- layar video ---------- */
+.r-layar {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0c0e08;
+}
+.r-layar video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.r-jeda {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(12, 14, 8, 0.62);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.r-jeda:hover {
+  background: rgba(12, 14, 8, 0.9);
+}
+.r-jeda i {
+  width: 12px;
+  height: 14px;
+  border: solid #f6f6f2;
+  border-width: 0 4px;
+}
+.r-jeda.main i {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border: solid transparent;
+  border-width: 8px 0 8px 13px;
+  border-left-color: #f6f6f2;
+}
+.r-ket {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: rgba(12, 14, 8, 0.62);
+  color: #f6f6f2;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.r-suasana button:focus-visible,
+.r-babak button:focus-visible,
+.r-joran-rak button:focus-visible,
+.r-jeda:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* ---------- delapan suasana ---------- */
+.r-suasana {
+  position: relative;
+  height: 520vh;
+}
+.r-suasana-tempel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.r-suasana-foto {
+  position: absolute;
+  inset: 0;
+}
+.r-suasana-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+}
+/* tepi atas dan bawah melebur ke warna halaman, bagian bawah digelapkan untuk teks */
+.r-suasana-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, #282c20, transparent 14%),
+    linear-gradient(
+      to top,
+      #282c20,
+      rgba(20, 23, 14, 0.78) 16%,
+      rgba(20, 23, 14, 0.36) 38%,
+      transparent 58%
+    );
+}
+.r-suasana-isi {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 5vw 5vh;
+}
+.r-suasana .r-judul {
+  position: absolute;
+  top: 13vh;
+  left: 5vw;
+  font-size: clamp(30px, 3.6vw, 56px);
+  text-shadow: 0 2px 26px rgba(12, 14, 8, 0.55);
+}
+.r-suasana .r-judul em {
+  color: #fff;
+}
+.r-suasana-bawah {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.r-suasana-nama {
+  font-size: clamp(52px, 11vw, 190px);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.r-suasana-jam {
+  color: var(--red);
+  font:
+    400 clamp(44px, 7vw, 120px) / 0.86 "Instrument Serif",
+    Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+.r-suasana-pilih {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  margin-top: 3.4vh;
+}
+.r-suasana-pilih button {
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--r-pudar);
+  font:
+    700 13px "Plus Jakarta Sans",
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.r-suasana-pilih i {
+  display: block;
+  height: 3px;
+  margin-bottom: 10px;
+  background: rgba(246, 246, 242, 0.32);
+  transition: background-color 0.25s;
+}
+.r-suasana-pilih button:hover,
+.r-suasana-pilih .ini {
+  color: #fff;
+}
+.r-suasana-pilih .ini i {
+  background: var(--red);
+}
+
+/* ---------- bagian di halaman on-roblox ---------- */
+.r-blok {
+  padding: 13vh 5vw 0;
+}
+.r-blok-kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 60px;
+  margin-bottom: 5vh;
+}
+.r-blok-kepala p {
+  max-width: 25em;
+  color: rgba(246, 246, 242, 0.72);
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.55;
+}
+
+/* ---------- memancing ---------- */
+.r-mancing .r-layar {
+  aspect-ratio: 1600 / 720;
+}
+.r-mancing .r-ket {
+  top: 14px;
+  bottom: auto;
+}
+.r-babak {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.r-babak button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.r-babak i {
+  display: block;
+  height: 4px;
+  background: var(--r-garis);
+  overflow: hidden;
+}
+.r-babak u {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.r-babak strong {
+  display: block;
+  margin: 16px 0 6px;
+  font-size: clamp(22px, 2.1vw, 34px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+.r-babak span {
+  display: block;
+  color: var(--r-pudar);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.r-babak .ini strong,
+.r-babak button:hover strong {
+  color: var(--red);
+}
+
+/* ---------- skin joran ---------- */
+.r-joran {
+  --w: #b08aff;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    "info panggung"
+    "rak rak";
+  gap: 26px 4vw;
+  align-items: center;
+}
+.r-joran-panggung {
+  position: relative;
+  grid-area: panggung;
+}
+.r-joran-panggung .r-layar {
+  aspect-ratio: 1000 / 720;
+}
+/* cahaya warna skin di sekeliling layar */
+.r-joran-cahaya {
+  position: absolute;
+  inset: -16% -12%;
+  background: radial-gradient(closest-side, var(--w), transparent);
+  opacity: 0.26;
+  pointer-events: none;
+}
+.r-joran-info {
+  grid-area: info;
+  min-width: 0;
+}
+.r-joran-info p {
+  margin: 0;
+}
+#jalur .r-joran-tingkat,
+.r-joran .r-joran-tingkat {
+  color: var(--w);
+  font-size: 17px;
+  font-weight: 800;
+}
+.r-joran .r-joran-nama {
+  margin: 8px 0 18px;
+  color: var(--r-tinta);
+  font:
+    800 clamp(44px, 6.6vw, 112px) / 0.9 "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+.r-joran .r-joran-arti {
+  max-width: 24em;
+  min-height: 3em;
+  color: var(--r-pudar);
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.5;
+}
+#jalur .r-joran-harga,
+.r-joran .r-joran-harga {
+  margin-top: 18px;
+  color: var(--r-pudar);
+  font-size: 15px;
+}
+.r-joran-harga b {
+  display: block;
+  color: var(--r-tinta);
+  font:
+    400 clamp(34px, 3.4vw, 56px) / 1.1 "Instrument Serif",
+    Georgia,
+    serif;
+}
+.r-joran-info.ganti > * {
+  animation: r-masuk 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.r-joran-info.ganti > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+.r-joran-info.ganti > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+.r-joran-info.ganti > :nth-child(4) {
+  animation-delay: 0.15s;
+}
+@keyframes r-masuk {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+.r-joran-rak {
+  position: relative;
+  grid-area: rak;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 10px;
+}
+.r-joran-rak button {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: #0c0e08;
+  cursor: pointer;
+}
+.r-joran-rak img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  transition:
+    opacity 0.3s,
+    scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.r-joran-rak button:hover img,
+.r-joran-rak .ini img {
+  opacity: 1;
+  scale: 1.08;
+}
+.r-joran-rak .ini::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--w);
+  border-radius: inherit;
+}
+
+/* ---------- bilik telepon ---------- */
+.r-telepon {
+  padding: 0 5vw;
+}
+.r-telepon .r-layar {
+  aspect-ratio: 1600 / 720;
+}
+
+/* ---------- di dalam studi kasus: kolomnya lebih sempit ---------- */
+.dm [data-roblox] {
+  margin-top: 18px;
+}
+.dm .r-babak {
+  gap: 16px;
+}
+.dm .r-babak strong {
+  font-size: 20px;
+}
+.dm .r-babak span {
+  font-size: 14px;
+}
+.dm .r-joran {
+  gap: 18px 26px;
+}
+.dm .r-joran .r-joran-nama {
+  font-size: clamp(34px, 3.6vw, 54px);
+}
+.dm .r-joran-harga b {
+  font-size: 32px;
+}
+.dm .r-joran-rak {
+  gap: 6px;
+}
+.dm .r-joran-rak button {
+  border-radius: 7px;
+}
+
+@media (max-width: 800px) {
+  .r-suasana {
+    height: 440vh;
+  }
+  /* foto di atas, teks di bawah, supaya jembatannya tidak terpotong habis */
+  .r-suasana-foto {
+    bottom: 34%;
+  }
+  .r-suasana-foto img {
+    object-position: 74% center;
+  }
+  .r-suasana-foto::after {
+    background:
+      linear-gradient(to bottom, #282c20, transparent 18%),
+      linear-gradient(to top, #282c20, transparent 34%);
+  }
+  .r-suasana-isi {
+    padding: 0 18px 30px;
+  }
+  .r-suasana .r-judul {
+    top: 88px;
+    left: 18px;
+  }
+  .r-suasana-bawah {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .r-suasana-nama {
+    font-size: 15vw;
+  }
+  .r-suasana-jam {
+    font-size: 15vw;
+  }
+  .r-suasana-pilih {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 10px;
+    margin-top: 18px;
+  }
+  .r-suasana-pilih button {
+    min-height: 44px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .r-suasana-pilih i {
+    margin-bottom: 7px;
+  }
+  .r-blok {
+    padding: 90px 18px 0;
+  }
+  .r-telepon {
+    padding: 0 18px;
+  }
+  .r-mancing .r-layar,
+  .r-telepon .r-layar {
+    aspect-ratio: 1;
+  }
+  .r-mancing video {
+    object-position: 69% center;
+  }
+  .r-telepon video {
+    object-position: 36% center;
+  }
+  .r-babak,
+  .dm .r-babak {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .r-babak strong {
+    margin-top: 12px;
+  }
+  .r-joran,
+  .dm .r-joran {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "panggung" "rak" "info";
+    gap: 16px;
+  }
+  .r-joran .r-joran-nama,
+  .dm .r-joran .r-joran-nama {
+    font-size: 13.5vw;
+  }
+  .r-joran-rak,
+  .dm .r-joran-rak {
+    display: flex;
+    gap: 8px;
+    margin: 0 -18px;
+    padding: 0 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .r-joran-rak button {
+    flex: 0 0 72px;
+  }
+  .r-joran .r-joran-arti {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-joran-info.ganti > * {
+    animation: none;
+  }
+  .r-joran-rak img,
+  .r-pembuka {
+    transition: none;
+  }
+}

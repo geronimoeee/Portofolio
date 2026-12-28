@@ -258,8 +258,8 @@
         0.03,
         [
           "k",
-          "Warkop Konco is my latest: coffee orders without the queue.",
-          "Warkop Konco yang terbaru: pesan kopi tanpa antre.",
+          "Warkop Konco takes coffee orders without the queue.",
+          "Warkop Konco: pesan kopi tanpa antre.",
         ],
         [
           "g",
@@ -285,6 +285,35 @@
           "k",
           "Pilih VGA recommends a graphics card and shows why.",
           "Pilih VGA merekomendasikan kartu grafis dan menunjukkan alasannya.",
+        ],
+      ],
+      [
+        "sebar",
+        0.04,
+        [
+          "k",
+          "Our Memory is my latest: a Roblox map with two worlds and one river.",
+          "Our Memory yang terbaru: map Roblox dengan dua dunia dan satu sungai.",
+        ],
+        [
+          "g",
+          "our-memory/memory1.webp",
+          70,
+          16 / 9,
+          "Our Memory, the plaza",
+          "Our Memory, plaza desa",
+        ],
+      ],
+      [
+        "tengah",
+        -0.04,
+        [
+          "g",
+          "our-memory/memory4.webp",
+          84,
+          16 / 9,
+          "Our Memory, lantern night",
+          "Our Memory, malam lampion",
         ],
       ],
     ].forEach(function (k) {

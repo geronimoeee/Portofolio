@@ -1,5 +1,6 @@
-/* porto-halaman.js — isi halaman on-web.html (gelap, ala /on-track) dan on-mobile.html
-   (putih, ala /off-track). Jenisnya dibaca dari <body data-jalur="web|mobile">.
+/* porto-halaman.js — isi halaman on-web.html (gelap, ala /on-track), on-mobile.html
+   (putih, ala /off-track), dan on-roblox.html (gelap, foto map memenuhi layar pembuka).
+   Jenisnya dibaca dari <body data-jalur="web|mobile|roblox">.
    Semua angka dan keterangan diambil dari halaman project masing-masing. */
 (function () {
   "use strict";
@@ -8,7 +9,8 @@
   if (!jalur || !main) return;
   var diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var G = "assets/img/projects/";
-  var web = jalur === "web";
+  var web = jalur === "web",
+    roblox = jalur === "roblox";
 
   function buat(tag, kelas, isi) {
     var e = document.createElement(tag);
@@ -54,7 +56,7 @@
   document.body.insertBefore(kontur, document.body.firstChild);
   if (window.portoGaris)
     window.portoGaris(kontur, {
-      warna: web ? "rgb(54,59,37)" : "rgba(20,22,12,.12)",
+      warna: web || roblox ? "rgb(54,59,37)" : "rgba(20,22,12,.12)",
     });
 
   /* gulir halus */
@@ -142,9 +144,9 @@
   }
 
   /* ---------- pernyataan besar, muncul dengan sapuan blok ---------- */
-  function pernyataan(en, id) {
+  function pernyataan(en, id, tanpaTtd) {
     var s = bagian("j-pernyataan");
-    s.appendChild(tandaTangan());
+    if (!tanpaTtd) s.appendChild(tandaTangan());
     s.appendChild(dua(buat("p", "j-sapu"), en, id));
   }
 
@@ -397,6 +399,18 @@
     }
   }
 
+  /* ---------- bagian interaktif Our Memory (porto-roblox.js) ---------- */
+  function blok(judulEn, judulId, en, id, pasang) {
+    var s = bagian("r-blok");
+    var kepala = buat("div", "r-blok-kepala j-muncul");
+    kepala.appendChild(dua(buat("h2", "j-sub"), judulEn, judulId));
+    kepala.appendChild(dua(buat("p"), en, id));
+    s.appendChild(kepala);
+    var isi = buat("div");
+    s.appendChild(isi);
+    pasang(isi);
+  }
+
   /* ---------- ajakan ke halaman sebelah ---------- */
   function lanjut(ke, kata, en, id) {
     var s = bagian("j-lanjut");
@@ -544,6 +558,145 @@
       ["mysql", "MySQL"],
     ]);
     lanjut("on-mobile.html", "Mobile", "Next", "Berikutnya");
+  } else if (roblox) {
+    var PR = window.PortoRoblox;
+    hero({
+      kata: "Roblox",
+      foto: "our-memory/malam.webp",
+      fotoAlt: "Our Memory, lanterns over the plaza at night",
+      data: [
+        ["Developer", "Developer", "Kaka", "Kaka"],
+        ["Game", "Game", "Our Memory", "Our Memory"],
+        ["Plays on", "Main di", "Phone and PC", "HP dan PC"],
+      ],
+      en: "A map to walk around with <em>friends</em>. Take photos, go fishing, and stay until the <em>lanterns</em> go up.",
+      id: "Map untuk jalan-jalan bareng <em>teman</em>. Berfoto, mancing, dan tunggu sampai <em>lampionnya</em> naik.",
+      tautan: [
+        [
+          "https://www.roblox.com/games/95034808417655/Our-Memory",
+          "Play on Roblox",
+          "Main di Roblox",
+        ],
+        ["projects/our-memory.html", "Case study", "Studi kasus"],
+      ],
+    });
+    PR.pembuka(document.querySelector(".j-hero-foto"));
+    pernyataan(
+      "A quiet <em>village</em> on one side of the river, a Japanese <em>onsen town</em> on the other.",
+      "<em>Desa</em> yang tenang di satu sisi sungai, <em>kota onsen</em> Jepang di sisi lainnya.",
+    );
+    raksasa("2", "Worlds", "Dunia");
+    PR.suasana(bagian(""), gerak);
+    angka(
+      "Our Memory <em>in numbers</em>",
+      "Our Memory <em>dalam angka</em>",
+      "our-memory/memory3.webp",
+      [
+        ["97", "Photo spots across both worlds", "Spot foto di kedua dunia"],
+        ["50", "Foods and drinks to buy", "Makanan dan minuman yang dijual"],
+        ["17", "Villagers to talk to", "Warga yang bisa diajak ngobrol"],
+        [
+          "8",
+          "Times of day, from dawn to starry night",
+          "Suasana waktu, dari subuh sampai malam berbintang",
+        ],
+      ],
+    );
+    blok(
+      "One fish, <em>four moves</em>",
+      "Satu ikan, <em>empat gerakan</em>",
+      "Fishing is the biggest system in the map. Pick a step to jump to it.",
+      "Memancing adalah sistem terbesar di map ini. Pilih satu babak untuk melompat ke sana.",
+      PR.mancing,
+    );
+    blok(
+      "Ten rods, <em>ten entrances</em>",
+      "Sepuluh joran, <em>sepuluh entrance</em>",
+      "Each skin has its own aura, stance, and way of coming out. They change the look, never the odds.",
+      "Tiap skin punya aura, cara pegang, dan cara keluar sendiri. Yang berubah tampilannya, bukan peluang ikannya.",
+      PR.joran,
+    );
+    tabel("Places to <em>stop</em>", "Tempat buat <em>mampir</em>", [
+      [
+        "Plaza",
+        "Plaza",
+        "Fountain, food stalls, and the Ferris wheel behind them",
+        "Air mancur, kios jajanan, dan bianglala di belakangnya",
+        "our-memory/memory2.webp",
+        "projects/our-memory.html",
+      ],
+      [
+        "Red bridge",
+        "Jembatan merah",
+        "The way from the village to the Japanese side",
+        "Jalan dari desa ke sisi Jepang",
+        "our-memory/memory3.webp",
+        "projects/our-memory.html",
+      ],
+      [
+        "Train line",
+        "Jalur kereta",
+        "A train that passes through town, and you can ride it",
+        "Kereta yang lewat di tengah desa dan bisa dinaiki",
+        "our-memory/memory8.webp",
+        "projects/our-memory.html",
+      ],
+      [
+        "Lavender",
+        "Lavender",
+        "Flowers below the waterfall",
+        "Ladang bunga di bawah air terjun",
+        "our-memory/memory6.webp",
+        "projects/our-memory.html",
+      ],
+      [
+        "Sunset lake",
+        "Danau senja",
+        "A pier, a torii, and the sun going down",
+        "Dermaga, torii, dan matahari terbenam",
+        "our-memory/memory7.webp",
+        "projects/our-memory.html",
+      ],
+    ]);
+    pernyataan(
+      "Call a friend from the <em>phone booth</em>. Their avatar shows up and <em>walks with you</em>.",
+      "Telepon temanmu dari <em>bilik telepon</em>. Avatarnya datang dan <em>jalan bareng kamu</em>.",
+      true,
+    );
+    PR.telepon(bagian(""));
+    sebar([
+      [
+        "our-memory/memory1.webp",
+        "The plaza by day",
+        "Plaza di siang hari",
+        0.1,
+      ],
+      [
+        "our-memory/memory5.webp",
+        "Fireworks after dark",
+        "Kembang api malam hari",
+        -0.07,
+      ],
+      [
+        "our-memory/memory7.webp",
+        "Sunset by the lake",
+        "Senja di tepi danau",
+        0.14,
+      ],
+      [
+        "our-memory/memory8.webp",
+        "The train through town",
+        "Kereta di tengah desa",
+        -0.04,
+      ],
+    ]);
+    pita([
+      ["roblox", "Roblox"],
+      ["robloxstudio", "Roblox Studio"],
+      ["luau", "Luau"],
+      ["nodedotjs", "Node.js"],
+    ]);
+    lanjut("on-web.html", "Web", "Next", "Berikutnya");
   } else {
     hero({
       kata: "Mobile",
@@ -643,7 +796,7 @@
       ],
       ["kurasi/kurasi7.webp", "projects/kurasi.html", "Kurasi"],
     ]);
-    lanjut("on-web.html", "Web", "Next", "Berikutnya");
+    lanjut("on-roblox.html", "Roblox", "Next", "Berikutnya");
   }
 
   /* ---------- muncul saat terlihat ---------- */

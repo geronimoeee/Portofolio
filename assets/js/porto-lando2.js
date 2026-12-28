@@ -298,6 +298,7 @@
     ["about", "About", "Tentang"],
     ["@on-web.html", "On Web", "On Web"],
     ["@on-mobile.html", "On Mobile", "On Mobile"],
+    ["@on-roblox.html", "On Roblox", "On Roblox"],
     ["skills", "Skills", "Keahlian"],
     ["contact", "Contact", "Kontak"],
   ];
@@ -322,7 +323,7 @@
   var kiri = buat("nav", "porto-kaki-kolom kiri");
   kiri.setAttribute("aria-label", "Footer");
   kiri.appendChild(dua(buat("p"), "Pages", "Halaman"));
-  BAGIAN.slice(0, 5).forEach(function (b) {
+  BAGIAN.slice(0, 6).forEach(function (b) {
     var t = dua(buat("button"), b[1], b[2]);
     t.type = "button";
     t.addEventListener("click", function () {
@@ -416,6 +417,8 @@
     ["docker", "Docker"],
     ["postman", "Postman"],
     ["figma", "Figma"],
+    ["robloxstudio", "Roblox Studio"],
+    ["luau", "Luau"],
   ];
   var pita = buat("div", "porto-kaki-pita");
   pita.setAttribute("aria-hidden", "true");

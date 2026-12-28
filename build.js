@@ -11,6 +11,7 @@ const SITUS = [
   "index.html",
   "on-web.html",
   "on-mobile.html",
+  "on-roblox.html",
   "404.html",
   "manifest.webmanifest",
   "robots.txt",

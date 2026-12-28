@@ -167,6 +167,8 @@
     '<rect x="11" y="6" width="15" height="21" rx="2.5" transform="rotate(9 18 16)"/><path d="M8 8.5 5.6 9a2 2 0 0 0-1.5 2.4l3 13.4M18.5 12l1.3 3 3.2.4-2.4 2.2.7 3.2-2.8-1.7-2.8 1.7.6-3.2-2.4-2.2 3.3-.4z"/>',
     /* printer */
     '<path d="M9 12V4h14v8M9 22H5V12h22v10h-4"/><path d="M9 18h14v10H9zM12.5 22h7M12.5 25h5"/>',
+    /* gerbang torii */
+    '<path d="M3 7c8 2.6 18 2.6 26 0M6 14h20M10 9v19M22 9v19M16 9v5"/>',
   ];
   var ikon = [];
   function taruh(induk, sebelum) {

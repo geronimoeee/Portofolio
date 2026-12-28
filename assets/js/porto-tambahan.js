@@ -1,7 +1,7 @@
 /* porto-tambahan.js — tujuh efek lanjutan ala landonorris.com:
    1) pembuka: hero putih selayar menyusut ke tengah dan menggelap saat digulir, di belakangnya dua baris
       teks raksasa berlawanan arah, lalu tanda tangan tergambar di atas foto
-   2) coretan tulisan tangan di atas angka (halaman on-web dan on-mobile)
+   2) coretan tulisan tangan di atas angka (halaman on-web, on-mobile, dan on-roblox)
    3) jalur menyala: perjalanan satu order di RocketPrintz (halaman on-web)
    4) kartu "project terbaru" di hero
    5) hitung mundur raksasa
@@ -154,17 +154,21 @@
   function coretAngka() {
     if (!jalur) return;
     var kisi = document.querySelectorAll("#jalur .j-kisi > div");
-    var daftar =
-      jalur === "web"
-        ? [
-            [0, "teamwork!", "satu tim!"],
-            [3, "all me", "sendiri"],
-          ]
-        : [
-            [0, "mix it!", "racik!"],
-            [3, "legendary!", "langka!"],
-          ];
-    daftar.forEach(function (d) {
+    var CORETAN = {
+      web: [
+        [0, "teamwork!", "satu tim!"],
+        [3, "all me", "sendiri"],
+      ],
+      mobile: [
+        [0, "mix it!", "racik!"],
+        [3, "legendary!", "langka!"],
+      ],
+      roblox: [
+        [0, "cheese!", "senyum!"],
+        [3, "even rain", "hujan juga"],
+      ],
+    };
+    (CORETAN[jalur] || []).forEach(function (d) {
       if (kisi[d[0]]) kisi[d[0]].appendChild(coretan(d[1], d[2]));
     });
     var raksasa = document.querySelector("#jalur .j-raksasa-tempel");
@@ -296,10 +300,10 @@
         LINTAS +
         '"/></circle></g></svg>',
     );
-    a.href = akar + "projects/warkop-konco.html";
+    a.href = akar + "projects/our-memory.html";
     var isi = buat("span");
     isi.appendChild(dua(buat("small"), "Latest project", "Project terbaru"));
-    isi.appendChild(buat("b", "", "Warkop Konco"));
+    isi.appendChild(buat("b", "", "Our Memory"));
     a.appendChild(isi);
     hero.appendChild(a);
   }

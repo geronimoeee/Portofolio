@@ -82,6 +82,16 @@ A decision support system that recommends a graphics card from budget, use, moni
 
 [Case study](https://my-porto-kk.vercel.app/projects/pilih-vga.html) · [Source code](https://github.com/geronimoeee/Spk-Vga)
 
+### Our Memory
+
+<img src="assets/img/projects/our-memory/cover.webp" alt="Our Memory: the red bridge between the village and the Japanese town" width="100%">
+
+A Roblox map for taking photos and spending time with friends, with two worlds split by a river, 97 photo spots, fishing, villagers, and a phone that calls a friend's avatar.
+
+`Roblox Studio` `Luau` `DataStore`
+
+[Case study](https://my-porto-kk.vercel.app/projects/our-memory.html) · [Play on Roblox](https://www.roblox.com/games/95034808417655/Our-Memory)
+
 ## Tech stack
 
 | Level | Tools |
@@ -129,6 +139,7 @@ npm run build
 ├── index.html          Home page
 ├── on-web.html         Web projects
 ├── on-mobile.html      Mobile projects
+├── on-roblox.html      Roblox projects
 ├── 404.html            Not-found page
 ├── projects/           Case studies
 ├── assets/

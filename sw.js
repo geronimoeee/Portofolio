@@ -1,6 +1,6 @@
 /* sw.js — network first: visitors always get the newest deploy while online,
    and the last copy they saw when offline. */
-const CACHE = "porto-v73";
+const CACHE = "porto-v75";
 const CORE = [
   "./",
   "index.html",
@@ -8,7 +8,11 @@ const CORE = [
   "projects/kurasi.html",
   "projects/warkop-konco.html",
   "projects/pilih-vga.html",
+  "projects/our-memory.html",
   "assets/js/porto-vga.js",
+  "assets/js/porto-dunia.js",
+  "assets/js/porto-roblox.js",
+  "assets/css/porto-roblox.css",
   "assets/css/style/01-dasar-dock.css",
   "assets/css/style/02-hero.css",
   "assets/css/style/03-tentang-skill.css",
@@ -73,6 +77,7 @@ const CORE = [
   "assets/css/lando2/04-layar-kecil.css",
   "on-web.html",
   "on-mobile.html",
+  "on-roblox.html",
   "assets/js/porto-garis.js",
   "assets/js/porto-animasi.js",
   "assets/js/porto-tambahan.js",
@@ -120,6 +125,9 @@ const CORE = [
   "assets/img/tech/streamlit.svg",
   "assets/img/tech/tailwindcss.svg",
   "assets/img/tech/typescript.svg",
+  "assets/img/tech/roblox.svg",
+  "assets/img/tech/robloxstudio.svg",
+  "assets/img/tech/luau.svg",
   "assets/vendor/three-CopyShader.js",
   "assets/vendor/three-LuminosityHighPassShader.js",
   "assets/vendor/three-ShaderPass.js",
@@ -151,6 +159,16 @@ const CORE = [
   "assets/img/projects/pilih-vga/spkvga6.webp",
   "assets/img/projects/pilih-vga/spkvga7.webp",
   "assets/img/projects/pilih-vga/spkvga8.webp",
+  "assets/img/projects/our-memory/cover.webp",
+  "assets/img/projects/our-memory/malam.webp",
+  "assets/img/projects/our-memory/memory1.webp",
+  "assets/img/projects/our-memory/memory2.webp",
+  "assets/img/projects/our-memory/memory3.webp",
+  "assets/img/projects/our-memory/memory4.webp",
+  "assets/img/projects/our-memory/memory5.webp",
+  "assets/img/projects/our-memory/memory6.webp",
+  "assets/img/projects/our-memory/memory7.webp",
+  "assets/img/projects/our-memory/memory8.webp",
   "assets/img/projects/warkop-konco/cover.webp",
   "assets/img/projects/warkop-konco/warkop1.webp",
   "assets/img/projects/warkop-konco/warkop2.webp",
@@ -196,7 +214,10 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
-  if (new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  // videos use range requests and are too large to keep offline
+  if (url.pathname.endsWith(".mp4")) return;
   event.respondWith(
     fetch(request)
       .then((response) => {

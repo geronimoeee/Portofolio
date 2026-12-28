@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (sessionStorage.getItem("fx-pt") === "1" ||
+            (!/[?&]intro=off/.test(location.search) &&
+              !(nav && nav.type === "back_forward")))
+        ) {
+          document.documentElement.classList.add("fx-pt-in");
+          setTimeout(function () {
+            document.documentElement.classList.remove("fx-pt-in");
+          }, 7000);
+        }
+      } catch (e) {}
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#282c20" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://my-porto-kk.vercel.app/projects/our-memory.html"
+    />
+    <link
+      rel="canonical"
+      href="https://my-porto-kk.vercel.app/projects/our-memory.html"
+    />
+    <meta property="og:title" content="Our Memory – Kaka Anditya Pambayung" />
+    <meta
+      property="og:description"
+      content="A Roblox map for taking photos and spending time with friends, with two worlds split by a river. Built with Roblox Studio and Luau."
+    />
+    <meta
+      property="og:image"
+      content="https://my-porto-kk.vercel.app/assets/img/og/our-memory.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Our Memory – Kaka Anditya Pambayung</title>
+    <meta
+      name="description"
+      content="Our Memory: A Roblox map for taking photos and spending time with friends, with two worlds split by a river. Built with Roblox Studio and Luau."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23d2ff00'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='black' font-family='Impact'%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style/01-dasar-dock.css" />
+    <link rel="stylesheet" href="../assets/css/style/02-hero.css" />
+    <link rel="stylesheet" href="../assets/css/style/03-tentang-skill.css" />
+    <link rel="stylesheet" href="../assets/css/style/04-project-sertifikat.css" />
+    <link rel="stylesheet" href="../assets/css/style/05-kontak.css" />
+    <link rel="stylesheet" href="../assets/css/style/06-detail-project.css" />
+    <link rel="stylesheet" href="../assets/css/lando-fx.css" />
+    <link rel="stylesheet" href="../assets/css/features.css" />
+    <link rel="stylesheet" href="../assets/css/porto/01-latar-menu.css" />
+    <link rel="stylesheet" href="../assets/css/porto/02-halaman-project.css" />
+    <link rel="stylesheet" href="../assets/css/porto/03-mainan.css" />
+    <link rel="stylesheet" href="../assets/css/porto/04-efek-hero.css" />
+    <link rel="stylesheet" href="../assets/css/porto/05-galeri.css" />
+    <link rel="stylesheet" href="../assets/css/porto/06-garis-cairan.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/01-bagian.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/02-footer.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/03-menu.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/04-layar-kecil.css" />
+    <link rel="stylesheet" href="../assets/css/porto-kepala.css" />
+    <link rel="stylesheet" href="../assets/css/porto-tambahan.css" />
+    <link rel="stylesheet" href="../assets/css/porto-panel.css" />
+    <link rel="stylesheet" href="../assets/css/porto-ringkas-project.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../assets/img/icon-192.png" />
+    <style>
+      /* "Technologies Used" tiles */
+      .tk {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 22px 26px;
+        margin-top: 6px;
+      }
+      .tk > div {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .tk i {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--red);
+        color: #000;
+        font: 800 12px var(--mono);
+        font-style: normal;
+      }
+      .tk b {
+        display: block;
+        font: 700 15px var(--sans);
+        color: var(--tx);
+        margin-bottom: 4px;
+      }
+      .tk p {
+        color: var(--mu);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+      }
+      .ds .lk {
+        color: var(--red);
+        text-decoration: none;
+        border-bottom: 1px solid currentColor;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="dock">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html#hero" aria-label="Home"
+          ><i>KA</i>Kaka Anditya Pambayung</a
+        >
+        <div class="nl">
+          <a href="../index.html#about" data-id="Tentang">About</a>
+          <a href="../index.html#skills" data-id="Keahlian">Skills</a>
+          <a href="../index.html#projects" data-id="Proyek">Projects</a>
+          <a href="../index.html#certs" data-id="Sertifikasi">Certifications</a>
+        </div>
+        <div class="dr">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en">
+              EN
+            </button>
+            <button type="button" class="lang-btn" data-lang="id">ID</button>
+          </div>
+          <a class="cta" href="../index.html#contact" data-id="KONTAK →"
+            >CONTACT →</a
+          >
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section id="detail" style="display: block">
+        <a
+          class="back mono"
+          href="../index.html#projects"
+          data-id="← KEMBALI KE PROJECT"
+          >← BACK TO PROJECTS</a
+        >
+        <div class="sh">
+          <div class="chip mono">GAME</div>
+          <h1>Our Memory</h1>
+          <p
+            data-id="Map Roblox untuk berfoto dan kumpul bareng teman. Dua dunia dipisah satu sungai: desa dengan plaza dan ladang bunga, dan desa Jepang dengan torii, onsen, dan kereta."
+          >
+            A Roblox map for taking photos and spending time with friends. Two
+            worlds sit on either side of one river: a village with a plaza and
+            flower fields, and a Japanese town with torii gates, an onsen, and a
+            train.
+          </p>
+        </div>
+
+        <div class="gal gc">
+          <div class="gs">
+            <img
+              id="gim"
+              alt="Our Memory preview"
+              src="../assets/img/projects/our-memory/memory1.webp"
+            /><span class="gn" id="gnn"></span
+            ><button class="ga l" aria-label="Previous image">‹</button
+            ><button class="ga r" aria-label="Next image">›</button>
+          </div>
+          <div class="th">
+            <button aria-label="Image 1">
+              <img
+                alt=""
+                data-label="Our Memory – The plaza by day"
+                src="../assets/img/projects/our-memory/memory1.webp"
+              />
+            </button>
+            <button aria-label="Image 2">
+              <img
+                alt=""
+                data-label="Our Memory – The plaza at sunset"
+                src="../assets/img/projects/our-memory/memory2.webp"
+              />
+            </button>
+            <button aria-label="Image 3">
+              <img
+                alt=""
+                data-label="Our Memory – The red bridge between two worlds"
+                src="../assets/img/projects/our-memory/memory3.webp"
+              />
+            </button>
+            <button aria-label="Image 4">
+              <img
+                alt=""
+                data-label="Our Memory – Sky lanterns at night"
+                src="../assets/img/projects/our-memory/memory4.webp"
+              />
+            </button>
+            <button aria-label="Image 5">
+              <img
+                alt=""
+                data-label="Our Memory – Fireworks over the plaza"
+                src="../assets/img/projects/our-memory/memory5.webp"
+              />
+            </button>
+            <button aria-label="Image 6">
+              <img
+                alt=""
+                data-label="Our Memory – Lavender field and waterfall"
+                src="../assets/img/projects/our-memory/memory6.webp"
+              />
+            </button>
+            <button aria-label="Image 7">
+              <img
+                alt=""
+                data-label="Our Memory – Sunset lake"
+                src="../assets/img/projects/our-memory/memory7.webp"
+              />
+            </button>
+            <button aria-label="Image 8">
+              <img
+                alt=""
+                data-label="Our Memory – The train through the Japanese town"
+                src="../assets/img/projects/our-memory/memory8.webp"
+              />
+            </button>
+          </div>
+        </div>
+
+        <div class="dg">
+          <div class="dm">
+            <section>
+              <span class="mono">01 // OVERVIEW</span>
+              <h3 data-id="Konteks Project">Project Context</h3>
+              <p
+                data-id="Our Memory awalnya map untuk foto, lalu tumbuh jadi tempat nongkrong. Pemain bisa berpose, naik kereta, jajan, memancing, dan menyimpan foto, sendiri atau bareng orang lain. Bisa dimainkan di HP dan PC."
+              >
+                Our Memory started as a photo map and grew into a place to hang out. Players pose, ride the train, eat, fish, and save pictures, alone or with someone else. It plays on phones and PCs.
+              </p>
+            </section>
+
+            <section>
+              <span class="mono">02 // ENGINEERING</span>
+              <h3 data-id="Arsitektur &amp; Implementasi">
+                Architecture &amp; Implementation
+              </h3>
+              <p
+                data-id="Tugas server dan perangkat pemain dipisah. Server memegang duit, isi tas, tiket, dan hak staf, dan setiap pembelian diputuskan di sana. Perangkat pemain mengurus gerakan, efek, dan tampilan supaya tetap mulus."
+              >
+                The work is split between the server and the player's device. The server holds the money, bags, tickets, and staff rights, and decides every purchase. The device handles movement, effects, and the interface so they stay smooth.
+              </p>
+              <p
+                data-id="Warga digambar di perangkat tiap pemain mengikuti jam server, jadi semua orang melihat warga di tempat yang sama tanpa membebani server. Pengumuman dan pesan staf dikirim ke semua server lewat MessagingService."
+              >
+                Villagers are drawn on each player's device from the server clock, so everyone sees them in the same place without extra load on the server. Announcements and staff messages reach every server through MessagingService.
+              </p>
+              <p
+                data-id="Banyak model 3D berasal dari Creator Store Roblox, dan tekstur tanahnya dari pustaka CC0. Model pihak ketiga diperiksa dulu dari skrip berbahaya sebelum dipasang ke map."
+              >
+                Many of the 3D models come from the Roblox Creator Store, and the ground textures from CC0 libraries. Third-party models were checked for harmful scripts before they went into the map.
+              </p>
+            </section>
+
+            <section>
+              <span class="mono">03 // FEATURES</span>
+              <h3 data-id="Fitur Utama">Key Technical Features</h3>
+              <div class="fg">
+                <div>
+                  <i>✓</i><span data-id="97 spot foto dan lebih dari 100 pose sendiri atau berdua">97 photo spots and more than 100 solo and couple poses</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Kamera tripod dengan zoom, timer, filter, bingkai, dan album">A tripod camera with zoom, timer, filters, frames, and an album</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Delapan suasana waktu, ditambah hujan, salju, kembang api, dan lampion terbang">Eight times of day, plus rain, snow, fireworks, and sky lanterns</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Bilik telepon yang memanggil avatar teman untuk jalan, naik wahana, dan makan bareng">A phone booth that calls a friend's avatar to walk, ride, and eat with you</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Memancing dengan adu tarik, mode AUTO, dan 20 skin joran dan umpan">Fishing with a tug-of-war bar, an AUTO mode, and 20 rod and bait skins</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Duit rupiah dalam game, didapat dari antar pesanan dan ikan, dipakai untuk jajan, wahana, dan skin">In-game rupiah, earned from deliveries and fish, spent on food, rides, and skins</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="17 warga yang bisa diajak ngobrol dan 7 sosok misterius dengan misi kecil">17 villagers to talk to and 7 mysterious visitors with small missions</span>
+                </div>
+                <div>
+                  <i>✓</i><span data-id="Panel staf dengan pangkat, laporan pemain, jadwal acara, dan pengumuman">A staff panel with roles, player reports, event schedules, and announcements</span>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <span class="mono">04 // TECH STACK</span>
+              <h3 data-id="Teknologi yang Digunakan">Technologies Used</h3>
+              <div class="tk">
+                <div>
+                  <i>RS</i>
+                  <div>
+                    <b>Roblox Studio</b>
+                    <p data-id="Terrain, pencahayaan, kedua desa, dan uji main.">Terrain, lighting, both towns, and play testing.</p>
+                  </div>
+                </div>
+                <div>
+                  <i>LU</i>
+                  <div>
+                    <b>Luau</b>
+                    <p data-id="Kode server dan client untuk semua sistem di game.">Server and client code for every system in the game.</p>
+                  </div>
+                </div>
+                <div>
+                  <i>DB</i>
+                  <div>
+                    <b>DataStore &amp; MemoryStore</b>
+                    <p data-id="Duit, stempel, dan setelan pemain, juga data yang dipakai bersama antar server.">Player money, stamps, and settings, plus data shared between servers.</p>
+                  </div>
+                </div>
+                <div>
+                  <i>JS</i>
+                  <div>
+                    <b>Node.js</b>
+                    <p data-id="Skrip yang menggambar tekstur efek, ikon, dan bingkai foto.">Scripts that draw the effect textures, icons, and photo frames.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="gc ds">
+            <h4 data-id="DETAIL PROJECT">PROJECT DETAILS</h4>
+            <dl>
+              <div>
+                <dt data-id="KATEGORI">CATEGORY</dt>
+                <dd>GAME</dd>
+              </div>
+              <div>
+                <dt data-id="TAHUN">DATE</dt>
+                <dd>2026</dd>
+              </div>
+              <div>
+                <dt data-id="PERAN">ROLE</dt>
+                <dd data-id="Pengembang Roblox">Roblox Developer</dd>
+              </div>
+              <div>
+                <dt data-id="PLATFORM">PLATFORM</dt>
+                <dd data-id="Roblox (HP dan PC)">Roblox (phone and PC)</dd>
+              </div>
+              <div>
+                <dt data-id="TAUTAN">LINKS</dt>
+                <dd>
+                  <a
+                    class="lk"
+                    href="https://www.roblox.com/games/95034808417655/Our-Memory"
+                    target="_blank"
+                    rel="noopener"
+                    data-id="Main di Roblox"
+                    >Play on Roblox</a
+                  >
+                </dd>
+              </div>
+            </dl>
+            <div class="tags">
+              <span class="tag">Roblox Studio</span
+              ><span class="tag">Luau</span><span class="tag">DataStore</span
+              ><span class="tag">MessagingService</span>
+            </div>
+          </aside>
+        </div>
+
+        <a class="nx gc" href="../index.html#projects">
+          <div>
+            <span class="mono" data-id="KEMBALI">BACK TO</span>
+            <h3 data-id="SEMUA PROJECT">ALL PROJECTS</h3>
+            <p data-id="Lihat project lain di portfolio ini.">
+              See the other projects in this portfolio.
+            </p>
+          </div>
+          <b aria-hidden="true">→</b>
+        </a>
+      </section>
+    </main>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/vendor/gsap.min.js"></script>
+    <script src="../assets/vendor/SplitText.min.js"></script>
+    <script src="../assets/js/porto-transisi.js"></script>
+    <script src="../assets/js/lando/01-tema.js"></script>
+    <script src="../assets/js/lando/02-judul.js"></script>
+    <script src="../assets/js/lando/03-gulir.js"></script>
+    <script src="../assets/js/lando/04-interaksi.js"></script>
+    <script src="../assets/js/detail.js"></script>
+    <script src="../assets/js/palette.js"></script>
+    <script src="../assets/js/pwa.js"></script>
+    <!-- Library tambahan -->
+    <script src="../assets/vendor/three.min.js"></script>
+    <script src="../assets/vendor/three-GLTFLoader.js"></script>
+    <script src="../assets/vendor/three-DRACOLoader.js"></script>
+    <script src="../assets/js/porto-draco.js"></script>
+    <script src="../assets/vendor/rough-notation.iife.js"></script>
+    <script src="../assets/vendor/lottie_light.min.js"></script>
+    <script src="../assets/vendor/ScrollTrigger.min.js"></script>
+    <script src="../assets/vendor/motion.js"></script>
+    <script src="../assets/vendor/lenis.min.js"></script>
+    <script src="../assets/js/porto-umum.js"></script>
+    <script src="../assets/js/porto-proyek.js"></script>
+    <script src="../assets/js/porto-dunia.js"></script>
+    <script src="../assets/js/porto-detail.js"></script>
+    <script src="../assets/js/porto-garis.js"></script>
+    <script src="../assets/js/porto-kepala.js"></script>
+    <script src="../assets/js/porto-lando2.js"></script>
+    <script src="../assets/js/porto-tambahan.js"></script>
+    <script src="../assets/js/porto-panel.js"></script>
+    <script src="../assets/js/porto-animasi.js"></script>
+  </body>
+</html>
