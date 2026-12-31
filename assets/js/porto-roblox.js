@@ -1,7 +1,7 @@
 /* porto-roblox.js — bagian interaktif Our Memory dari rekaman asli di dalam game.
    Dipakai on-roblox.html (dipanggil porto-halaman.js) dan projects/our-memory.html
    (dipasang sendiri ke elemen [data-roblox="mancing|joran"]).
-   suasana: satu tempat di delapan waktu, digeser dengan gulir.
+   suasana: satu tempat di delapan waktu, digeser ke samping; gulir ke bawah langsung lewat.
    mancing: satu tangkapan dalam empat babak. joran: sepuluh skin. telepon: memanggil avatar. */
 (function () {
   "use strict";
@@ -149,6 +149,15 @@
   }
   function suasana(s, gerak) {
     s.className = "r-suasana";
+    /* yang bergulir hanya jalurnya; foto dan teks menempel di layar */
+    var geser = buat("div", "r-suasana-geser");
+    var jalur = buat("div", "r-suasana-jalur");
+    jalur.style.setProperty("--n", WAKTU.length - 1);
+    WAKTU.forEach(function (w, i) {
+      var h = buat("i", "r-suasana-henti");
+      h.style.setProperty("--i", i);
+      jalur.appendChild(h);
+    });
     var tempel = buat("div", "r-suasana-tempel");
     var tumpuk = buat("div", "r-suasana-foto");
     var lapis = WAKTU.map(function (w, i) {
@@ -183,27 +192,100 @@
       b.appendChild(buat("i"));
       b.appendChild(dua(buat("span"), w[1], w[2]));
       b.addEventListener("click", function () {
-        var r = s.getBoundingClientRect();
-        var y =
-          window.scrollY +
-          r.top +
-          (r.height - innerHeight) * (i / (WAKTU.length - 1));
-        if (window.portoLenis) window.portoLenis.scrollTo(y, { duration: 1.1 });
-        else window.scrollTo({ top: y, behavior: diam ? "auto" : "smooth" });
+        geser.scrollTo({
+          left: (i / (WAKTU.length - 1)) * panjang(),
+          behavior: diam ? "auto" : "smooth",
+        });
       });
       pilih.appendChild(b);
       return b;
     });
     isi.appendChild(pilih);
     tempel.appendChild(isi);
-    s.appendChild(tempel);
+    jalur.appendChild(tempel);
+    geser.appendChild(jalur);
+    s.appendChild(geser);
+
+    function panjang() {
+      return geser.scrollWidth - geser.clientWidth;
+    }
+    /* kait bawaan browser hanya untuk layar sentuh dan papan tombol; pada tetikus dan
+       touchpad usapan pendek malah ditarik balik, jadi dikaitkan sendiri di bawah */
+    function tetikus(e) {
+      if (e.pointerType === "mouse") geser.classList.add("tetikus");
+    }
+    function bawaan() {
+      geser.classList.remove("tetikus");
+    }
+    geser.addEventListener("pointerover", tetikus);
+    geser.addEventListener("pointermove", tetikus);
+    geser.addEventListener("touchstart", bawaan, { passive: true });
+    geser.addEventListener("keydown", bawaan);
+    addEventListener("resize", function () {
+      if (kini >= 0) geser.scrollLeft = (kini / (WAKTU.length - 1)) * panjang();
+    });
+    /* usapan mendatar di touchpad jangan ikut diambil Lenis */
+    var awalRoda = null,
+      jedaRoda;
+    geser.addEventListener(
+      "wheel",
+      function (e) {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.stopPropagation();
+        if (awalRoda === null) awalRoda = geser.scrollLeft;
+        geser.classList.add("tetikus");
+        clearTimeout(jedaRoda);
+        jedaRoda = setTimeout(function () {
+          var kiri = geser.scrollLeft,
+            langkah = panjang() / (WAKTU.length - 1),
+            ke = kiri / langkah;
+          if (kiri > awalRoda) ke = Math.ceil(ke - 0.15);
+          else if (kiri < awalRoda) ke = Math.floor(ke + 0.15);
+          awalRoda = null;
+          geser.scrollLeft = Math.round(ke) * langkah;
+        }, 180);
+      },
+      { passive: true },
+    );
+    /* tetikus: tahan lalu tarik; layar sentuh sudah memakai gulir bawaan */
+    var tarik = null;
+    geser.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button) return;
+      tarik = { x: e.clientX, kiri: geser.scrollLeft, aktif: false, laju: 0, px: e.clientX, pt: e.timeStamp };
+    });
+    geser.addEventListener("pointermove", function (e) {
+      if (!tarik) return;
+      if (!tarik.aktif) {
+        if (Math.abs(e.clientX - tarik.x) < 6) return;
+        tarik.aktif = true;
+        geser.setPointerCapture(e.pointerId);
+        geser.classList.add("ditarik");
+      }
+      var dt = e.timeStamp - tarik.pt;
+      if (dt > 0) tarik.laju = tarik.laju * 0.6 + ((tarik.px - e.clientX) / dt) * 0.4;
+      tarik.px = e.clientX;
+      tarik.pt = e.timeStamp;
+      geser.scrollLeft = tarik.kiri + tarik.x - e.clientX;
+    });
+    function lepas(e) {
+      var t = tarik;
+      tarik = null;
+      if (!t || !t.aktif) return;
+      var langkah = panjang() / (WAKTU.length - 1);
+      var laju = e.timeStamp - t.pt > 80 ? 0 : t.laju;
+      var ke = Math.round((geser.scrollLeft + laju * 220) / langkah) * langkah;
+      geser.classList.remove("ditarik");
+      geser.scrollLeft = ke;
+    }
+    geser.addEventListener("pointerup", lepas);
+    geser.addEventListener("pointercancel", lepas);
 
     var kini = -1,
       posisi = 0;
     gerak.push(function (H) {
       var r = s.getBoundingClientRect();
       if (r.top > H || r.bottom < 0) return;
-      var tuju = jepit(-r.top / (r.height - H)) * (WAKTU.length - 1);
+      var tuju = jepit(geser.scrollLeft / (panjang() || 1)) * (WAKTU.length - 1);
       posisi = diam ? Math.round(tuju) : posisi + (tuju - posisi) * 0.16;
       if (Math.abs(tuju - posisi) < 0.002) posisi = tuju;
       var a = Math.min(Math.floor(posisi), WAKTU.length - 1),

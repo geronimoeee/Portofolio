@@ -112,11 +112,45 @@
 /* ---------- delapan suasana ---------- */
 .r-suasana {
   position: relative;
-  height: 520vh;
+}
+/* bergulir ke samping; gulir ke bawah tetap milik halaman */
+.r-suasana-geser {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.r-suasana-geser::-webkit-scrollbar {
+  display: none;
+}
+.r-suasana-geser.tetikus {
+  scroll-snap-type: none;
+}
+.r-suasana-geser.ditarik {
+  cursor: grabbing;
+}
+.r-suasana-jalur {
+  /* jarak geser dari satu suasana ke suasana berikutnya */
+  --langkah: clamp(220px, 34vw, 460px);
+  position: relative;
+  width: calc(100% + var(--n) * var(--langkah));
+}
+.r-suasana-henti {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * var(--langkah));
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
 }
 .r-suasana-tempel {
   position: sticky;
-  top: 0;
+  left: 0;
+  width: calc(100% - var(--n) * var(--langkah));
   height: 100vh;
   height: 100svh;
   overflow: hidden;
@@ -480,9 +514,6 @@
 }
 
 @media (max-width: 800px) {
-  .r-suasana {
-    height: 440vh;
-  }
   /* foto di atas, teks di bawah, supaya jembatannya tidak terpotong habis */
   .r-suasana-foto {
     bottom: 34%;
