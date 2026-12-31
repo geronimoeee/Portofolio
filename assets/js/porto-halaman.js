@@ -580,6 +580,7 @@
         ["projects/our-memory.html", "Case study", "Studi kasus"],
       ],
     });
+    PR.pembuka(document.querySelector(".j-hero-foto"));
     pernyataan(
       "A quiet <em>village</em> on one side of the river, a Japanese <em>onsen town</em> on the other.",
       "<em>Desa</em> yang tenang di satu sisi sungai, <em>kota onsen</em> Jepang di sisi lainnya.",

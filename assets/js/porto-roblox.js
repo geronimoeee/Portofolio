@@ -104,6 +104,31 @@
     return o;
   }
 
+  /* ---------- pembuka: rekaman lampion di atas foto ---------- */
+  function pembuka(foto) {
+    if (!foto || diam || hemat) return;
+    var v = buat("video", "r-pembuka");
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    v.setAttribute("aria-hidden", "true");
+    v.src = VID + (innerWidth / innerHeight < 0.9 ? "pembuka-hp" : "pembuka") + ".mp4";
+    v.addEventListener("playing", function () {
+      v.classList.add("tampil");
+    });
+    foto.appendChild(v);
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver(function (d) {
+        if (d[d.length - 1].isIntersecting) {
+          var p = v.play();
+          if (p) p.catch(function () {});
+        } else v.pause();
+      }).observe(foto);
+    else v.play();
+  }
+
   /* ---------- delapan suasana dari satu tempat ---------- */
   /* jam = ClockTime yang dipakai game; Dongeng dihitung sebagai hari berikutnya */
   var WAKTU = [
@@ -429,6 +454,7 @@
   }
 
   window.PortoRoblox = {
+    pembuka: pembuka,
     suasana: suasana,
     mancing: mancing,
     joran: joran,

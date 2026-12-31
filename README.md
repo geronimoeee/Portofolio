@@ -86,7 +86,7 @@ A decision support system that recommends a graphics card from budget, use, moni
 
 <img src="assets/img/projects/our-memory/cover.webp" alt="Our Memory: the red bridge between the village and the Japanese town" width="100%">
 
-A Roblox map for taking photos and spending time with friends, with two worlds split by a river, 97 photo spots, fishing, villagers, and a phone that calls a friend's avatar.
+A Roblox map for taking photos and spending time with friends, with two worlds split by a river, 97 photo spots, fishing, villagers, and a phone that calls a friend's avatar. The On Roblox page plays real footage from the game: a full catch step by step, ten rod skins, and one spot at eight times of day.
 
 `Roblox Studio` `Luau` `DataStore`
 
