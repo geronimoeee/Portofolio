@@ -29,20 +29,6 @@
   color: var(--red);
 }
 
-/* ---------- pembuka ---------- */
-.r-pembuka {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 1.4s ease;
-}
-.r-pembuka.tampil {
-  opacity: 1;
-}
-
 /* ---------- layar video ---------- */
 .r-layar {
   position: relative;
@@ -223,6 +209,8 @@
 /* ---------- bagian di halaman on-roblox ---------- */
 .r-blok {
   padding: 13vh 5vw 0;
+  /* cahaya di belakang video joran tidak melebarkan halaman */
+  overflow-x: clip;
 }
 .r-blok-kepala {
   display: flex;
@@ -566,8 +554,7 @@
   .r-joran-info.ganti > * {
     animation: none;
   }
-  .r-joran-rak img,
-  .r-pembuka {
+  .r-joran-rak img {
     transition: none;
   }
 }
