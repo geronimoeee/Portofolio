@@ -224,6 +224,15 @@ var STACK = [
 var PROJ = [
   {
     c: "mobile",
+    n: "MenX",
+    d: "An unofficial Android app for Mentari, my university's e-learning site, with classes, discussion forums, quizzes, assignments, and reminders in one place.",
+    d_id: "Aplikasi Android tidak resmi untuk Mentari, e-learning kampus saya, dengan kelas, forum diskusi, kuis, tugas, dan pengingat di satu tempat.",
+    t: ["Flutter", "Dart", "Kotlin"],
+    y: "2027",
+    img: "assets/img/projects/menx/cover.webp",
+  },
+  {
+    c: "mobile",
     n: "Warkop Konco",
     d: "A coffee ordering app for customers and staff, with a custom drink builder, live order tracking, loyalty points, staff attendance, and sales reports.",
     d_id: "Aplikasi pesan kopi untuk pembeli dan staf, dengan racik minuman sendiri, lacak pesanan, poin belanja, absensi staf, dan laporan penjualan.",
@@ -340,7 +349,7 @@ var I18N = {
     abSub1: "// WHO I AM",
     abH3: "Studying informatics, building apps people actually use.",
     abP1: "I'm <strong>Kaka Anditya Pambayung</strong>, a web and mobile developer based in South Tangerang, Indonesia. I'm a <strong>7th-semester Informatics Engineering student</strong> at <strong>Universitas Pamulang</strong>, where I build real world applications alongside my studies.",
-    abP2: "My latest project is Our Memory, a Roblox map with two worlds to explore, take photos in, and fish with friends. Before that, I built Warkop Konco, a coffee ordering app for customers and staff made with Expo, TypeScript, and Firebase, and Kurasi, an Android app that turns personal collections into collectible cards. I also built a production and inventory management system for Rocket Printz, a print shop, and Pilih VGA, a PHP and MySQL system that recommends a graphics card with a decision tree.",
+    abP2: "My latest project is MenX, an unofficial Android app for my university's e-learning site, made with Flutter. Before that came Our Memory, a Roblox map with two worlds to explore, take photos in, and fish with friends. I also built Warkop Konco, a coffee ordering app for customers and staff made with Expo, TypeScript, and Firebase, and Kurasi, an Android app that turns personal collections into collectible cards. For Rocket Printz, a print shop, I built a production and inventory management system. Pilih VGA, made with PHP and MySQL, recommends a graphics card with a decision tree.",
     m1L: "UNIVERSITY",
     m1V: "Universitas Pamulang",
     m2L: "PROGRAM",
@@ -436,7 +445,7 @@ var I18N = {
     abSub1: "// TENTANG SAYA",
     abH3: "Kuliah Informatika, sambil bikin aplikasi yang benar-benar dipakai.",
     abP1: "Saya <strong>Kaka Anditya Pambayung</strong>, pengembang web dan mobile yang berdomisili di Tangerang Selatan, Indonesia. Saya <strong>mahasiswa semester 7 Teknik Informatika</strong> di <strong>Universitas Pamulang</strong>, tempat saya membangun aplikasi nyata di sela perkuliahan.",
-    abP2: "Project terbaru saya adalah Our Memory, map Roblox dengan dua dunia untuk dijelajahi, tempat berfoto, dan memancing bareng teman. Sebelumnya saya membangun Warkop Konco, aplikasi pesan kopi untuk pembeli dan staf dengan Expo, TypeScript, dan Firebase, serta Kurasi, aplikasi Android yang mengubah koleksi pribadi menjadi kartu koleksi. Saya juga membangun sistem manajemen produksi dan persediaan untuk percetakan Rocket Printz, dan Pilih VGA, sistem PHP dan MySQL yang merekomendasikan kartu grafis dengan decision tree.",
+    abP2: "Project terbaru saya adalah MenX, aplikasi Android tidak resmi untuk e-learning kampus saya, dibuat dengan Flutter. Sebelumnya ada Our Memory, map Roblox dengan dua dunia untuk dijelajahi, tempat berfoto, dan memancing bareng teman. Saya juga membangun Warkop Konco, aplikasi pesan kopi untuk pembeli dan staf dengan Expo, TypeScript, dan Firebase, serta Kurasi, aplikasi Android yang mengubah koleksi pribadi menjadi kartu koleksi. Untuk percetakan Rocket Printz, saya membangun sistem manajemen produksi dan persediaan. Pilih VGA, dibuat dengan PHP dan MySQL, merekomendasikan kartu grafis dengan decision tree.",
     m1L: "UNIVERSITAS",
     m1V: "Universitas Pamulang",
     m2L: "PRODI",

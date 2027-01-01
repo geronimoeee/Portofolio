@@ -292,8 +292,8 @@
         0.04,
         [
           "k",
-          "Our Memory is my latest: a Roblox map with two worlds and one river.",
-          "Our Memory yang terbaru: map Roblox dengan dua dunia dan satu sungai.",
+          "Our Memory is a Roblox map with two worlds and one river.",
+          "Our Memory: map Roblox dengan dua dunia dan satu sungai.",
         ],
         [
           "g",
@@ -315,6 +315,28 @@
           "Our Memory, lantern night",
           "Our Memory, malam lampion",
         ],
+      ],
+      [
+        "sebar",
+        0.04,
+        [
+          "k",
+          "MenX is my latest: my campus e-learning as an Android app.",
+          "MenX yang terbaru: e-learning kampus saya jadi aplikasi Android.",
+        ],
+        [
+          "g",
+          "menx/cover.webp",
+          70,
+          16 / 9,
+          "MenX, classes, home, and radar",
+          "MenX, kelas, beranda, dan radar",
+        ],
+      ],
+      [
+        "tengah",
+        -0.04,
+        ["g", "menx/menx7.webp", 29, 780 / 1750, "MenX, dark mode", "MenX, mode gelap"],
       ],
     ].forEach(function (k) {
       var kol = buat("div", "porto-kolom " + k[0]);

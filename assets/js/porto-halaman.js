@@ -700,16 +700,17 @@
   } else {
     hero({
       kata: "Mobile",
-      foto: "warkop-konco/warkop1.webp",
-      fotoAlt: "Warkop Konco home screen",
+      foto: "menx/menx1.webp",
+      fotoAlt: "MenX home screen",
       data: [
         ["Developer", "Developer", "Kaka", "Kaka"],
-        ["Apps", "Aplikasi", "Warkop Konco, Kurasi", "Warkop Konco, Kurasi"],
-        ["Year", "Tahun", "2026", "2026"],
+        ["Apps", "Aplikasi", "MenX, Warkop Konco, Kurasi", "MenX, Warkop Konco, Kurasi"],
+        ["Year", "Tahun", "2026 – 2027", "2026 – 2027"],
       ],
-      en: "Apps that live in your pocket. Skip the <em>coffee queue</em>, or keep every <em>collection</em> in order.",
-      id: "Aplikasi yang ada di sakumu. Lewati <em>antrean kopi</em>, atau rapikan semua <em>koleksimu</em>.",
+      en: "Apps that live in your pocket. See every <em>class</em> at a glance, skip the <em>coffee queue</em>, or keep a <em>collection</em> in order.",
+      id: "Aplikasi yang ada di sakumu. Pantau semua <em>kuliahmu</em>, lewati <em>antrean kopi</em>, atau rapikan <em>koleksimu</em>.",
       tautan: [
+        ["projects/menx.html", "MenX", "MenX"],
         ["projects/warkop-konco.html", "Warkop Konco", "Warkop Konco"],
         ["projects/kurasi.html", "Kurasi", "Kurasi"],
       ],
@@ -721,12 +722,27 @@
       ["firebase", "Firebase"],
       ["openjdk", "Java"],
       ["sqlite", "SQLite"],
+      ["flutter", "Flutter"],
     ]);
     pernyataan(
-      "Small screens, <em>real</em> problems: ordering coffee without waiting, and knowing exactly what you <em>own</em>.",
-      "Layar kecil, masalah <em>nyata</em>: pesan kopi tanpa menunggu, dan tahu persis apa saja yang kamu <em>punya</em>.",
+      "Small screens, <em>real</em> problems: knowing what is <em>due</em>, ordering coffee without waiting, and knowing exactly what you <em>own</em>.",
+      "Layar kecil, masalah <em>nyata</em>: tahu tugas yang <em>menunggu</em>, pesan kopi tanpa antre, dan tahu persis apa saja yang kamu <em>punya</em>.",
     );
     geser([
+      {
+        judulEn: "Classes <em>in MenX</em>",
+        judulId: "Kuliah <em>di MenX</em>",
+        en: "My university's e-learning in one app, made with Flutter. Unofficial.",
+        id: "E-learning kampus saya dalam satu aplikasi, dibuat dengan Flutter. Tidak resmi.",
+        ke: "projects/menx.html",
+        foto: [
+          ["menx/menx1.webp", "Home", "Beranda"],
+          ["menx/menx2.webp", "Classes", "Kelas"],
+          ["menx/menx5.webp", "Fordis radar", "Radar Fordis"],
+          ["menx/menx3.webp", "Meetings", "Pertemuan"],
+          ["menx/menx7.webp", "Dark mode", "Mode gelap"],
+        ],
+      },
       {
         judulEn: "Warkop <em>Konco</em>",
         judulId: "Warkop <em>Konco</em>",
@@ -767,7 +783,7 @@
           "Bahan di fitur racik minuman",
         ],
         ["9", "Collection templates in Kurasi", "Templat koleksi di Kurasi"],
-        ["10", "Related SQLite tables", "Tabel SQLite yang saling terhubung"],
+        ["238", "Automated tests in MenX", "Uji otomatis di MenX"],
         [
           "4",
           "Rarity tiers, common to legendary",
@@ -776,25 +792,21 @@
       ],
     );
     kipas("What is on <em>my screen</em>", "Apa yang ada <em>di layarku</em>", [
-      ["kurasi/kurasi3.webp", "projects/kurasi.html", "Kurasi"],
+      ["menx/menx5.webp", "projects/menx.html", "MenX"],
       [
         "warkop-konco/warkop2.webp",
         "projects/warkop-konco.html",
         "Warkop Konco",
       ],
       ["kurasi/kurasi6.webp", "projects/kurasi.html", "Kurasi"],
-      [
-        "warkop-konco/warkop6.webp",
-        "projects/warkop-konco.html",
-        "Warkop Konco",
-      ],
+      ["menx/menx1.webp", "projects/menx.html", "MenX"],
       ["kurasi/kurasi1.webp", "projects/kurasi.html", "Kurasi"],
       [
         "warkop-konco/warkop3.webp",
         "projects/warkop-konco.html",
         "Warkop Konco",
       ],
-      ["kurasi/kurasi7.webp", "projects/kurasi.html", "Kurasi"],
+      ["menx/menx8.webp", "projects/menx.html", "MenX"],
     ]);
     lanjut("on-roblox.html", "Roblox", "Next", "Berikutnya");
   }

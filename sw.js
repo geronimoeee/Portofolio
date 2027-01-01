@@ -1,6 +1,6 @@
 /* sw.js — network first: visitors always get the newest deploy while online,
    and the last copy they saw when offline. */
-const CACHE = "porto-v78";
+const CACHE = "porto-v79";
 const CORE = [
   "./",
   "index.html",
@@ -9,8 +9,10 @@ const CORE = [
   "projects/warkop-konco.html",
   "projects/pilih-vga.html",
   "projects/our-memory.html",
+  "projects/menx.html",
   "assets/js/porto-vga.js",
   "assets/js/porto-dunia.js",
+  "assets/js/porto-menx.js",
   "assets/js/porto-roblox.js",
   "assets/css/porto-roblox.css",
   "assets/css/style/01-dasar-dock.css",
@@ -159,6 +161,15 @@ const CORE = [
   "assets/img/projects/pilih-vga/spkvga6.webp",
   "assets/img/projects/pilih-vga/spkvga7.webp",
   "assets/img/projects/pilih-vga/spkvga8.webp",
+  "assets/img/projects/menx/cover.webp",
+  "assets/img/projects/menx/menx1.webp",
+  "assets/img/projects/menx/menx2.webp",
+  "assets/img/projects/menx/menx3.webp",
+  "assets/img/projects/menx/menx4.webp",
+  "assets/img/projects/menx/menx5.webp",
+  "assets/img/projects/menx/menx6.webp",
+  "assets/img/projects/menx/menx7.webp",
+  "assets/img/projects/menx/menx8.webp",
   "assets/img/projects/our-memory/cover.webp",
   "assets/img/projects/our-memory/malam.webp",
   "assets/img/projects/our-memory/memory1.webp",

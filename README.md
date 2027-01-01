@@ -42,6 +42,16 @@ This repository is the source of my portfolio site: a place to show my projects,
 
 ## Featured projects
 
+### MenX
+
+<img src="assets/img/projects/menx/cover.webp" alt="MenX: classes, home and the Fordis radar" width="100%">
+
+An unofficial Android app for Mentari, the e-learning site of Universitas Pamulang, with classes, discussion forums, quizzes, assignments and reminders in one place. It has no server of its own and is not connected to the university.
+
+`Flutter` `Dart` `Kotlin`
+
+[Case study](https://my-porto-kk.vercel.app/projects/menx.html) · [Source code](https://github.com/geronimoeee/MenX) · [Download APK](https://github.com/geronimoeee/MenX/releases/latest)
+
 ### Warkop Konco
 
 <img src="assets/img/projects/warkop-konco/cover.webp" alt="Warkop Konco: customer home, drink builder and admin dashboard" width="100%">

@@ -511,7 +511,7 @@
     var petak = buat("div", "porto-menu-foto");
     [
       "rocketprintz/rocketprintz2.png",
-      "kurasi/cover.webp",
+      "menx/cover.webp",
       "warkop-konco/cover.webp",
     ]
       .map(function (g) {

@@ -9,6 +9,7 @@
   var warkop = /warkop-konco/.test(location.pathname);
   var vga = /pilih-vga/.test(location.pathname);
   var dunia = /our-memory/.test(location.pathname);
+  var menx = /menx/.test(location.pathname);
   function $(s) {
     return document.querySelector(s);
   }
@@ -70,6 +71,7 @@
         else if (warkop) window.PortoKopi.racik(kepala);
         else if (vga) window.PortoVga.kartu(kepala);
         else if (dunia) window.PortoDunia.pulau(kepala);
+        else if (menx) window.PortoMenx.hp(kepala);
       });
     if (!galeri || !window.PortoProyek) return;
     aman("origami", function () {

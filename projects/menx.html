@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (sessionStorage.getItem("fx-pt") === "1" ||
+            (!/[?&]intro=off/.test(location.search) &&
+              !(nav && nav.type === "back_forward")))
+        ) {
+          document.documentElement.classList.add("fx-pt-in");
+          setTimeout(function () {
+            document.documentElement.classList.remove("fx-pt-in");
+          }, 7000);
+        }
+      } catch (e) {}
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#282c20" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://my-porto-kk.vercel.app/projects/menx.html"
+    />
+    <link
+      rel="canonical"
+      href="https://my-porto-kk.vercel.app/projects/menx.html"
+    />
+    <meta property="og:title" content="MenX – Kaka Anditya Pambayung" />
+    <meta
+      property="og:description"
+      content="An unofficial Android app for Mentari, the e-learning site of Universitas Pamulang, with classes, Fordis, quizzes, and reminders in one place. Built with Flutter."
+    />
+    <meta
+      property="og:image"
+      content="https://my-porto-kk.vercel.app/assets/img/og/menx.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>MenX – Kaka Anditya Pambayung</title>
+    <meta
+      name="description"
+      content="MenX: an unofficial Android app for Mentari, the e-learning site of Universitas Pamulang, with classes, Fordis, quizzes, assignments, and reminders, built with Flutter and Dart."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23d2ff00'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='black' font-family='Impact'%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style/01-dasar-dock.css" />
+    <link rel="stylesheet" href="../assets/css/style/02-hero.css" />
+    <link rel="stylesheet" href="../assets/css/style/03-tentang-skill.css" />
+    <link rel="stylesheet" href="../assets/css/style/04-project-sertifikat.css" />
+    <link rel="stylesheet" href="../assets/css/style/05-kontak.css" />
+    <link rel="stylesheet" href="../assets/css/style/06-detail-project.css" />
+    <link rel="stylesheet" href="../assets/css/lando-fx.css" />
+    <link rel="stylesheet" href="../assets/css/features.css" />
+    <link rel="stylesheet" href="../assets/css/porto/01-latar-menu.css" />
+    <link rel="stylesheet" href="../assets/css/porto/02-halaman-project.css" />
+    <link rel="stylesheet" href="../assets/css/porto/03-mainan.css" />
+    <link rel="stylesheet" href="../assets/css/porto/04-efek-hero.css" />
+    <link rel="stylesheet" href="../assets/css/porto/05-galeri.css" />
+    <link rel="stylesheet" href="../assets/css/porto/06-garis-cairan.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/01-bagian.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/02-footer.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/03-menu.css" />
+    <link rel="stylesheet" href="../assets/css/lando2/04-layar-kecil.css" />
+    <link rel="stylesheet" href="../assets/css/porto-kepala.css" />
+    <link rel="stylesheet" href="../assets/css/porto-tambahan.css" />
+    <link rel="stylesheet" href="../assets/css/porto-panel.css" />
+    <link rel="stylesheet" href="../assets/css/porto-ringkas-project.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../assets/img/icon-192.png" />
+    <style>
+      /* "Technologies Used" tiles */
+      .tk {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 22px 26px;
+        margin-top: 6px;
+      }
+      .tk > div {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .tk i {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--red);
+        color: #000;
+        font: 800 12px var(--mono);
+        font-style: normal;
+      }
+      .tk b {
+        display: block;
+        font: 700 15px var(--sans);
+        color: var(--tx);
+        margin-bottom: 4px;
+      }
+      .tk p {
+        color: var(--mu);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+      }
+      .ds .lk {
+        color: var(--red);
+        text-decoration: none;
+        border-bottom: 1px solid currentColor;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="dock">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html#hero" aria-label="Home"
+          ><i>KA</i>Kaka Anditya Pambayung</a
+        >
+        <div class="nl">
+          <a href="../index.html#about" data-id="Tentang">About</a>
+          <a href="../index.html#skills" data-id="Keahlian">Skills</a>
+          <a href="../index.html#projects" data-id="Proyek">Projects</a>
+          <a href="../index.html#certs" data-id="Sertifikasi">Certifications</a>
+        </div>
+        <div class="dr">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en">
+              EN
+            </button>
+            <button type="button" class="lang-btn" data-lang="id">ID</button>
+          </div>
+          <a class="cta" href="../index.html#contact" data-id="KONTAK →"
+            >CONTACT →</a
+          >
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section id="detail" style="display: block">
+        <a
+          class="back mono"
+          href="../index.html#projects"
+          data-id="← KEMBALI KE PROJECT"
+          >← BACK TO PROJECTS</a
+        >
+        <div class="sh">
+          <div class="chip mono" data-id="APLIKASI MOBILE">MOBILE APP</div>
+          <h1>MenX</h1>
+          <p
+            data-id="Aplikasi Android tidak resmi untuk Mentari, e-learning Universitas Pamulang. Kelas, Fordis, kuis, tugas, dan pengingatnya ada di satu aplikasi."
+          >
+            An unofficial Android app for Mentari, the e-learning site of
+            Universitas Pamulang. Classes, discussion forums, quizzes,
+            assignments, and reminders sit in one app.
+          </p>
+        </div>
+
+        <div class="gal gc">
+          <div class="gs tall">
+            <img
+              id="gim"
+              alt="MenX preview"
+              src="../assets/img/projects/menx/menx1.webp"
+            /><span class="gn" id="gnn"></span
+            ><button class="ga l" aria-label="Previous image">‹</button
+            ><button class="ga r" aria-label="Next image">›</button>
+          </div>
+          <div class="th">
+            <button aria-label="Image 1">
+              <img
+                alt=""
+                data-label="MenX – Home"
+                src="../assets/img/projects/menx/menx1.webp"
+              />
+            </button>
+            <button aria-label="Image 2">
+              <img
+                alt=""
+                data-label="MenX – Classes"
+                src="../assets/img/projects/menx/menx2.webp"
+              />
+            </button>
+            <button aria-label="Image 3">
+              <img
+                alt=""
+                data-label="MenX – Meetings of a course"
+                src="../assets/img/projects/menx/menx3.webp"
+              />
+            </button>
+            <button aria-label="Image 4">
+              <img
+                alt=""
+                data-label="MenX – Fordis, the discussion forums"
+                src="../assets/img/projects/menx/menx4.webp"
+              />
+            </button>
+            <button aria-label="Image 5">
+              <img
+                alt=""
+                data-label="MenX – Radar of every Fordis"
+                src="../assets/img/projects/menx/menx5.webp"
+              />
+            </button>
+            <button aria-label="Image 6">
+              <img
+                alt=""
+                data-label="MenX – Settings and notifications"
+                src="../assets/img/projects/menx/menx6.webp"
+              />
+            </button>
+            <button aria-label="Image 7">
+              <img
+                alt=""
+                data-label="MenX – Home in dark mode"
+                src="../assets/img/projects/menx/menx7.webp"
+              />
+            </button>
+            <button aria-label="Image 8">
+              <img
+                alt=""
+                data-label="MenX – Radar in dark mode"
+                src="../assets/img/projects/menx/menx8.webp"
+              />
+            </button>
+          </div>
+        </div>
+
+        <div class="dg">
+          <div class="dm">
+            <section>
+              <span class="mono">01 // OVERVIEW</span>
+              <h3 data-id="Konteks Project">Project Context</h3>
+              <p
+                data-id="Mentari adalah tempat kampus saya menaruh materi, kuis, tugas, dan Fordis, forum diskusi kelas. Di HP, mencari tahu apa yang belum dikerjakan berarti membuka setiap mata kuliah dan pertemuan satu per satu. Saya membuat MenX untuk kuliah saya sendiri, supaya satu halaman cukup untuk menjawabnya."
+              >
+                Mentari is where my university posts materials, quizzes, assignments, and Fordis, its class discussion forums. On a phone, finding out what still has to be done means opening every course and every meeting one by one. I built MenX for my own classes, so that one page answers that question.
+              </p>
+              <p
+                data-id="MenX adalah project pribadi. Aplikasi ini tidak dibuat, tidak terhubung, dan tidak disetujui oleh Universitas Pamulang."
+              >
+                MenX is a personal project. It is not made by, connected to, or approved by Universitas Pamulang.
+              </p>
+            </section>
+
+            <section>
+              <span class="mono">02 // ENGINEERING</span>
+              <h3 data-id="Arsitektur &amp; Implementasi">
+                Architecture &amp; Implementation
+              </h3>
+              <p
+                data-id="Mahasiswa masuk lewat halaman login resmi Mentari yang ditampilkan di dalam aplikasi. MenX tidak menyimpan kata sandi, dan tidak punya server sendiri: semuanya berjalan langsung antara HP dan Mentari, dan salinannya tinggal di HP."
+              >
+                Students sign in on Mentari's own login page, shown inside the app. MenX does not store the password, and it has no server of its own: everything goes straight between the phone and Mentari, and copies stay on the phone.
+              </p>
+              <p
+                data-id="Tidak ada yang dikirim tanpa konfirmasi. Setelah mengirim, aplikasi membaca ulang halamannya dan baru menandai terkirim kalau jawabannya memang ada di sana. Kalau hasilnya tidak jelas, aplikasi mengatakannya dan tidak mengirim ulang sendiri."
+              >
+                Nothing is sent without a confirmation. After sending, the app reads the page again and only marks the work as sent when it finds it there. If the result is unclear, it says so and does not send a second time by itself.
+              </p>
+              <p
+                data-id="Versi baru datang dari GitHub Releases. Aplikasi memeriksa checksum SHA-256 dan tanda tangan berkasnya sebelum menawarkan pemasangan. Kodenya dijaga 238 uji otomatis."
+              >
+                New versions come from GitHub Releases. The app checks the SHA-256 checksum and the signature of the file before it offers the installation. The code is covered by 238 automated tests.
+              </p>
+              <p
+                data-id="Gaya tampilan dan beberapa komponen antarmukanya diadaptasi dari BitChord, project open source berlisensi GPL-3.0. MenX memakai lisensi yang sama dan kodenya terbuka."
+              >
+                The visual style and several interface components are ported from BitChord, an open-source project under GPL-3.0. MenX uses the same licence, and its source code is public.
+              </p>
+            </section>
+
+            <section>
+              <span class="mono">03 // FEATURES</span>
+              <h3 data-id="Fitur Utama">Key Technical Features</h3>
+              <div class="fg">
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Beranda berisi yang belum dikerjakan, kelas hari ini, dan kemajuan tiap mata kuliah"
+                    >A home page with what still waits, the classes of the day, and progress per course</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Radar yang menampilkan semua Fordis satu semester: selesai, menunggu, atau terlewat"
+                    >A radar that shows every Fordis of the semester: done, waiting, or missed</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Balasan Fordis, kuis, tugas, dan kuesioner, hanya dikirim setelah dikonfirmasi"
+                    >Fordis replies, quizzes, assignments, and questionnaires, sent only after a confirmation</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Notifikasi untuk Fordis, materi, tugas, balasan, dan nilai baru"
+                    >Notifications for new Fordis, material, assignments, answers, and grades</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Berkas PDF, Word, PowerPoint, dan Excel terbuka di dalam aplikasi"
+                    >PDF, Word, PowerPoint, and Excel files open inside the app</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Yang pernah dibuka tetap bisa dibaca tanpa internet"
+                    >What was read before stays readable without a connection</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Jam kelas, tenggat, pengingat, dan widget di layar utama"
+                    >Class hours, deadlines, reminders, and a home-screen widget</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Warna sendiri untuk tiap mata kuliah, dalam mode terang dan gelap"
+                    >A colour for every course, in light and dark mode</span
+                  >
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <span class="mono">04 // TECH STACK</span>
+              <h3 data-id="Teknologi yang Digunakan">Technologies Used</h3>
+              <div class="tk">
+                <div>
+                  <i>FL</i>
+                  <div>
+                    <b>Flutter</b>
+                    <p
+                      data-id="Seluruh tampilan, dari bilah navigasi kaca sampai radarnya."
+                    >
+                      The whole interface, from the glass navigation bar to the radar.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <i>DA</i>
+                  <div>
+                    <b>Dart &amp; Riverpod</b>
+                    <p
+                      data-id="Logika aplikasi, state, dan bagian yang membaca data Mentari."
+                    >
+                      Application logic, state, and the client that reads Mentari.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <i>KT</i>
+                  <div>
+                    <b>Kotlin</b>
+                    <p
+                      data-id="Widget layar utama, berbagi berkas, dan pemasangan pembaruan."
+                    >
+                      The home-screen widget, file sharing, and installing updates.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <i>WM</i>
+                  <div>
+                    <b>WorkManager</b>
+                    <p
+                      data-id="Pengecekan kabar dari tiap kelas di latar belakang."
+                    >
+                      Background checks for news from every class.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <i>WV</i>
+                  <div>
+                    <b>InAppWebView</b>
+                    <p
+                      data-id="Halaman login resmi dan pembuka berkas."
+                    >
+                      The official sign-in page and the file viewer.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <i>GH</i>
+                  <div>
+                    <b>GitHub Releases</b>
+                    <p
+                      data-id="Menyimpan berkas APK dan mengantar versi baru ke aplikasi."
+                    >
+                      Hosts the APK files and delivers new versions to the app.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="gc ds">
+            <h4 data-id="DETAIL PROJECT">PROJECT DETAILS</h4>
+            <dl>
+              <div>
+                <dt data-id="KATEGORI">CATEGORY</dt>
+                <dd data-id="APLIKASI MOBILE">MOBILE APP</dd>
+              </div>
+              <div>
+                <dt data-id="TAHUN">DATE</dt>
+                <dd>2027</dd>
+              </div>
+              <div>
+                <dt data-id="PERAN">ROLE</dt>
+                <dd data-id="Pengembang Flutter">Flutter Developer</dd>
+              </div>
+              <div>
+                <dt data-id="KONTEKS">CONTEXT</dt>
+                <dd data-id="Project pribadi, tidak resmi">
+                  Personal project, unofficial
+                </dd>
+              </div>
+              <div>
+                <dt data-id="TAUTAN">LINKS</dt>
+                <dd>
+                  <a
+                    class="lk"
+                    href="https://github.com/geronimoeee/MenX/releases/latest"
+                    target="_blank"
+                    rel="noopener"
+                    data-id="Unduh APK"
+                    >Download APK</a
+                  ><br />
+                  <a
+                    class="lk"
+                    href="https://github.com/geronimoeee/MenX"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub</a
+                  >
+                </dd>
+              </div>
+            </dl>
+            <div class="tags">
+              <span class="tag">Flutter</span><span class="tag">Dart</span
+              ><span class="tag">Kotlin</span><span class="tag">Android</span
+              ><span class="tag">GPL-3.0</span>
+            </div>
+          </aside>
+        </div>
+
+        <a class="nx gc" href="../index.html#projects">
+          <div>
+            <span class="mono" data-id="KEMBALI">BACK TO</span>
+            <h3 data-id="SEMUA PROJECT">ALL PROJECTS</h3>
+            <p data-id="Lihat project lain di portfolio ini.">
+              See the other projects in this portfolio.
+            </p>
+          </div>
+          <b aria-hidden="true">→</b>
+        </a>
+      </section>
+    </main>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/vendor/gsap.min.js"></script>
+    <script src="../assets/vendor/SplitText.min.js"></script>
+    <script src="../assets/js/porto-transisi.js"></script>
+    <script src="../assets/js/lando/01-tema.js"></script>
+    <script src="../assets/js/lando/02-judul.js"></script>
+    <script src="../assets/js/lando/03-gulir.js"></script>
+    <script src="../assets/js/lando/04-interaksi.js"></script>
+    <script src="../assets/js/detail.js"></script>
+    <script src="../assets/js/palette.js"></script>
+    <script src="../assets/js/pwa.js"></script>
+    <!-- Library tambahan -->
+    <script src="../assets/vendor/three.min.js"></script>
+    <script src="../assets/vendor/three-GLTFLoader.js"></script>
+    <script src="../assets/vendor/three-DRACOLoader.js"></script>
+    <script src="../assets/js/porto-draco.js"></script>
+    <script src="../assets/vendor/rough-notation.iife.js"></script>
+    <script src="../assets/vendor/lottie_light.min.js"></script>
+    <script src="../assets/vendor/ScrollTrigger.min.js"></script>
+    <script src="../assets/vendor/motion.js"></script>
+    <script src="../assets/vendor/lenis.min.js"></script>
+    <script src="../assets/js/porto-umum.js"></script>
+    <script src="../assets/js/porto-proyek.js"></script>
+    <script src="../assets/js/porto-menx.js"></script>
+    <script src="../assets/js/porto-detail.js"></script>
+    <script src="../assets/js/porto-garis.js"></script>
+    <script src="../assets/js/porto-kepala.js"></script>
+    <script src="../assets/js/porto-lando2.js"></script>
+    <script src="../assets/js/porto-tambahan.js"></script>
+    <script src="../assets/js/porto-panel.js"></script>
+    <script src="../assets/js/porto-animasi.js"></script>
+  </body>
+</html>

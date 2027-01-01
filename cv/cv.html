@@ -10,7 +10,7 @@
     <style>
       @page {
         size: A4;
-        margin: 11mm 15mm;
+        margin: 9mm 15mm;
       }
       * {
         box-sizing: border-box;
@@ -20,7 +20,7 @@
       body {
         max-width: 180mm;
         margin: 0 auto;
-        font: 400 9.1pt/1.4 "Segoe UI", Arial, sans-serif;
+        font: 400 9.1pt/1.34 "Segoe UI", Arial, sans-serif;
         color: #1d2015;
       }
       a {
@@ -49,7 +49,7 @@
         font-size: 8.8pt;
       }
       h2 {
-        margin: 9pt 0 3pt;
+        margin: 7pt 0 3pt;
         font-size: 10.5pt;
         font-weight: 800;
       }
@@ -140,6 +140,20 @@
           ),
         ) +
         "<h2>" + t("Projects", "Proyek") + "</h2>" +
+        kerja(
+          "MenX",
+          "2027",
+          t("Unofficial Android app for campus e-learning", "Aplikasi Android tidak resmi untuk e-learning kampus") +
+            ' · Flutter, Dart, Kotlin · <a href="https://github.com/geronimoeee/MenX">github.com/geronimoeee/MenX</a>',
+          t(
+            [
+              "Shows every class, discussion forum, and deadline of the semester in one place. Answers are sent only after a confirmation, then read back to check that they arrived. Covered by 238 automated tests.",
+            ],
+            [
+              "Menampilkan semua kelas, forum diskusi, dan tenggat satu semester di satu tempat. Jawaban hanya dikirim setelah dikonfirmasi, lalu dibaca ulang untuk memastikan sudah masuk. Dijaga 238 uji otomatis.",
+            ],
+          ),
+        ) +
         kerja(
           "Warkop Konco",
           "2026",

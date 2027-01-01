@@ -67,6 +67,8 @@
       '<rect x="3" y="6" width="18" height="11" rx="2"/><circle cx="9" cy="11.5" r="2.5"/><circle cx="16" cy="11.5" r="2"/><path d="M6 17v3M10 17v3"/>',
     "our-memory":
       '<path d="M2 5c6 2 14 2 20 0M4 10h16M7 6v15M17 6v15M12 6v4"/>',
+    menx:
+      '<path d="M7 16a5 5 0 0 1 10 0zM12 8V4M6.5 10.5l-2-2M17.5 10.5l2-2M4 16H2M22 16h-2M5 20h14"/>',
     kurasi:
       '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
     email:

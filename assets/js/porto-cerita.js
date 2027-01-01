@@ -34,9 +34,9 @@
         a: ["projects/rocketprintz.html", "SEE ROCKETPRINTZ →"],
       },
       {
-        k: "05 / LATEST",
+        k: "05 / ORDER",
         j: "Order coffee, no queue",
-        p: "Warkop Konco is my latest app. Customers build their own drink, and the staff run the shop from the same place.",
+        p: "Warkop Konco is a coffee ordering app. Customers build their own drink, and the staff run the shop from the same place.",
         t: ["Expo", "TypeScript", "Firebase", "Midtrans"],
         a: ["projects/warkop-konco.html", "SEE WARKOP KONCO →"],
       },
@@ -69,9 +69,9 @@
         a: ["projects/rocketprintz.html", "LIHAT ROCKETPRINTZ →"],
       },
       {
-        k: "05 / TERBARU",
+        k: "05 / PESAN",
         j: "Pesan kopi tanpa antre",
-        p: "Warkop Konco aplikasi terbaru saya. Pembeli meracik minumannya sendiri, staf mengurus kedai dari aplikasi yang sama.",
+        p: "Warkop Konco adalah aplikasi pesan kopi. Pembeli meracik minumannya sendiri, staf mengurus kedai dari aplikasi yang sama.",
         t: ["Expo", "TypeScript", "Firebase", "Midtrans"],
         a: ["projects/warkop-konco.html", "LIHAT WARKOP KONCO →"],
       },

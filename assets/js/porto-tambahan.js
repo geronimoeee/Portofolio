@@ -300,10 +300,10 @@
         LINTAS +
         '"/></circle></g></svg>',
     );
-    a.href = akar + "projects/our-memory.html";
+    a.href = akar + "projects/menx.html";
     var isi = buat("span");
     isi.appendChild(dua(buat("small"), "Latest project", "Project terbaru"));
-    isi.appendChild(buat("b", "", "Our Memory"));
+    isi.appendChild(buat("b", "", "MenX"));
     a.appendChild(isi);
     hero.appendChild(a);
   }
